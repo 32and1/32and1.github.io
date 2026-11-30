@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube + 単語・英文フロー（試作）</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --panel: #1b1f27;
+      --panel-2: #242934;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #4f8cff;
+      --accent-hover: #3b76e8;
+      --border: #2f3644;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    input[type="text"] {
+      flex: 1 1 280px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover {
+      background: #2d3442;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .stage {
+      background: linear-gradient(135deg, #1b2232, #232b3e);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+
+    .stage.pulse {
+      transform: scale(1.015);
+    }
+
+    .en-text {
+      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+    }
+
+    .jp-text {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .control-box {
+      background: var(--panel-2);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .control-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>YouTube + 単語・英文フロー（試作）</h1>
+      <p class="sub">上のYouTubeで音楽や動画を再生しながら、下の単語・例文をテンポよく流して読み上げます。</p>
+
+      <div class="row">
+        <input id="ytInput" type="text" placeholder="YouTubeのURL または 動画ID を貼り付け（例: https://youtu.be/...）" />
+        <button id="loadVideoBtn" type="button">動画を反映</button>
+      </div>
+      <p class="hint">※YouTube側の音量はプレイヤー内の音量ボタンや端末の音量で調整してください。動画によっては埋め込み再生が制限されている場合があります。</p>
+    </div>
+
+    <div class="card">
+      <div class="video-wrap">
+        <iframe
+          id="ytFrame"
+          src="https://www.youtube.com/embed/jfKfPfyJRdk"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-top: 0;">
+        <button id="toggleBtn" type="button">スタート</button>
+        <button id="nextBtn" class="secondary" type="button">次へ</button>
+        <label style="display: inline-flex; align-items: center; gap: 6px; margin-left: auto; cursor: pointer;">
+          <input id="speakEnabled" type="checkbox" checked />
+          英語を読み上げる
+        </label>
+      </div>
+
+      <div id="stage" class="stage" style="margin-top: 14px;">
+        <div id="enDisplay" class="en-text">Ready to start</div>
+        <div id="jpDisplay" class="jp-text">「スタート」を押すと単語・英文が流れます</div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-box">
+          <label for="intervalRange">
+            <span>流れる間隔</span>
+            <strong><span id="intervalValue">2.5</span> 秒</strong>
+          </label>
+          <input id="intervalRange" type="range" min="0.8" max="6.0" step="0.1" value="2.5" />
+        </div>
+
+        <div class="control-box">
+          <label for="volumeRange">
+            <span>単語読み上げ音量</span>
+            <strong><span id="volumeValue">100</span> %</strong>
+          </label>
+          <input id="volumeRange" type="range" min="0" max="100" step="5" value="100" />
+        </div>
+
+        <div class="control-box">
+          <label for="rateRange">
+            <span>読み上げスピード</span>
+            <strong><span id="rateValue">1.05</span> x</strong>
+          </label>
+          <input id="rateRange" type="range" min="0.6" max="1.6" step="0.05" value="1.05" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <strong>単語・例文リスト（1行につき「英語 | 日本語」の形式で入力）</strong>
+      <textarea id="wordListInput">Stay focused. | 集中を保とう
+Keep moving forward. | 前へ進み続けよう
+resilient | 打たれ強い、回復力がある
+Take a deep breath. | 深呼吸しよう
+consistency | 継続性、一貫性
+Less talk, more action. | 口より行動
+adapt | 適応する
+You've got this. | 君ならできる</textarea>
+      <div class="row">
+        <button id="applyListBtn" class="secondary" type="button">リストを反映</button>
+        <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+          <input id="shuffleCheck" type="checkbox" checked />
+          ランダム順で流す
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ytInput = document.getElementById("ytInput");
+    const loadVideoBtn = document.getElementById("loadVideoBtn");
+    const ytFrame = document.getElementById("ytFrame");
+
+    const toggleBtn = document.getElementById("toggleBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const speakEnabled = document.getElementById("speakEnabled");
+
+    const stage = document.getElementById("stage");
+    const enDisplay = document.getElementById("enDisplay");
+    const jpDisplay = document.getElementById("jpDisplay");
+
+    const intervalRange = document.getElementById("intervalRange");
+    const intervalValue = document.getElementById("intervalValue");
+    const volumeRange = document.getElementById("volumeRange");
+    const volumeValue = document.getElementById("volumeValue");
+    const rateRange = document.getElementById("rateRange");
+    const rateValue = document.getElementById("rateValue");
+
+    const wordListInput = document.getElementById("wordListInput");
+    const applyListBtn = document.getElementById("applyListBtn");
+    const shuffleCheck = document.getElementById("shuffleCheck");
+
+    let items = [];
+    let currentIndex = 0;
+    let timerId = null;
+    let isRunning = false;
+
+    function parseList() {
+      const lines = wordListInput.value
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const parsed = lines.map((line) => {
+        const parts = line.split("|");
+        return {
+          en: (parts[0] || "").trim(),
+          jp: (parts[1] || "").trim()
+        };
+      }).filter((item) => item.en);
+
+      items = parsed.length > 0 ? parsed : [{ en: "Keep going.", jp: "そのまま続けよう" }];
+      currentIndex = 0;
+    }
+
+    function extractYouTubeId(input) {
+      const trimmed = input.trim();
+      if (!trimmed) return null;
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+
+      try {
+        const url = new URL(trimmed);
+        if (url.hostname.includes("youtu.be")) {
+          return url.pathname.replace("/", "").slice(0, 11);
+        }
+        if (url.searchParams.get("v")) {
+          return url.searchParams.get("v").slice(0, 11);
+        }
+        const match = url.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+        if (match) return match[1];
+      } catch (_) {
+        const fallback = trimmed.match(/([a-zA-Z0-9_-]{11})/);
+        if (fallback) return fallback[1];
+      }
+      return null;
+    }
+
+    function speakEnglish(text) {
+      if (!speakEnabled.checked || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.volume = Number(volumeRange.value) / 100;
+      utter.rate = Number(rateRange.value);
+      window.speechSynthesis.speak(utter);
+    }
+
+    function showNextItem() {
+      if (items.length === 0) parseList();
+
+      let idx = currentIndex;
+      if (shuffleCheck.checked && items.length > 1) {
+        let nextIdx = Math.floor(Math.random() * items.length);
+        if (nextIdx === currentIndex) {
+          nextIdx = (currentIndex + 1) % items.length;
+        }
+        idx = nextIdx;
+      } else {
+        idx = currentIndex % items.length;
+      }
+      currentIndex = (idx + 1) % items.length;
+
+      const item = items[idx];
+      enDisplay.textContent = item.en;
+      jpDisplay.textContent = item.jp;
+
+      stage.classList.remove("pulse");
+      void stage.offsetWidth;
+      stage.classList.add("pulse");
+
+      speakEnglish(item.en);
+    }
+
+    function startLoop() {
+      if (isRunning) return;
+      isRunning = true;
+      toggleBtn.textContent = "ストップ";
+      showNextItem();
+
+      const ms = Number(intervalRange.value) * 1000;
+      timerId = setInterval(showNextItem, ms);
+    }
+
+    function stopLoop() {
+      isRunning = false;
+      toggleBtn.textContent = "スタート";
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function restartLoopIfRunning() {
+      if (!isRunning) return;
+      clearInterval(timerId);
+      const ms = Number(intervalRange.value) * 1000;
+      timerId = setInterval(showNextItem, ms);
+    }
+
+    loadVideoBtn.addEventListener("click", () => {
+      const vid = extractYouTubeId(ytInput.value);
+      if (!vid) {
+        alert("有効なYouTubeのURLまたは11桁の動画IDを入力してください。");
+        return;
+      }
+      ytFrame.src = `https://www.youtube.com/embed/${vid}`;
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      if (isRunning) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      showNextItem();
+      restartLoopIfRunning();
+    });
+
+    intervalRange.addEventListener("input", () => {
+      intervalValue.textContent = Number(intervalRange.value).toFixed(1);
+      restartLoopIfRunning();
+    });
+
+    volumeRange.addEventListener("input", () => {
+      volumeValue.textContent = volumeRange.value;
+    });
+
+    rateRange.addEventListener("input", () => {
+      rateValue.textContent = Number(rateRange.value).toFixed(2);
+    });
+
+    applyListBtn.addEventListener("click", () => {
+      parseList();
+      if (isRunning) {
+        showNextItem();
+      } else {
+        enDisplay.textContent = "List updated";
+        jpDisplay.textContent = `${items.length}件の単語・例文を読み込みました`;
+      }
+    });
+
+    parseList();
+  </script>
+</body>
+</html>
