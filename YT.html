@@ -2227,14 +2227,14 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
 
     // 初期ロード用BGM（リロードのたびに曲順・先頭曲をランダムセット）
     const INITIAL_BGM_TRACKS = [
-      "v1zMWgToVAQ",
-      "9WpB4HlU8TY",
-      "-Trz7wZOUH4",
-      "18JMUNGd4-U",
-      "JDG81Ud23X8",
-      "KY1yEBbAXWg",
-      "Wes4SZe9V8Y"
-    ];
+          "OsHh-RSGhwc", // Exploding Birds (Album: Your Selection)
+          "2HBJQcHRBzw", // Traveling in Time (Album: Time of Our Lives)
+          "UbTS3mLHlvo", // Raining Donuts (Album: Shades of Blue)
+          "4IIZwuyCI98", // Chaos Sakura (Album: 17 Months, No. 1)
+          "7o5mbyD9xQc", // The Laws of Nature (Releases: Official Music Videos)
+          "JDG81Ud23X8", // No Reason (Releases: Official Music Videos)
+          "pD3sB6tnllI"  // Black (Releases: Official Music Videos)
+        ];
 
     function getRandomInitialPlaylist() {
       const copy = [...INITIAL_BGM_TRACKS];
@@ -2597,6 +2597,10 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
             }
           },
           onError: (e) => {
+            if ((e.data === 101 || e.data === 150) && typeof e.target.nextVideo === "function") {
+              e.target.nextVideo();
+              return;
+            }
             if (e.data === 153 || e.data === 101 || e.data === 150) {
               showYtNotice("この動画は埋め込み制限またはローカルファイル(file://)制限により再生できない場合があります。別の動画を検索するか、http://localhost経由でお開きください（英日読み上げフローはこのまま単独で動作します）。");
             } else {
