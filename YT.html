@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>YouTube + 英日読み上げフロー（Audrey123talks BGM版）</title>
+  <title>YouTube + 英日読み上げフロー</title>
+
   <style>
     :root {
       --bg: #0e1117;
@@ -542,28 +543,18 @@
       <div class="header-top">
         <div>
           <h1>YouTube + 英日読み上げフロー</h1>
-          <p class="sub">Audrey &amp; Kate（audrey123talks）の演奏BGMなどを流しながら（未再生でもOK）、英語・日本語を自動読み上げします。</p>
+          <p class="sub">YouTubeをBGMとして流しながら（未再生でもOK）、英語・日本語を自動読み上げします。</p>
         </div>
         <span id="statusBadge" class="badge">待機中（単独再生OK）</span>
       </div>
 
       <div class="row">
-        <input id="ytSearchInput" type="text" placeholder="ページ内でYouTube検索（例: audrey123talks, lofi guitar, jazz）※URL貼付でも即再生" />
+        <input id="ytSearchInput" type="text" placeholder="ページ内でYouTube検索（例: lofi study, guitar bgm, jazz）※URL貼付でも即再生" />
         <button id="ytSearchBtn" type="button">ページ内で検索</button>
       </div>
 
       <div id="ytSearchStatus" class="yt-search-status"></div>
-      <div id="ytSearchResults" class="yt-search-results"></div>
-
-      <div class="row" style="margin-top: 12px;">
-        <span style="font-size: 0.82rem; color: var(--muted);">BGMプリセット（Audrey123talks）:</span>
-        <button type="button" class="chip preset-btn active" data-preset="album">Audrey &amp; Kate 連続再生</button>
-        <button type="button" class="chip preset-btn" data-vid="v1zMWgToVAQ">居場所 - Where I belong</button>
-        <button type="button" class="chip preset-btn" data-vid="18JMUNGd4-U">Time of Our Lives: Alexandrite</button>
-        <button type="button" class="chip preset-btn" data-vid="JDG81Ud23X8">No Reason (Original)</button>
-        <button type="button" class="chip preset-btn" data-preset="uploads">チャンネル最新投稿 (Uploads)</button>
-      </div>
-    </div>
+      <div id="ytSearchResults" class="yt-search-results"></div>    </div>
 
     <!-- YouTube Player -->
     <div class="card">
@@ -2234,14 +2225,27 @@ Elucidate tough concepts with everyday analogies. | 日常のたとえで難し�
 Emulate good role models while staying authentic. | 良い手本を見習いつつも自分らしさを保ちなさい
 Endure temporary discomfort for lasting inner strength. | 永続する内面の強さのために一時的な不快に耐えなさい`;
 
-    // Audrey123talks（Audrey & Kate）アルバム・オリジナル演奏プレイリスト
-    const AUDREY_ALBUM_IDS = [
-      "v1zMWgToVAQ", // Original song - 居場所 - Where I belong - guitar #OriginalBeat
-      "18JMUNGd4-U", // Alexandrite (Time of Our Lives)
-      "JDG81Ud23X8", // No Reason - Original Song by Audrey and Kate
-      "KY1yEBbAXWg", // audrey123talks guitar performance
-      "Wes4SZe9V8Y"  // Megadeth cover by Audrey & Kate
+    // 初期ロード用BGM（リロードのたびに曲順・先頭曲をランダムセット）
+    const INITIAL_BGM_TRACKS = [
+      "v1zMWgToVAQ",
+      "9WpB4HlU8TY",
+      "-Trz7wZOUH4",
+      "18JMUNGd4-U",
+      "JDG81Ud23X8",
+      "KY1yEBbAXWg",
+      "Wes4SZe9V8Y"
     ];
+
+    function getRandomInitialPlaylist() {
+      const copy = [...INITIAL_BGM_TRACKS];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const INITIAL_RANDOM_PLAYLIST = getRandomInitialPlaylist();
 
     // Amazonおすすめ英語教材（厳選15冊・tag=goodjobsale-22保持）
     const AMAZON_BOOKS = [
@@ -2399,7 +2403,6 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
 
     let ytPlayer = null;
     let ytReady = false;
-    let currentVideoMode = localStorage.getItem(STORAGE_KEYS.YT_VID) || "album";
 
     // ========= 忍者AdMax 読み込み（プレイ画面の下・レスポンシブ出し分け） =========
     function loadPlayScreenAdMax() {
@@ -2547,42 +2550,21 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
       }
     }
 
-    function setActivePresetButton(matchKey) {
-      document.querySelectorAll(".preset-btn").forEach((btn) => {
-        const key = btn.getAttribute("data-preset") || btn.getAttribute("data-vid");
-        btn.classList.toggle("active", key === matchKey);
-      });
-    }
-
-    function loadYouTubeTarget(target, autoPlayVideo = true) {
+    function loadYouTubeTarget(videoId, autoPlayVideo = true) {
       ytErrorNotice.style.display = "none";
-      currentVideoMode = target;
-      localStorage.setItem(STORAGE_KEYS.YT_VID, target);
-      setActivePresetButton(target);
+      if (!videoId) return;
 
       if (ytPlayer && ytReady) {
-        if (target === "album") {
-          if (autoPlayVideo) ytPlayer.loadPlaylist(AUDREY_ALBUM_IDS);
-          else ytPlayer.cuePlaylist(AUDREY_ALBUM_IDS);
-        } else if (target === "uploads") {
-          const pl = { listType: "user_uploads", list: "audrey123talks" };
-          if (autoPlayVideo) ytPlayer.loadPlaylist(pl);
-          else ytPlayer.cuePlaylist(pl);
-        } else {
-          if (autoPlayVideo) ytPlayer.loadVideoById(target);
-          else ytPlayer.cueVideoById(target);
+        if (autoPlayVideo && typeof ytPlayer.loadVideoById === "function") {
+          ytPlayer.loadVideoById(videoId);
+        } else if (typeof ytPlayer.cueVideoById === "function") {
+          ytPlayer.cueVideoById(videoId);
         }
         setTimeout(() => applyYouTubeVolume(ytVolRange.value), 350);
       } else {
         const fallbackIframe = document.getElementById("ytFallbackFrame");
         if (fallbackIframe) {
-          if (target === "album") {
-            fallbackIframe.src = `https://www.youtube.com/embed/${AUDREY_ALBUM_IDS[0]}?playlist=${AUDREY_ALBUM_IDS.slice(1).join(",")}&rel=0`;
-          } else if (target === "uploads") {
-            fallbackIframe.src = `https://www.youtube.com/embed?listType=user_uploads&list=audrey123talks&rel=0`;
-          } else {
-            fallbackIframe.src = `https://www.youtube.com/embed/${target}?rel=0`;
-          }
+          fallbackIframe.src = `https://www.youtube.com/embed/${videoId}?rel=0`;
         }
       }
     }
@@ -2593,9 +2575,13 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
     }
 
     window.onYouTubeIframeAPIReady = function () {
-      const saved = currentVideoMode;
-      const initConfig = {
+      const firstId = INITIAL_RANDOM_PLAYLIST[0];
+      const restIds = INITIAL_RANDOM_PLAYLIST.slice(1).join(",");
+
+      ytPlayer = new YT.Player("ytPlayerContainer", {
+        videoId: firstId,
         playerVars: {
+          playlist: restIds,
           rel: 0,
           playsinline: 1,
           modestbranding: 1
@@ -2612,26 +2598,13 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
           },
           onError: (e) => {
             if (e.data === 153 || e.data === 101 || e.data === 150) {
-              showYtNotice("この動画は埋め込み制限またはローカルファイル(file://)制限により再生できない場合があります。別のプリセットを試すか、http://localhost経由でお開きください（英日読み上げフローはこのまま単独で動作します）。");
+              showYtNotice("この動画は埋め込み制限またはローカルファイル(file://)制限により再生できない場合があります。別の動画を検索するか、http://localhost経由でお開きください（英日読み上げフローはこのまま単独で動作します）。");
             } else {
               showYtNotice("YouTube動画の読み込み中にエラーが発生しました（英日読み上げフローは単独で動作します）。");
             }
           }
         }
-      };
-
-      if (saved === "album") {
-        initConfig.videoId = AUDREY_ALBUM_IDS[0];
-        initConfig.playerVars.playlist = AUDREY_ALBUM_IDS.slice(1).join(",");
-      } else if (saved === "uploads") {
-        initConfig.playerVars.listType = "user_uploads";
-        initConfig.playerVars.list = "audrey123talks";
-      } else {
-        initConfig.videoId = saved;
-      }
-
-      setActivePresetButton(saved);
-      ytPlayer = new YT.Player("ytPlayerContainer", initConfig);
+      });
     };
 
     (function injectYouTubeAPI() {
@@ -2642,11 +2615,9 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
       const buildFallback = () => {
         const wrap = document.getElementById("ytPlayerContainer");
         if (wrap && !ytReady && !document.getElementById("ytFallbackFrame")) {
-          const src = currentVideoMode === "uploads"
-            ? `https://www.youtube.com/embed?listType=user_uploads&list=audrey123talks&rel=0`
-            : currentVideoMode === "album"
-              ? `https://www.youtube.com/embed/${AUDREY_ALBUM_IDS[0]}?playlist=${AUDREY_ALBUM_IDS.slice(1).join(",")}&rel=0`
-              : `https://www.youtube.com/embed/${currentVideoMode}?rel=0`;
+          const firstId = INITIAL_RANDOM_PLAYLIST[0];
+          const restIds = INITIAL_RANDOM_PLAYLIST.slice(1).join(",");
+          const src = `https://www.youtube.com/embed/${firstId}?playlist=${restIds}&rel=0`;
           wrap.innerHTML = `<iframe id="ytFallbackFrame" src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
         }
       };
@@ -2787,7 +2758,7 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
           ytSearchResults.appendChild(btn);
         });
       } catch (_) {
-        ytSearchStatus.textContent = "現在、公開検索サーバーへ接続できませんでした（別ウィンドウは開きません）。YouTubeのURLまたは動画IDを上の欄にそのまま貼り付けるか、下のBGMプリセットをご利用ください。";
+        ytSearchStatus.textContent = "現在、公開検索サーバーへ接続できませんでした（別ウィンドウは開きません）。YouTubeのURLまたは動画IDを上の欄にそのまま貼り付けてご利用ください。";
       }
     }
 
@@ -3130,14 +3101,6 @@ Endure temporary discomfort for lasting inner strength. | 永続する内面の�
           loadYouTubeTarget(vid, true);
         }
       }
-    });
-
-    document.querySelectorAll(".preset-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.getAttribute("data-preset") || btn.getAttribute("data-vid");
-        if (!target) return;
-        loadYouTubeTarget(target, true);
-      });
     });
 
     ytVolRange.addEventListener("input", () => {
