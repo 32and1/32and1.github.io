@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>YouTube + 英日読み上げフロー（試験頻出1500選）</title>
+  <style>
+    :root {
+      --bg: #0e1117;
+      --panel: #171c24;
+      --panel-2: #202632;
+      --text: #f3f6fb;
+      --muted: #98a2b3;
+      --accent: #4f8cff;
+      --accent-hover: #3b76e8;
+      --danger: #e05260;
+      --danger-hover: #c9404e;
+      --amazon: #ff9900;
+      --amazon-hover: #e68a00;
+      --border: #2c3444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .pr-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pr-tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      letter-spacing: 0.01em;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .badge.running {
+      border-color: rgba(46, 204, 113, 0.45);
+      color: #86efac;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    input[type="text"],
+    select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 0.93rem;
+    }
+
+    input[type="text"] {
+      flex: 1 1 240px;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    button.running-btn {
+      background: var(--danger);
+    }
+
+    button.running-btn:hover {
+      background: var(--danger-hover);
+    }
+
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.secondary:hover {
+      background: #2b3242;
+    }
+
+    button.chip {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-radius: 999px;
+      background: var(--panel-2);
+      color: #dbe4f3;
+      border: 1px solid var(--border);
+    }
+
+    button.chip:hover {
+      background: #2d3648;
+      border-color: var(--accent);
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .video-wrap iframe,
+    .video-wrap #ytPlayerContainer {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .yt-vol-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 260px;
+    }
+
+    .yt-vol-group label {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      min-width: 130px;
+    }
+
+    .stage {
+      background: linear-gradient(145deg, #182032, #222b40);
+      border: 1px solid #35415a;
+      border-radius: 14px;
+      padding: 34px 24px;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .stage.pulse {
+      transform: scale(1.012);
+    }
+
+    .stage-meta {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .en-text {
+      font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .jp-text {
+      font-size: clamp(1.08rem, 2.3vw, 1.42rem);
+      color: #d6e0ef;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .control-box {
+      background: var(--panel-2);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .control-box label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    /* AdMax Banner Area below Play Stage */
+    .admax-slot-wrap {
+      margin-top: 14px;
+      padding: 10px 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .admax-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Amazon Books Grid */
+    .aff-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .aff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .aff-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .aff-cat {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(79, 140, 255, 0.16);
+      color: #9dc0ff;
+      border: 1px solid rgba(79, 140, 255, 0.35);
+    }
+
+    .aff-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      margin: 4px 0 0;
+    }
+
+    .aff-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .aff-btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--amazon);
+      color: #111;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: background 0.15s ease;
+    }
+
+    .aff-btn:hover {
+      background: var(--amazon-hover);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.81rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .notice-warn {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(224, 82, 96, 0.14);
+      border: 1px solid rgba(224, 82, 96, 0.4);
+      color: #ffb8c0;
+      font-size: 0.82rem;
+      display: none;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      user-select: none;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 8px 12px 20px;
+      line-height: 1.6;
+    }
+
+    footer a {
+      color: #9dc0ff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header & YouTube URL / Search -->
+    <div class="card">
+      <div class="pr-bar">
+        <span class="pr-tag">PR</span>
+        <span>本ページはプロモーション（アフィリエイト広告・第三者配信広告）を含みます。</span>
+      </div>
+
+      <div class="header-top">
+        <div>
+          <h1>YouTube + 英日読み上げフロー</h1>
+          <p class="sub">YouTubeをBGMとして流しながら（またはYouTube未再生のまま）、英語 → 日本語の順で試験頻出表現を読み上げます。</p>
+        </div>
+        <span id="statusBadge" class="badge">待機中（単独再生OK）</span>
+      </div>
+
+      <div class="row">
+        <input id="ytInput" type="text" placeholder="YouTubeのURL または 11桁の動画ID を貼り付け" />
+        <button id="loadVideoBtn" type="button">動画を反映</button>
+      </div>
+
+      <div class="row">
+        <input id="ytSearchInput" type="text" placeholder="YouTubeで動画を検索（例: lofi study, jazz bgm, rain sounds）" />
+        <button id="ytSearchBtn" class="secondary" type="button">YouTubeで検索</button>
+      </div>
+
+      <div class="row" style="margin-top: 10px;">
+        <span style="font-size: 0.82rem; color: var(--muted);">作業用BGMプリセット:</span>
+        <button type="button" class="chip preset-btn" data-vid="jfKfPfyJRdk">Lofi Study</button>
+        <button type="button" class="chip preset-btn" data-vid="cYPJaHT5f3E">Calm Piano</button>
+        <button type="button" class="chip preset-btn" data-vid="aqZnwSNrNK4">Rain Sounds</button>
+        <button type="button" class="chip preset-btn" data-vid="rMz68QYDIMk">Cafe Jazz</button>
+        <button type="button" class="chip preset-btn" data-vid="lTRiuFIWV54">1 A.M Study</button>
+      </div>
+    </div>
+
+    <!-- YouTube Player -->
+    <div class="card">
+      <div class="video-wrap">
+        <div id="ytPlayerContainer"></div>
+      </div>
+
+      <div class="yt-toolbar">
+        <div class="yt-vol-group">
+          <label for="ytVolRange">YouTube 音量: <strong><span id="ytVolValue">25</span>%</strong></label>
+          <input id="ytVolRange" type="range" min="0" max="100" step="1" value="25" />
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button id="ytMuteBtn" class="secondary" type="button" style="padding: 7px 12px; font-size: 0.85rem;">ミュート切替</button>
+        </div>
+      </div>
+
+      <div id="ytErrorNotice" class="notice-warn"></div>
+      <p class="hint">※ YouTubeの初期音量はBGM向けに低め（25%）に設定されています。動画を再生しなくても下の学習フローは動きます。</p>
+    </div>
+
+    <!-- Main Play Stage & Speech Controls -->
+    <div class="card">
+      <div class="row" style="margin-top: 0;">
+        <button id="toggleBtn" type="button">スタート</button>
+        <button id="prevBtn" class="secondary" type="button">前へ</button>
+        <button id="nextBtn" class="secondary" type="button">次へ</button>
+
+        <select id="speechMode">
+          <option value="en_then_jp" selected>英語 → 日本語</option>
+          <option value="en_only">英語のみ</option>
+          <option value="none">読み上げなし（表示のみ）</option>
+        </select>
+
+        <label class="check-label">
+          <input id="waitSpeechEnd" type="checkbox" checked />
+          読み上げ後に次へ進む
+        </label>
+      </div>
+
+      <div id="stage" class="stage" style="margin-top: 14px;">
+        <div id="stageMeta" class="stage-meta">0 / 0</div>
+        <div id="enDisplay" class="en-text">Ready to start</div>
+        <div id="jpDisplay" class="jp-text">「スタート」を押すと英語→日本語で自動読み上げが始まります（Spaceキーでも開始/停止）</div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-box">
+          <label for="gapRange">
+            <span>次の項目までの間</span>
+            <strong><span id="gapValue">0.7</span> 秒</strong>
+          </label>
+          <input id="gapRange" type="range" min="0.2" max="4.0" step="0.1" value="0.7" />
+        </div>
+
+        <div class="control-box">
+          <label for="enVolRange">
+            <span>英語 音量</span>
+            <strong><span id="enVolValue">100</span> %</strong>
+          </label>
+          <input id="enVolRange" type="range" min="0" max="100" step="5" value="100" />
+        </div>
+
+        <div class="control-box">
+          <label for="jpVolRange">
+            <span>日本語 音量</span>
+            <strong><span id="jpVolValue">85</span> %</strong>
+          </label>
+          <input id="jpVolRange" type="range" min="0" max="100" step="5" value="85" />
+        </div>
+
+        <div class="control-box">
+          <label for="rateRange">
+            <span>読み上げスピード</span>
+            <strong><span id="rateValue">1.05</span> x</strong>
+          </label>
+          <input id="rateRange" type="range" min="0.6" max="1.6" step="0.05" value="1.05" />
+        </div>
+      </div>
+
+      <!-- プレイ画面下の忍者AdMax表示枠 -->
+      <div class="admax-slot-wrap">
+        <div class="admax-label">SPONSORED</div>
+        <div id="playAdContainer"></div>
+      </div>
+
+      <p id="voiceInfo" class="hint">自動音声: 読み込み中...</p>
+      <p class="hint">※ 最も自然な音声（Natural / Google / Enhanced / Siri 等）を自動選択します。ショートカット: [Space] 開始/停止・[←/→] 前後移動</p>
+    </div>
+
+    <!-- Random Amazon Affiliate Recommendation -->
+    <div class="card">
+      <div class="aff-header">
+        <div>
+          <span class="pr-tag" style="margin-right: 6px;">PR</span>
+          <strong>おすすめの英語基礎・試験対策教材（ランダム表示）</strong>
+        </div>
+        <button id="refreshBooksBtn" class="secondary" type="button" style="padding: 6px 12px; font-size: 0.83rem;">別の教材を見る</button>
+      </div>
+      <div id="amazonGrid" class="aff-grid"></div>
+      <p class="hint">※ Amazonアソシエイト・プログラムのリンクを使用しています。基礎固めから定期テスト・入試対策まで役立つ定番教材をランダムにご紹介しています。</p>
+    </div>
+
+    <!-- Word & Example List -->
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <strong>単語・例文リスト（1行につき「英語 | 日本語」の形式で入力）</strong>
+        <span id="listCountBadge" class="badge">0 件</span>
+      </div>
+      <textarea id="wordListInput" spellcheck="false"></textarea>
+      <div class="row">
+        <button id="applyListBtn" type="button">リストを反映</button>
+        <button id="resetListBtn" class="secondary" type="button">初期リストに戻す</button>
+        <label class="check-label">
+          <input id="shuffleCheck" type="checkbox" checked />
+          ランダム順で流す（重複なしシャッフル）
+        </label>
+      </div>
+      <p class="hint">※ 試験・基礎学習で頻出の熟語や重要表現をオリジナル例文で収録しています。編集した内容はブラウザに自動保存されます。</p>
+    </div>
+
+    <footer>
+      <div>本サイトはYouTube APIサービス（埋め込みプレーヤー）を使用しています。動画の再生にあたっては <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube利用規約</a> および <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a> が適用されます。</div>
+      <div>当サイトでは第三者配信の広告サービス（忍者AdMax・Amazonアソシエイト）を利用しており、広告配信のためにCookie等を使用する場合があります。リスト設定・音量設定はお使いのブラウザ内（localStorage）にのみ保存されます。</div>
+    </footer>
+  </div>
+
+  <script>
+    // オリジナル作成の英語・日本語 試験頻出熟語・重要表現リスト（計1,500件以上）
+    const DEFAULT_LIST_TEXT = `I take my health for granted. | 自分の健康を当然のことだと思っている
+Please take your time. | どうぞごゆっくりなさってください
+The meeting will take place tomorrow. | 会議は明日行われます
+Take notes during the lecture. | 講義中はメモを取りなさい
+Take advantage of this opportunity. | この機会を最大限に利用しなさい
+You should take his age into account. | 彼の年齢を考慮に入れるべきだ
+She took over the family business. | 彼女はその家業を引き継いだ
+The plane is about to take off. | 飛行機はまもなく離陸します
+He took up photography last year. | 彼は昨年写真を始めた
+Don't take my words the wrong way. | 私の言葉を悪く取らないで
+She takes after her mother. | 彼女は母親に似ている
+Take care of the urgent task first. | 緊急の仕事を先に片付けなさい
+I can't take it anymore. | もうこれ以上我慢できない
+It takes courage to speak the truth. | 真実を語るには勇気がいる
+Please take a look at this chart. | この図表に目を通してください
+Take pride in your achievements. | 自分の業績に誇りを持ちなさい
+We must take immediate action. | 私たちは直ちに行動を起こさねばならない
+He took part in the marathon. | 彼はそのマラソンに参加した
+Get rid of unnecessary clutter. | 不要な散らかりを取り除きなさい
+How did you get over the shock? | どうやってそのショックを乗り越えたの
+We need to get along with everyone. | みんなと仲良くやっていく必要がある
+Let's get down to business right away. | さっそく本題に入りましょう
+Did you get in touch with him? | 彼と連絡を取ることはできましたか
+I finally got used to waking up early. | やっと早起きに慣れた
+He got away with cheating on the test. | 彼は試験のカンニングをとがめられずに済んだ
+Get out of the habit of staying up late. | 夜更かしする習慣をやめなさい
+I didn't get the point of his speech. | 彼の演説の要点が理解できなかった
+We got stuck in heavy traffic. | ひどい渋滞に巻き込まれた
+Let's get together next weekend. | 来週末に集まりましょう
+She got through the difficult exam. | 彼女はその難しい試験に合格した
+Don't get me wrong. | 私の言うことを誤解しないで
+It's getting dark outside. | 外が暗くなってきている
+Put off the trip until next month. | 旅行を来月まで延期しなさい
+Firefighters put out the blaze quickly. | 消防士たちは素早く火を消し止めた
+I can't put up with the noise. | その騒音にはもう耐えられない
+Put on your coat before going out. | 出かける前にコートを着なさい
+Put away your phone during class. | 授業中はスマホをしまいなさい
+She put forward a brilliant proposal. | 彼女は素晴らしい提案を提出した
+Put yourself in my shoes. | 私の立場になって考えてみて
+They put up a notice on the board. | 彼らは掲示板にお知らせを貼った
+Put down your thoughts on paper. | 自分の考えを紙に書き留めなさい
+We put a lot of effort into the project. | その計画に多くの労力を注いだ
+Never put off till tomorrow what you can do today. | 今日できることを明日に延ばすな
+He put his career on the line. | 彼は自分のキャリアを賭けた
+Put the theory into practice. | その理論を実践に移しなさい
+Put aside some money for emergencies. | 緊急時のためにいくらかお金を取っておきなさい
+Get ready for the upcoming interview. | 来る面接の準備をしなさい
+Take turns driving on the long trip. | 長旅では交代で運転しよう
+Take it easy and don't overwork. | 気楽にやって働きすぎないで
+Get the most out of your study time. | 勉強時間を最大限に活用しなさい
+Make up your mind as soon as possible. | できるだけ早く決心しなさい
+They made up after a long argument. | 彼らは長い口論のあと仲直りした
+Make sure you lock the front door. | 玄関の鍵を必ず閉めてください
+He made up an excuse for being late. | 彼は遅刻の言い訳をでっち上げた
+Water is made up of hydrogen and oxygen. | 水は水素と酸素から成り立っている
+Make use of every available resource. | 利用可能なあらゆる資源を活用しなさい
+It doesn't make any difference to me. | 私にとってはどちらでも同じだ
+Make sense of this complex data. | この複雑なデータを理解しなさい
+We are making steady progress. | 私たちは着実に進歩している
+I couldn't make out his handwriting. | 彼の筆跡を読み取ることができなかった
+Make room for the new bookshelf. | 新しい本棚のためのスペースを空けなさい
+Make the best of a bad situation. | 悪い状況をできるだけうまく生かしなさい
+Don't make fun of other people's mistakes. | 他人の失敗をからかってはいけない
+She made a fortune in real estate. | 彼女は不動産で巨万の富を築いた
+Make an effort to speak clearly. | はっきり話すよう努力しなさい
+Give up smoking for your health. | 健康のためにタバコをやめなさい
+The old bridge finally gave way. | その古い橋はついに崩れ落ちた
+He refused to give in to pressure. | 彼は圧力に屈することを拒んだ
+Please give me a hand with this box. | この箱を運ぶのを手伝ってください
+The radiator gives off gentle heat. | ラジエーターが穏やかな熱を発している
+They gave away free samples at the station. | 駅で無料サンプルを配っていた
+Give back the book by Friday. | 金曜日までにその本を返しなさい
+Never give up on your dreams. | 決して自分の夢をあきらめるな
+This clue gives away the ending. | この手がかりで結末がばれてしまう
+She gave birth to a healthy baby. | 彼女は元気な赤ちゃんを出産した
+The accident brought about major changes. | その事故が大きな変化をもたらした
+She brought up three children alone. | 彼女は女手一つで3人の子どもを育てた
+That song brings back fond memories. | その曲は懐かしい思い出をよみがえらせる
+They decided to bring forward the deadline. | 彼らは締め切りを前倒しすることに決めた
+The new policy brought down inflation. | 新政策がインフレを引き下げた
+Bring up that issue at the next meeting. | 次の会議でその問題を提起しなさい
+He brought off a remarkable victory. | 彼は見事な勝利をやり遂げた
+Turn down the music a little bit. | 音楽の音量を少し下げてください
+She turned down the job offer. | 彼女はその仕事のオファーを断った
+The missing keys turned up under the sofa. | なくした鍵がソファの下から見つかった
+It turned out that he was innocent. | 彼は無実であることが判明した
+Turn in your assignment before noon. | 正午前に課題を提出しなさい
+Turn on the lights in the hallway. | 廊下の明かりをつけなさい
+Turn off the stove after cooking. | 料理のあとはコンロを消しなさい
+The caterpillar turned into a butterfly. | イモムシはチョウに変わった
+Who can I turn to for reliable advice? | 信頼できる助言を求めて誰に頼ればいいのだろう
+Turn back before the storm hits. | 嵐が来る前に引き返しなさい
+Make a habit of reviewing every night. | 毎晩復習する習慣をつけなさい
+Make ends meet on a tight budget. | 厳しい予算でやりくりする
+Give it a try before saying no. | 断る前に一度やってみなさい
+Bring the matter to his attention. | その件を彼の注意に留めさせなさい
+Turn a blind eye to minor faults. | 小さな欠点には見て見ぬふりをする
+Make way for the ambulance. | 救急車のために道を空けなさい
+Give rise to serious misunderstanding. | 深刻な誤解を引き起こす
+Bring the negotiation to a close. | 交渉を終結させる
+Look up the unknown word in a dictionary. | 知らない単語を辞書で調べなさい
+We look forward to hearing from you. | お返事を楽しみにしています
+Look after my dog while I'm away. | 留守の間、私の犬の世話をしてください
+Don't look down on people with less experience. | 経験の少ない人を見下してはいけない
+I really look up to my mentor. | 私は自分の指導者を心から尊敬している
+Look out for icy patches on the road. | 道路の凍結箇所に気をつけなさい
+The police are looking into the matter. | 警察はその件を調査している
+Look through these documents carefully. | これらの書類にざっと目を通しなさい
+Look back on your past successes. | 過去の成功を振り返ってみなさい
+Look ahead to the next five years. | 向こう5年間を見据えなさい
+Look over your essay before submitting it. | 提出する前に小論文を見直しなさい
+Look for clues in the first paragraph. | 最初の段落から手がかりを探しなさい
+How did you come up with that idea? | どうやってそのアイデアを思いついたの
+I came across an old letter yesterday. | 昨日古い手紙を偶然見つけた
+His dream finally came true. | 彼の夢がついにかなった
+When it comes to math, she excels. | 数学のこととなると、彼女は秀でている
+Come on, we don't have much time left. | さあ急いで、残された時間があまりないよ
+The truth will come out sooner or later. | 真実は遅かれ早かれ明らかになるだろう
+How did this problem come about? | この問題はどのようにして起こったのですか
+He came down with a sudden fever. | 彼は突然熱を出して寝込んだ
+The total bill came to fifty dollars. | 請求額の合計は50ドルになった
+Come over to my place this evening. | 今晩うちに遊びに来てよ
+Go ahead and start without me. | 私を待たずに先に始めてください
+Let's go over the main points again. | 要点をもう一度おさらいしましょう
+Prices have gone up sharply recently. | 最近物価が急上昇している
+She went through a very tough time. | 彼女は非常に困難な時期を経験した
+That shirt goes well with your jacket. | そのシャツはあなたのジャケットによく合う
+The alarm went off at six sharp. | 目覚まし時計が6時きっかりに鳴った
+Milk goes bad quickly in hot weather. | 暑い天候では牛乳はすぐに傷む
+Go on with your story. | 話を続けなさい
+Don't go back on your promise. | 約束を破ってはいけない
+Go out of your way to help others. | わざわざ手間をかけて他人を助けなさい
+She dared to go against the majority opinion. | 彼女はあえて多数派の意見に反対した
+Go for a walk to clear your mind. | 頭をすっきりさせるために散歩に行きなさい
+Time goes by faster than we expect. | 時間は私たちが思うより早く過ぎ去る
+Let's go through with the original plan. | 当初の計画を最後までやり抜こう
+Don't go without sleep before an exam. | 試験前に寝ずに過ごしてはいけない
+Try not to go off the main topic during discussion. | 議論中に本題から外れないようにしなさい
+The new law will come into effect next April. | 新しい法律は来年4月に施行される
+It took time to come to terms with reality. | 現実を受け入れるには時間がかかった
+They came to an agreement after hours of talk. | 何時間もの話し合いの末に合意に達した
+Look on the bright side of things. | 物事の明るい面を見なさい
+The plan came under heavy criticism. | その計画は厳しい批判にさらされた
+New evidence came to light after decades of silence. | 何十年もの沈黙の末に新証拠が明るみに出た
+Education goes hand in hand with economic growth. | 教育は経済成長と密接に結びついている
+Look sharp or you will miss the signal. | 注意していないと合図を見落とすよ
+Someone will come to the rescue in a crisis. | 危機のときには誰かが助けに来てくれる
+Keep up the good work! | その調子で頑張り続けて！
+Keep in mind that time is limited. | 時間が限られていることを心に留めておきなさい
+Keep away from dangerous areas. | 危険な場所には近づかないで
+Keep track of your daily expenses. | 毎日の出費を記録しておきなさい
+It's hard to keep up with rapid changes. | 急速な変化についていくのは難しい
+Keep on trying until you succeed. | 成功するまで挑戦し続けなさい
+Keep an eye on your luggage. | 自分の荷物から目を離さないで
+Keep your voice down in the library. | 図書館では声を落としなさい
+Keep in touch even after graduation. | 卒業後も連絡を取り合おう
+Keep a promise once you make it. | 一度した約束は守りなさい
+Keep calm in an emergency. | 緊急時には落ち着きを保ちなさい
+The car broke down on the highway. | 車が高速道路で故障した
+A fire broke out in the warehouse. | 倉庫で火災が発生した
+They broke up after five years together. | 彼らは5年間の交際の末に別れた
+Break the complex problem down into steps. | 複雑な問題を段階に分解しなさい
+Burglars broke into the office last night. | 昨夜強盗が事務所に押し入った
+She broke into tears upon hearing the news. | その知らせを聞いて彼女はわっと泣き出した
+Break free from old habits. | 古い習慣から抜け出しなさい
+Let's call off the outdoor event. | 屋外イベントを中止にしましょう
+The situation calls for immediate attention. | その状況は直ちに対処することを必要としている
+I'll call on my grandmother tomorrow. | 明日祖母の家を訪ねるつもりだ
+Call me back when you are free. | 暇なときに折り返し電話してください
+Please call in a specialist. | 専門家を呼んでください
+That name calls to mind my childhood. | その名前は私の子ども時代を思い出させる
+Call up the customer support desk. | カスタマーサポート窓口に電話しなさい
+Carry out the experiment carefully. | 慎重に実験を実行しなさい
+Carry on with your research. | 研究を続けなさい
+She got carried away by excitement. | 彼女は興奮して我を忘れてしまった
+We can carry over unused vacation days. | 未使用の有給休暇を繰り越すことができる
+Keep from making hasty judgments. | 性急な判断を下すのを控える
+We must keep pace with technological advances. | 技術の進歩と歩調を合わせなければならない
+Keep your fingers crossed for me. | 私の成功を祈っていてね
+Keep a low profile for a while. | しばらく目立たないようにしなさい
+Tell a joke to break the ice at the meeting. | 会議で場の空気を和らげるために冗談を言おう
+She hopes to break the record in the final race. | 彼女は決勝レースで記録を破ることを願っている
+Break the news gently to the family. | 家族にその知らせを穏やかに伝えなさい
+Let's call it a day after finishing this report. | この報告書を終えたら今日は切り上げよう
+Leaders carry the weight of responsibility. | 指導者は責任の重みを背負っている
+They worked hard to keep body and soul together. | 彼らは最低限の生活を維持するために必死に働いた
+Keep your temper under control. | 癇癪を抑えて冷静でいなさい
+Always keep your options open. | 常に選択肢を広げておきなさい
+The shop managed to break even in the first year. | その店は初年度で収支トントンに持ち込んだ
+Calling someone names is unacceptable. | 人の悪口を言うことは許されない
+Her opinion carries weight in the decision process. | 彼女の意見は決定過程において影響力を持つ
+Let's keep the momentum going. | その勢いを維持し続けよう
+A cough broke the silence after a long pause. | 長い沈黙のあと咳払いが静寂を破った
+The campaign calls attention to safety regulations. | その運動は安全規則に注意を向けさせている
+Stay focused and keep out of trouble. | 集中を保ってトラブルに巻き込まれないようにしなさい
+Cut down on sugar and salt. | 砂糖と塩分を減らしなさい
+The power supply was cut off. | 電力供給が遮断された
+Don't cut in while someone is speaking. | 人が話している最中に口を挟まないで
+Cut out unnecessary expenses. | 不要な出費を切り詰めなさい
+He isn't cut out for desk work. | 彼はデスクワークには向いていない
+Cut across the park to save time. | 時間を節約するために公園を突っ切りなさい
+They cut short the trip due to bad weather. | 悪天候のため彼らは旅行を切り上げた
+Leaves fall off the trees in autumn. | 秋になると木の葉が落ちる
+He fell behind in his studies. | 彼は学業で遅れをとった
+I fell asleep during the movie. | 映画の途中で眠ってしまった
+The plan fell through at the last minute. | 計画は土壇場で失敗に終わった
+Fall back on your savings if needed. | 必要なら貯蓄に頼りなさい
+She fell in love with classical music. | 彼女はクラシック音楽に夢中になった
+Attendance fell short of our goal. | 出席者数は私たちの目標に届かなかった
+Hold on a second, please. | 少々お待ちください
+Traffic was held up by construction. | 工事のせいで交通が滞った
+Hold back your anger and listen. | 怒りを抑えて聞きなさい
+Hold onto the handrail on the stairs. | 階段では手すりにつかまりなさい
+Hold out hope until the very end. | 最後まで希望を持ち続けなさい
+This principle holds true in almost every case. | この原則はほぼすべてのケースで当てはまる
+They held the manager responsible for the mistake. | 彼らはそのミスについて責任者の責任を問うた
+We ran out of printing paper. | 印刷用紙が切れてしまった
+I ran into an old friend downtown. | 繁華街で旧友にばったり会った
+The dog was nearly run over by a car. | その犬は車にひかれそうになった
+Let's run through the presentation once more. | プレゼンをもう一度通して練習しよう
+Running away from difficult challenges solves nothing. | 困難な課題から逃げ出しても何も解決しない
+In the long run, honesty pays off. | 長い目で見れば、正直さは報われる
+You run a risk of losing everything. | すべてを失う危険を冒すことになる
+The town began to run short of fresh water. | その町は真水が不足し始めた
+She was held up as a model for others. | 彼女は他者の手本として掲げられた
+The team fell apart under heavy stress. | そのチームは強いストレスのもとで崩壊した
+Don't fall into the trap of complacency. | 自己満足の罠に陥ってはいけない
+Many seniors fall victim to online fraud. | 多くの高齢者がオンライン詐欺の被害に遭っている
+Cut ties with toxic acquaintances. | 有害な知人との関係を断ちなさい
+He tends to run out of patience quickly. | 彼はすぐに我慢の限界に達しがちだ
+Never hold a grudge against anyone. | 誰に対しても恨みを抱いてはいけない
+The crowd held their breath in suspense. | 観衆はハラハラして息をのんだ
+His joke fell flat despite great effort. | 彼の冗談は大いに頑張ったにもかかわらずウケなかった
+That policy runs counter to common sense. | その方針は常識に反している
+Never cut corners to save money. | お金を節約するために手抜きをしてはいけない
+She fell out with a close friend over money. | 彼女はお金のことで親しい友人と仲違いした
+Media outlets hold sway over public opinion. | メディアは世論に対して強い影響力を持つ
+The ceremony ran smoothly without any glitches. | 式典は何の支障もなく順調に進んだ
+This argument cuts both ways in this debate. | この議論ではその主張は両刃の剣となる
+They set up a new company in Tokyo. | 彼らは東京に新しい会社を設立した
+They set off early in the morning. | 彼らは朝早く出発した
+Set aside some time for reading. | 読書のためにいくらか時間を確保しなさい
+Winter has set in early this year. | 今年は冬が早く到来した
+Set an example for younger students. | 年下の生徒たちの手本になりなさい
+The delay set back the entire schedule. | その遅れが全体の予定を狂わせた
+She set out to achieve an ambitious goal. | 彼女は野心的な目標の達成に着手した
+They set free the captured birds. | 彼らは捕獲された鳥を放してやった
+What does UNESCO stand for? | ユネスコは何の略ですか
+I won't stand for rude behavior. | 無礼な振る舞いは我慢しない
+Her bright red coat stood out in the crowd. | 彼女の真っ赤なコートは人混みで目立っていた
+Stand by your friends in tough times. | 困難なときこそ友人の味方でいなさい
+Stand up for what you believe in. | 自分の信じるもののために立ち上がりなさい
+You stand a good chance of winning. | あなたには勝つ見込みが十分にある
+I work out at the gym three times a week. | 週に3回ジムで運動している
+Everything will work out fine in the end. | 最後にはすべてうまくいくよ
+We need to work out a fair solution. | 公平な解決策を練り出す必要がある
+Work on improving your pronunciation. | 発音の改善に取り組みなさい
+Walking helps work up an appetite before dinner. | 歩くことは夕食前の食欲を増進させるのに役立つ
+My grandfather passed away peacefully in his sleep. | 祖父は眠るように安らかに亡くなった
+Someone nearly passed out from extreme heat. | 猛暑で気を失いかけた人がいた
+Don't pass up a golden opportunity. | 絶好の機会を見送ってはいけない
+Families pass down traditions to the next generation. | 家族は伝統を次世代に受け継ぐ
+We pass by the museum on the way home. | 帰り道に博物館の前を通り過ぎる
+He tried to pass off a fake as genuine. | 彼は偽物を本物だと偽って通そうとした
+I hope to set foot in a foreign country someday. | いつか外国に足を踏み入れたいものだ
+Dry winds can set fire to fallen leaves. | 乾燥した風は落ち葉に火をつけることがある
+They want to settle down in a quiet town. | 彼らは静かな町に落ち着いて定住したいと思っている
+Don't settle for second best when you can improve. | 上を目指せるなら次善のもので妥協するな
+Pride can stand in the way of progress. | プライドは進歩の妨げになることがある
+Soon you must stand on your own two feet. | まもなく自分の足で自立しなければならない
+A short walk works wonders for your mood. | 短い散歩は気分に驚くほど良い効果がある
+We worked overtime to meet the deadline. | 締め切りに間に合わせるため残業した
+She passed the exam with flying colors. | 彼女は試験に見事な成績で合格した
+Don't pass judgment on others too quickly. | 他人に対して性急に判断を下してはいけない
+Let's set the record straight once and for all. | 誤解をきっぱりと正しましょう
+Always stand corrected when proven wrong. | 誤りが証明されたら素直に訂正を受け入れなさい
+Engineers worked around a technical limitation. | 技術者たちは技術的な制約を回避して対処した
+He set his heart on studying abroad. | 彼は留学することを強く心に決めた
+Travelers pass through customs at the airport. | 旅行者は空港で税関を通過する
+Guards stand watch at the main entrance. | 警備員が正面玄関で警備に立っている
+We work hand in glove with local partners. | 地元のパートナーと緊密に連携して働いている
+Good preparation sets the stage for future growth. | 十分な準備は将来の成長のための土台を整える
+She stood tall despite unfair criticism. | 彼女は不当な批判にもかかわらず堂々としていた
+Pick up a few local phrases before traveling. | 旅行前に現地のフレーズをいくつか覚えなさい
+Pick out the best gift for her birthday. | 彼女の誕生日にぴったりの贈り物を選びなさい
+Business usually picks up in spring. | 商売はたいてい春に上向く
+Don't pick on smaller children. | 自分より小さい子をいじめてはいけない
+Pull over to the side of the road. | 道路の脇に車を寄せなさい
+The train pulled in right on time. | 列車は定刻どおりに到着した
+They pulled off a stunning comeback. | 彼らは見事な逆転劇をやってのけた
+Pull together as a unified team. | 一つのまとまったチームとして協力しなさい
+The firm pulled out of the joint venture. | その会社は合弁事業から撤退した
+Check in at the hotel reception desk. | ホテルのフロントでチェックインしなさい
+Check out the latest research findings. | 最新の研究結果を確認しなさい
+Check up on your elderly neighbors occasionally. | 時々高齢の近所の人たちの様子を見に行きなさい
+I can't figure out how this works. | これがどう動くのか理解できない
+Figure in the travel expenses as well. | 旅費も計算に含めなさい
+The firm had to lay off workers during the recession. | 不況時に会社は従業員を一時解雇せざるを得なかった
+Lay out the plan clearly on one page. | 計画を1ページに分かりやすく提示しなさい
+The school laid down strict rules for safety. | 学校は安全のために厳しい規則を定めた
+He didn't show up for the appointment. | 彼は約束に姿を見せなかった
+Stop showing off your new watch. | 新しい時計を自慢するのはやめなさい
+We showed around the visitors from abroad. | 海外からの訪問者を案内した
+Fill in the missing information carefully. | 欠けている情報を注意深く記入しなさい
+Fill out this application form completely. | この申込書に漏れなく記入しなさい
+You will wear out your shoes from walking daily. | 毎日歩けば靴を履きつぶすだろう
+The painkiller will wear off in a few hours. | 痛み止めは数時間で効果が切れるだろう
+Point out errors politely during review. | レビューでは誤りを丁寧に指摘しなさい
+We cannot rule out the possibility of foul play. | 不正行為の可能性を除外することはできない
+The coach singled out one player for praise. | コーチは1人の選手を選び出して称賛した
+Leave out unnecessary details in your summary. | 要約では不要な詳細は省きなさい
+Never let down people who trust you. | 自分を信頼してくれる人を決して失望させるな
+Let go of past regrets and move on. | 過去の後悔を手放して前へ進みなさい
+She studied hard to catch up on missed classes. | 彼女は休んだ分の授業の遅れを取り戻すため猛勉強した
+We caught sight of a deer in the woods. | 森の中で鹿をちらりと見かけた
+He worked hard to live up to high expectations. | 彼は高い期待に応えるため一生懸命働いた
+Many retirees live on a modest pension. | 多くの退職者がささやかな年金で暮らしている
+You may end up paying more than expected. | 結局予想以上に払うことになるかもしれない
+Let's wind up the meeting on schedule. | 予定通り会議を締めくくりましょう
+Back up your files regularly. | ファイルを定期的にバックアップしなさい
+He refused to back down during a heated debate. | 彼は白熱した議論の中で引き下がることを拒んだ
+She aims to pay off her student loans early. | 彼女は学生ローンを早めに完済することを目指している
+Pay attention to subtle details. | 微細な点に注意を払いなさい
+Slow down near school zones for safety. | 安全のためスクールゾーンの近くでは減速しなさい
+We need to speed up the approval process. | 承認プロセスをスピードアップする必要がある
+Clear up the misunderstanding immediately. | 直ちに誤解を解きなさい
+Sum up the main argument briefly. | 主な主張を簡潔に要約しなさい
+Wrap up the discussion in five minutes. | 5分で議論をまとめなさい
+Because of the fog, flights were delayed. | 霧のため、フライトは遅延した
+The cancellation was due to heavy rain. | 中止は大雨によるものだった
+Thanks to your help, I succeeded. | あなたのおかげで成功しました
+Owing to illness, he stayed home. | 病気のため、彼は家にいた
+On account of budget cuts, we canceled it. | 予算削減のため、それを中止した
+As a result of hard work, she won. | 努力の結果、彼女は勝利した
+In case of fire, use the stairs. | 火災の場合は階段を使いなさい
+In the event of an emergency, call 119. | 緊急事態の際には119番しなさい
+On condition that you return it, take it. | 返すという条件で持って行ってよい
+As long as you try, you will improve. | 努力する限り、上達するだろう
+Provided that weather permits, we'll go. | 天候が許せば、私たちは行きます
+For the sake of peace, please compromise. | 平和のために妥協してください
+In order to pass, study every day. | 合格するために毎日勉強しなさい
+So as not to disturb them, walk quietly. | 彼らの邪魔をしないように静かに歩きなさい
+With a view to expanding, they hired staff. | 事業拡大を目指してスタッフを雇った
+For fear of failure, he didn't try. | 失敗を恐れて彼は挑戦しなかった
+By means of hard training, she grew strong. | 厳しい訓練によって彼女は強くなった
+By way of apology, he sent flowers. | お詫びのしるしとして彼は花を送った
+In favor of the new proposal, raise your hand. | 新しい提案に賛成の方は挙手してください
+In light of recent data, we changed plans. | 最近のデータに照らして計画を変更した
+Given the circumstances, we did well. | 状況を考えれば、私たちはよくやった
+Seeing that it's late, let's stop here. | もう遅いことだし、ここでやめよう
+Now that exams are over, relax a bit. | もう試験も終わったのだから、少しリラックスしなさい
+Supposing that it rains, what will we do? | もし雨が降ったらどうしますか
+Assuming that he is right, what follows? | 彼が正しいと仮定すると、何が言えるか
+In response to complaints, they acted quickly. | 苦情に応えて彼らは素早く行動した
+According to the weather forecast, it'll snow. | 天気予報によると雪が降るそうだ
+Judging from his tone, he was angry. | 彼の口調から判断すると、怒っていた
+Speaking of travel, where are you going? | 旅行といえば、どこに行くのですか
+Considering his age, he runs very fast. | 年齢を考慮すると彼はとても速く走る
+In proportion to effort, results appear. | 努力に比例して結果が現れる
+At the expense of health, don't overwork. | 健康を犠牲にしてまで働きすぎるな
+At the mercy of the storm, the ship drifted. | 嵐に翻弄されて船は漂流した
+In search of clean water, they walked far. | きれいな水を求めて彼らは遠くまで歩いた
+In pursuit of happiness, he moved abroad. | 幸福を追求して彼は海外へ移住した
+In exchange for help, I cooked dinner. | 手伝いのお礼に私は夕食を作った
+In return for kindness, send a card. | 親切のお返しにカードを送りなさい
+By virtue of persistence, she mastered it. | 粘り強さのおかげで彼女はそれを習得した
+For lack of evidence, the case closed. | 証拠不十分のためその事件は終了した
+Out of curiosity, I opened the box. | 好奇心からその箱を開けた
+Out of respect for elders, stand up. | 年長者への敬意から立ち上がりなさい
+Out of pity, he fed the stray cat. | かわいそうに思って彼は野良猫に餌をやった
+Under the influence of fatigue, he erred. | 疲労の影響で彼はミスをした
+On the grounds of safety, entry is banned. | 安全上の理由で立ち入りは禁止されている
+At the risk of failure, take the leap. | 失敗の危険を冒して思い切って跳びなさい
+Without regard to cost, buy the best. | 費用に関係なく最高のものを買いなさい
+Irrespective of nationality, all are welcome. | 国籍にかかわらず誰でも歓迎される
+Regardless of the weather, the race starts. | 天候にかかわらずレースは始まる
+Apart from math, all subjects are easy. | 数学を除けば、すべての科目は簡単だ
+But for your advice, I would have failed. | あなたの助言がなかったら失敗していただろう
+In spite of the pain, she kept smiling. | 痛みにもかかわらず彼女は微笑み続けた
+Despite the difficulties, we pushed on. | 困難にもかかわらず私たちは突き進んだ
+Even though it rained, we enjoyed hiking. | 雨が降ったけれどもハイキングを楽しんだ
+Whereas I like coffee, she prefers tea. | 私はコーヒーが好きなのに対し、彼女は紅茶を好む
+While he is strict, he is very fair. | 彼は厳しい一方で、とても公平だ
+On the contrary, it helped us grow. | それどころか、それは私たちの成長を助けた
+On the other hand, risks still remain. | 他方では、リスクが依然として残っている
+In contrast to last year, sales rose. | 昨年とは対照的に、売り上げは伸びた
+Unlike his brother, Tom is talkative. | 兄とは違って、トムはおしゃべりだ
+Instead of complaining, find a solution. | 文句を言う代わりに解決策を見つけなさい
+Rather than waiting, let's act now. | 待つよりもむしろ今行動しよう
+In addition to English, she speaks French. | 英語に加えて彼女はフランス語も話す
+Besides working full-time, he studies. | フルタイムで働くほかに、彼は勉強もしている
+As well as speed, accuracy matters. | スピードと同様に正確さも重要だ
+Not only students but also teachers joined. | 生徒だけでなく先生たちも参加した
+Furthermore, the cost is quite low. | さらにその上、費用はかなり安い
+Moreover, it saves a lot of time. | そのうえ、それは多くの時間を節約する
+In terms of quality, this brand leads. | 品質の点ではこのブランドがリードしている
+With respect to salary, let's discuss it. | 給与に関しては話し合いましょう
+Regarding the schedule, see the attachment. | 日程については添付資料をご覧ください
+Concerning your request, we approved it. | ご要望に関して、私たちは承認しました
+On behalf of our team, thank you. | チームを代表して感謝申し上げます
+In honor of the winner, a party was held. | 優勝者を称えてパーティーが開かれた
+In memory of the hero, a statue stands. | その英雄を記念して像が立っている
+In accordance with the law, pay taxes. | 法律に従って税金を納めなさい
+In line with our policy, refunds apply. | 方針に沿って返金が適用されます
+Compared with last month, traffic dropped. | 先月と比較して交通量は減少した
+In comparison with gold, silver is cheap. | 金と比べると銀は安い
+As for me, I prefer staying indoors. | 私に関して言えば、室内にいる方が好きだ
+As to the cause, experts disagree. | 原因については専門家の意見が分かれている
+To say nothing of cost, time is short. | 費用は言うまでもなく、時間も足りない
+Let alone run, I can barely walk. | 走るどころか、歩くことすらやっとだ
+Not to mention grammar, spelling counts. | 文法はもちろんのこと、綴りも重要だ
+So to speak, he is a walking dictionary. | いわば彼は生き字引きだ
+To be frank with you, I disagree. | 率直に言うと、私は反対です
+To tell the truth, I forgot the meeting. | 実を言うと、会議を忘れていました
+Strictly speaking, whales are mammals. | 厳密に言うと、クジラは哺乳類だ
+Generally speaking, morning air is fresh. | 一般的に言って、朝の空気は新鮮だ
+Roughly speaking, half of us agreed. | おおざっぱに言うと、私たちの半分が賛成した
+Believe it or not, I met the actor. | 信じられないかもしれないが、その俳優に会った
+Needless to say, sleep is essential. | 言うまでもなく、睡眠は不可欠だ
+Strange to say, no one noticed it. | 奇妙なことに、誰もそれに気づかなかった
+To make matters worse, it began to snow. | さらに悪いことに、雪が降り始めた
+To make a long story short, we won. | 手短に言うと、私たちが勝った
+Above all, stay safe on the trip. | 何よりも、旅行中は安全でいてね
+After all, practice makes perfect. | 結局のところ、習うより慣れろだ
+First of all, check your passport. | まず第一に、パスポートを確認しなさい
+At any rate, we must try again. | いずれにせよ、もう一度試さねばならない
+In short, the plan was a success. | 要するに、その計画は成功だった
+Attribute success to consistent effort. | 成功は継続的な努力のおかげだと考える
+Owe one's recovery to good doctors. | 回復したのは良い医師のおかげである
+Prevent accidents from happening again. | 事故が再び起こるのを防ぐ
+Keep children from playing near traffic. | 子どもたちが交通量の多い場所の近くで遊ぶのを止める
+Discourage students from giving up early. | 生徒が早々とあきらめないよう思いとどまらせる
+Protect your eyes from strong sunlight. | 強い日差しから目を守りなさい
+Distinguish fact from fiction carefully. | 事実と作り話を注意深く見分けなさい
+Tell right from wrong at an early age. | 幼いうちから善悪を見分ける
+Separate recyclable waste from trash. | リサイクル可能なゴミを一般ゴミと分けなさい
+Excuse me for keeping you waiting. | お待たせしてすみません
+Thank you for your prompt reply. | 迅速なお返事をありがとうございます
+Blame the delay on bad weather. | 遅延を悪天候のせいにする
+They accused him of stealing confidential data. | 彼らは機密データを盗んだとして彼を非難した
+Police suspect him of hiding the truth. | 警察は彼が真実を隠していると疑っている
+Remind me to call the dentist later. | あとで歯医者に電話するよう思い出させて
+This scent reminds me of my hometown in autumn. | この香りは秋の故郷を思い出させる
+We will inform applicants of the final decision. | 応募者に最終決定をお知らせします
+He convinced the jury of his innocence. | 彼は陪審員に自分の無実を確信させた
+Thieves robbed the bank of millions of dollars. | 強盗は銀行から数百万ドルを奪った
+The law shouldn't deprive citizens of basic freedoms. | 法律が市民から基本的な自由を奪ってはならない
+Rest can relieve patients of severe pain. | 安静は患者の激しい痛みを和らげることができる
+It is hard to cure someone of a bad habit. | 人の悪い癖を直すのは難しい
+Aid workers provide residents with clean drinking water. | 援助隊は住民に清潔な飲料水を供給している
+Local farms supply the factory with raw materials. | 地元の農場が工場に原材料を供給している
+We equipped the lab with modern computers. | 研究室に最新のコンピューターを備え付けた
+The mayor presented the winner with a gold medal. | 市長は優勝者に金メダルを授与した
+Poets often compare life to a long journey. | 詩人はしばしば人生を長い旅にたとえる
+I prefer reading books to watching TV. | テレビを見るより本を読む方が好きだ
+She devoted all her energy to research. | 彼女は全エネルギーを研究に捧げた
+He dedicated this book to his parents. | 彼はこの本を両親に捧げた
+Apply theory to real-world problems. | 理論を現実の問題に適用しなさい
+Adjust yourself to the new environment. | 新しい環境に自分を順応させなさい
+Firms must adapt to changing market conditions. | 企業は変化する市場状況に適応しなければならない
+Trees contribute to environmental conservation. | 木々は環境保護に貢献する
+Small steps lead to unexpected positive results. | 小さな一歩が予期しない良い結果につながる
+Carelessness can result in a huge financial loss. | 不注意は巨額の経済的損失という結果になりうる
+Many conflicts result from a lack of communication. | 多くの対立はコミュニケーション不足から生じる
+These issues stem from deep-rooted social problems. | これらの問題は根深い社会課題に由来する
+Many workers suffer from chronic lack of sleep. | 多くの労働者が慢性的な睡眠不足に苦しんでいる
+Athletes recover from a minor injury quickly. | スポーツ選手は軽傷から素早く回復する
+Everyone benefits from daily exercise routines. | 誰もが毎日の運動習慣から恩恵を受ける
+Refrain from using phones during meals. | 食事中のスマホ使用を控えなさい
+Drivers must abstain from alcohol before driving. | 運転手は運転前に飲酒を控えなければならない
+The textbook consists of five main chapters. | その教科書は5つの主要な章から成る
+True happiness consists in helping those in need. | 真の幸福は困っている人々を助けることにある
+Depend on reliable sources of news. | 信頼できるニュース源に頼りなさい
+Many commuters rely on public transportation daily. | 多くの通勤者が毎日公共交通機関を利用している
+Count on your teammates for support. | 支え合いはチームメイトを頼りにしなさい
+He insisted on paying for dinner tonight. | 彼は今夜の夕食代は自分が払うと言い張った
+Concentrate on one task at a time. | 一度に一つの作業に集中しなさい
+Focus on long-term goals rather than luck. | 運よりも長期的な目標に集中しなさい
+She succeeded in passing the bar exam. | 彼女は司法試験の合格に成功した
+Students participate in local volunteer work. | 生徒たちは地域のボランティア活動に参加する
+This university specializes in renewable energy systems. | この大学は再生可能エネルギーシステムを専門としている
+Leaders engage in constructive dialogue. | 指導者たちは建設的な対話に従事する
+Never interfere with someone's private life. | 決して他人の私生活に干渉してはいけない
+Staff deal with customer complaints calmly. | スタッフは顧客の苦情に落ち着いて対処する
+Teams cope with high pressure at work. | チームは職場の強いプレッシャーに対処する
+Companies must comply with all safety standards. | 企業はすべての安全基準を遵守しなければならない
+I agree with your colleague's opinion. | あなたの同僚の意見に賛成です
+Many citizens disagree with the proposed tax hike. | 多くの市民が提案された増税に反対している
+My birthday coincides with the national holiday. | 私の誕生日は国民の祝日と重なっている
+The bus nearly collided with an oncoming truck. | バスは対向トラックと衝突しかけた
+Local brands compete with rival companies globally. | 地元のブランドは世界規模でライバル企業と競争している
+We communicate with people across cultures. | 私たちは異文化の人々と意思疎通する
+She corresponds with a pen pal abroad. | 彼女は海外のペンパルと文通している
+People associate red with danger or passion. | 人々は赤を危険や情熱と結びつける
+Combine speed with careful planning. | スピードと入念な計画を組み合わせなさい
+They replaced old machines with digital ones. | 彼らは古い機械をデジタル機器に置き換えた
+You can substitute honey for refined sugar. | 精製糖の代わりにハチミツを使うことができる
+Airlines charge customers for extra baggage. | 航空会社は超過手荷物料金を顧客に請求する
+Ask for clarification when confused. | 混乱したときは説明を求めなさい
+Apologize for arriving ten minutes late. | 10分遅れたことを謝罪しなさい
+Insurance compensates for the loss of income. | 保険は収入の損失を埋め合わせる
+Online orders account for nearly half of all sales. | オンライン注文が全売上のほぼ半分を占めている
+Allow for unexpected delays in transit. | 輸送中の予期せぬ遅れを見込んでおきなさい
+She plans to apply for a scholarship next spring. | 彼女は来春奨学金に応募する予定だ
+Wait for the green light before crossing. | 渡る前に青信号を待ちなさい
+Many workers long for a peaceful weekend getaway. | 多くの働く人が穏やかな週末の休暇を切望している
+Nurses care for elderly family members. | 看護師が高齢の家族の世話を支える
+This emblem stands for freedom and equal rights. | この紋章は自由と平等の権利を象徴している
+Workers object to working unpaid overtime. | 労働者は無給残業をすることに反対している
+Young people look up to honest leaders. | 若者は誠実な指導者を尊敬する
+Stick to the original schedule. | 当初のスケジュールを守り通しなさい
+Refer to the manual for details. | 詳細についてはマニュアルを参照しなさい
+Respond to emails within twenty-four hours. | 24時間以内にメールに返信しなさい
+He belongs to a local sports club. | 彼は地元のスポーツクラブに所属している
+Please attend to urgent matters right away. | 急用の処理を直ちに行ってください
+Listen to constructive feedback openly. | 建設的なフィードバックに素直に耳を傾けなさい
+The speech appealed to young voters effectively. | その演説は若い有権者に効果的に訴えかけた
+Don't yield to temptation too easily. | 誘惑にあまりにも簡単に屈してはいけない
+I subscribe to a monthly science magazine. | 私は月刊の科学雑誌を定期購読している
+Consumers react quickly to market shifts. | 消費者は市場の変化に素早く反応する
+Resorting to violence is never right. | 暴力に訴えることは決して正しくない
+Don't conform to social expectations blindly. | 社会の期待に盲目的に従ってはいけない
+Workers adapt to remote working tools. | 社員はリモートワークのツールに適応する
+The board approved of the committee's final choice. | 理事会は委員会の最終選択を承認した
+The group consists of diverse cultural backgrounds. | そのグループは多様な文化的背景から成る
+Dispose of hazardous waste properly. | 有害廃棄物を適切に処理しなさい
+She dreams of becoming a surgeon someday. | 彼女はいつか外科医になることを夢見ている
+I heard of a new treatment for allergies. | アレルギーの新しい治療法について聞いた
+Think of creative ways to recycle. | リサイクルの創造的な方法を考えなさい
+Signs warn tourists of pickpockets downtown. | 看板が繁華街のスリについて観光客に警告している
+We assure clients of top-notch security. | 顧客に最高水準の安全性を保証します
+You are bound to succeed with that attitude. | その姿勢ならきっと成功するに違いない
+Many people are prone to catching colds in winter. | 多くの人が冬に風邪をひきやすい傾向がある
+She is accustomed to speaking in public. | 彼女は人前で話すことに慣れている
+Some staff are reluctant to accept sudden changes. | 一部のスタッフは急な変化を受け入れるのを渋っている
+He is eager to learn new digital skills. | 彼は新しいデジタルスキルを学びたがっている
+Students are anxious about the exam results. | 生徒たちは試験の結果について心配している
+We are aware of the potential risks. | 私たちは潜在的なリスクを認識している
+She is capable of solving complex puzzles. | 彼女は複雑なパズルを解く能力がある
+I am familiar with this software program. | 私はこのソフトウェアに精通している
+She is fond of classical piano music. | 彼女はクラシックピアノ音楽が好きだ
+Be proud of your team's dedication. | チームの献身を誇りに思いなさい
+He was ashamed of telling a lie. | 彼はうそをついたことを恥じていた
+It's unwise to be jealous of others' success. | 他人の成功をうらやましく思うのは賢明でない
+I am tired of doing repetitive chores. | 単調な雑用をすることにうんざりしている
+We are sick of hearing the same excuse. | 同じ言い訳を聞くのにはもううんざりだ
+Don't be afraid of making minor mistakes. | 小さなミスをすることを恐れないで
+We are short of time before the deadline. | 締め切り前で時間が不足している
+Kids are full of energy early in the morning. | 子どもたちは朝早くからエネルギーに満ちている
+Her work is worthy of international recognition. | 彼女の仕事は国際的な評価に値する
+This roof is typical of traditional architecture. | この屋根は伝統建築の典型である
+He is financially independent of parental support. | 彼は親の支援から経済的に自立している
+Shoppers are conscious of environmental impact. | 買い物客は環境への影響を意識している
+The driver was guilty of violating traffic laws. | その運転手は交通法規に違反した罪があった
+He was proved innocent of all criminal charges. | 彼はすべての刑事告訴において無実と証明された
+I am confident of passing the interview. | 面接に合格する自信がある
+We are certain of the exact arrival time. | 正確な到着時刻を確信している
+Tourists may be ignorant of basic local customs. | 観光客は基本的な現地の習慣を知らないことがある
+Admission is free of charge for children under six. | 6歳未満の子どもは入場無料だ
+That argument is devoid of any logical sense. | その主張はいかなる論理的意味も欠いている
+He is absorbed in reading a mystery novel. | 彼はミステリー小説を読むのに夢中になっている
+She is immersed in learning Japanese culture. | 彼女は日本文化を学ぶことに没頭している
+Many teens are interested in artificial intelligence. | 多くの十代が人工知能に興味がある
+Residents are involved in community cleanup drives. | 住民は地域の清掃活動に参加している
+The firm is engaged in designing eco-friendly homes. | その会社は環境に優しい住宅の設計に従事している
+He was dressed in a dark navy suit. | 彼は濃紺のスーツを着ていた
+The hotel is located in the heart of the city. | そのホテルは街の中心部に位置している
+Spinach is rich in vitamins and minerals. | ほうれん草はビタミンとミネラルが豊富である
+Some graduates are lacking in practical work experience. | 実務経験が不足している卒業生もいる
+She is proficient in three foreign languages. | 彼女は3つの外国語に堪能である
+The teacher is strict with deadlines and rules. | その先生は締め切りと規則に厳しい
+Guests were satisfied with the hotel service. | 宿泊客はホテルのサービスに満足していた
+He was disappointed with the final score. | 彼は最終スコアにがっかりしていた
+The coach is pleased with the rapid progress. | コーチは急速な進歩に喜んでいる
+The mall is crowded with shoppers on weekends. | 週末はモールが買い物客で混雑している
+The peaks are covered with fresh white snow. | 山頂は新雪で覆われている
+The hall was filled with hope for the future. | 会場は未来への希望で満たされていた
+Every boat is equipped with modern safety gear. | すべての船に最新の安全装備が備えられている
+This dish is familiar to locals in this area. | この料理はこの地域の地元の人々によく知られている
+Kyoto is known for its delicious street food. | 京都はおいしい食べ歩きグルメで知られている
+He is known as the father of modern physics. | 彼は近代物理学の父として知られている
+This town is famous for scenic mountain views. | この町は風光明媚な山の景色で有名だ
+She is responsible for managing the budget. | 彼女は予算管理の責任を負っている
+This course is suitable for beginners of all ages. | この講座はあらゆる年齢の初心者に適している
+Students are eligible for a full tuition refund. | 学生は学費の全額返金の資格がある
+I am grateful to everyone who helped. | 助けてくれたすべての人に感謝している
+We are thankful for safe travels home. | 無事に帰宅できたことに感謝している
+Plastic waste is harmful to marine ecosystems. | プラスチックごみは海洋生態系に有害である
+Walking is beneficial to mental and physical health. | 歩くことは心身の健康に有益である
+Trust is essential to long-term stability. | 信頼は長期的な安定に不可欠である
+Clean water is vital to the survival of species. | きれいな水は種の存続にとって極めて重要である
+Don't be indifferent to political debates. | 政治的議論に無関心であってはいけない
+Plants are sensitive to sudden temperature drops. | 植物は急な気温低下に敏感だ
+Some people are allergic to peanuts and shellfish. | ピーナッツと甲殻類にアレルギーがある人もいる
+Many locals are opposed to raising property taxes. | 多くの地元住民が固定資産税の引き上げに反対している
+He is addicted to checking social media. | 彼はSNSをチェックすることに中毒になっている
+Our staff is committed to quality customer care. | 当社スタッフは質の高い顧客対応に尽力している
+She is dedicated to advancing medical science. | 彼女は医学の発展に献身している
+He is devoted to teaching young children. | 彼は幼い子どもを教えることに専念している
+Outdoor plans are subject to sudden weather changes. | 屋外の予定は急な天候変化の影響を受けることがある
+This team is subordinate to the regional director. | このチームは地域統括部長の傘下にある
+The new chip is superior to older models in speed. | 新型チップは速度の点で旧型モデルより優れている
+This brand is inferior to none in craftsmanship. | このブランドは職人技において誰にも劣らない
+Sign the form prior to the official announcement. | 公式発表より前にその用紙に署名しなさい
+He is senior to me by three years. | 彼は私より3歳年上である
+She is junior to him in the company. | 彼女は社内で彼より後輩である
+This layout is similar to the previous design. | このレイアウトは以前のデザインと似ている
+The copy is identical to the original painting. | その複製は原画と全く同じである
+The result was contrary to popular belief. | その結果は一般的な通念に反していた
+She proved equal to the challenging task. | 彼女はその困難な任務をこなす力があることを示した
+The cafe is adjacent to the central train station. | そのカフェは中央駅に隣接している
+Both sides are close to reaching a compromise. | 双方とも妥協点に達する寸前だ
+The train is due to arrive at five o'clock. | 列車は5時に到着する予定だ
+It is likely to rain later tonight. | 今夜遅くに雨が降りそうだ
+That event is unlikely to happen anytime soon. | その出来事は当分起こりそうにない
+Workers are supposed to wear a helmet here. | ここでは作業員はヘルメットを着用することになっている
+I am about to leave the office now. | 今ちょうどオフィスを出るところだ
+She is willing to lend a helping hand. | 彼女は喜んで手を貸すつもりがある
+I am inclined to agree with your view. | 私はあなたの意見に賛成する傾向がある
+People are apt to forget names under stress. | 人は緊張すると名前を忘れがちだ
+Renters may be liable to pay for damages. | 借主は損害に対して賠償責任を負う場合がある
+Drivers are obliged to follow safety guidelines. | 運転手は安全指針に従う義務がある
+They were forced to cancel due to illness. | 彼らは病気のため中止を余儀なくされた
+Many buyers are tempted to purchase the latest gadget. | 多くの購入者が最新ガジェットを買いたい誘惑に駆られる
+Everyone was amazed at how fast she learned. | 誰もが彼女の上達の速さに驚いた
+We were surprised at the sudden turn of events. | 私たちは事態の急変に驚いた
+The town was shocked at the news of the closure. | 町の人々は閉鎖の知らせにショックを受けた
+She is good at organizing messy data. | 彼女は散らかったデータを整理するのが得意だ
+I am poor at remembering people's faces. | 人の顔を覚えるのが苦手だ
+He was mad at missing the last train. | 彼は終電を逃したことに腹を立てていた
+She was angry with him for being late. | 彼女は遅刻したことで彼に怒っていた
+Scientists shed light on the ancient mystery. | 科学者たちは古代の謎に光を当てて解明した
+Education plays a crucial role in economic growth. | 教育は経済成長において極めて重要な役割を果たす
+Take into consideration all viewpoints. | すべての視点を考慮に入れなさい
+Analysts draw a conclusion from reliable data. | 分析家は信頼できるデータから結論を導き出す
+Programs aim to bridge the gap between rich and poor. | 施策は貧富の差を埋めることを目指している
+This discovery paved the way for medical breakthroughs. | この発見が医学的躍進への道を開いた
+The policy sparked a debate on privacy rights. | その方針がプライバシー権に関する議論を引き起こした
+Campaigns raise awareness about ocean pollution. | キャンペーンが海洋汚染に対する意識を高める
+Climate shifts pose a threat to global biodiversity. | 気候変動は世界の生物多様性に脅威をもたらす
+Leaders must address the root cause of poverty. | 指導者は貧困の根本原因に取り組まねばならない
+Researchers gain insight into human behavior. | 研究者たちは人間の行動に対する洞察を得る
+New findings cast doubt on the study's validity. | 新たな発見がその研究の妥当性に疑問を投げかけた
+Ice cores provide evidence for climate change. | 氷床コアが気候変動の証拠を提供する
+Members reached a consensus after long debate. | メンバーは長い議論の末に合意に達した
+Make a clear distinction between facts and opinions. | 事実と意見を明確に区別しなさい
+Schools lay emphasis on critical thinking skills. | 学校は批判的思考力に重点を置いている
+Parents place importance on early education. | 親は幼児教育を重視している
+Reviews exert a strong influence on consumers. | レビューは消費者に強い影響を及ぼす
+Technology has a profound impact on society. | テクノロジーは社会に深い影響を与える
+The region underwent a rapid transformation. | その地域は急速な変革を遂げた
+She made a significant contribution to science. | 彼女は科学に大きな貢献をした
+Teams foster a culture of open innovation. | チームは開かれた革新の文化を育む
+Ecosystems maintain a delicate balance in nature. | 生態系は自然界の繊細なバランスを保つ
+Utilities must meet the growing demand for clean energy. | 電力会社はクリーンエネルギーへの高まる需要を満たさねばならない
+It helps to strike a balance between work and life. | 仕事と生活のバランスを取ることが大切だ
+The new drug yielded promising results in clinical trials. | その新薬は臨床試験で有望な結果をもたらした
+The agency came under scrutiny from regulators. | その機関は規制当局の厳しい調査を受けた
+Classic novels stand the test of time across centuries. | 古典小説は何世紀にもわたって時の試練に耐える
+The lecture sparked interest among young researchers. | その講義は若手研究者の間に関心を呼び起こした
+Monuments serve as a reminder of past mistakes. | 記念碑は過去の過ちを思い出させる教訓として役立つ
+Trends reflect a shift in consumer values. | トレンドは消費者の価値観の変化を反映している
+Experiments challenge conventional wisdom in physics. | 実験は物理学における従来の常識に異議を唱える
+Scientists validate the hypothesis through testing. | 科学者たちは実験を通じて仮説を検証する
+Studies establish a direct link between diet and health. | 研究は食事と健康の直接的な関連を立証している
+Scandals undermine public trust in institutions. | スキャンダルは機関に対する国民の信頼を損なう
+Remote tools accelerate the pace of digital change. | リモートツールがデジタル変革のペースを加速させる
+Automation can alleviate the burden on healthcare workers. | 自動化は医療従事者の負担を軽減できる
+Fact-checking helps curb the spread of misinformation. | ファクトチェックは誤情報の拡散を抑えるのに役立つ
+Cities promote sustainable urban development. | 都市は持続可能な都市開発を促進している
+Nations tackle complex global challenges together. | 各国は複雑な地球規模の課題に共に取り組む
+Firms navigate through uncertain economic times. | 企業は先行き不透明な経済状況を切り抜ける
+Workers adapt to rapidly evolving technologies. | 働く人々は急速に進化する技術に適応する
+Museums preserve cultural heritage for future generations. | 博物館は将来世代のために文化遺産を保存する
+Teams enhance productivity without sacrificing quality. | チームは品質を犠牲にせず生産性を高める
+Checklists minimize the risk of human error. | チェックリストは人為的ミスのリスクを最小限に抑える
+Engineers maximize the efficiency of solar panels. | 技術者たちは太陽光パネルの効率を最大化する
+Planners assess the long-term consequences carefully. | 計画担当者は長期的な影響を慎重に評価する
+Banks implement strict measures against fraud. | 銀行は詐欺に対する厳しい対策を実施する
+Mediators reconcile conflicting interests peacefully. | 仲介者は対立する利害を平和的に調整する
+Teams overcome major obstacles through teamwork. | チームはチームワークによって大きな障害を乗り越える
+Scientists explore alternative sources of fuel. | 科学者たちは代替燃料源を探求している
+Readers should interpret the statistics with caution. | 読者は統計データを慎重に解釈すべきだ
+Editors verify the accuracy of every citation. | 編集者はすべての引用の正確さを検証する
+Managers formulate a comprehensive action plan. | 管理者は包括的な行動計画を策定する
+Trials demonstrate the effectiveness of the vaccine. | 臨床試験はワクチンの有効性を実証している
+Speakers illustrate the theory with concrete examples. | 講演者は具体例を挙げてその理論を説明する
+Authors highlight key findings in the summary. | 著者は要約の中で主要な発見を強調する
+Analysts examine the issue from multiple angles. | 分析家は複数の視点からその問題を検証する
+Reviewers identify potential flaws in the argument. | 査読者は議論の中の潜在的な欠陥を特定する
+Consultants evaluate the feasibility of the project. | コンサルタントはプロジェクトの実現可能性を評価する
+Translation tools facilitate communication across borders. | 翻訳ツールは国境を越えたコミュニケーションを促進する
+Turbines generate enough electricity for the town. | タービンは町に十分な電力を生み出す
+Investments stimulate economic recovery after a crisis. | 投資は危機後の経済回復を刺激する
+Councils allocate funds to essential public services. | 議会は不可欠な公共サービスに資金を配分する
+Laws regulate emissions from heavy industry. | 法律が重工業からの排出ガスを規制する
+Teams eliminate unnecessary steps in the workflow. | チームは作業手順の不要な工程を排除する
+Satellites monitor changes in ocean temperatures. | 人工衛星が海水温の変化を監視する
+Models predict future trends using historical data. | モデルは過去のデータを使って将来の傾向を予測する
+Telescopes confirm the existence of distant planets. | 望遠鏡が遠く離れた惑星の存在を確認する
+Researchers reveal hidden patterns in genetic code. | 研究者は遺伝コードの中の隠れたパターンを明らかにする
+Authors support the claim with solid statistics. | 著者は確かな統計でその主張を裏付ける
+Debaters refute the opposing argument politely. | 討論者は反対意見に丁寧に反論する
+Scientists acknowledge the limitations of the study. | 科学者は研究の限界を認める
+Writers synthesize information from diverse sources. | 筆者は多様な情報源から情報を統合する
+Teachers cultivate critical reading habits early. | 教師は早い段階から批判的読解の習慣を養う
+Travel broadens one's horizons significantly. | 旅行は人の視野を大きく広げる
+Courses deepen understanding of global history. | 講座は世界史への理解を深める
+Summits strengthen cooperation among member nations. | 首脳会議は加盟国間の協力を強化する
+Scholarships ensure equal access to quality education. | 奨学金は質の高い教育への平等な機会を確保する
+Constitutions guarantee basic human rights for everyone. | 憲法はすべての人に基本的人権を保証する
+Exports help sustain steady growth over the decade. | 輸出は10年間にわたり着実な成長を維持するのに役立つ
+Software transforms raw data into useful insights. | ソフトウェアは生データを役立つ知見へと変換する
+Rate hikes can trigger a chain reaction in the economy. | 利上げは経済に連鎖反応を引き起こすことがある
+Forests mitigate the effects of climate change. | 森林は気候変動の影響を緩和する
+Firms offset carbon emissions by planting trees. | 企業は植樹によって炭素排出を相殺する
+Clinics prioritize preventive care over treatment. | 診療所は治療よりも予防ケアを優先する
+Engineers integrate renewable power into the grid. | 技術者は再生可能電力を送電網に統合する
+Boards standardize testing procedures nationwide. | 委員会は全国的に検査手順を標準化する
+Farmers optimize the use of limited water resources. | 農家は限られた水資源の利用を最適化する
+Startups reinvent traditional business models. | 起業家は従来のビジネスモデルを再構築する
+Islands diversify the economy beyond tourism. | 島々は観光業以外にも経済を多角化する
+Reserves stabilize food prices during shortages. | 備蓄は不足時の食料価格を安定させる
+Projects revitalize declining rural communities. | プロジェクトは衰退する農村地域を活性化する
+Transparency empowers citizens through open information. | 透明性は開かれた情報によって市民に力を与える
+Encryption safeguards sensitive personal information. | 暗号化は機密性の高い個人情報を保護する
+Reporters uphold ethical standards in journalism. | 記者は報道における倫理基準を守る
+Never compromise privacy for convenience. | 利便性のためにプライバシーを妥協してはならない
+Agencies adopt a balanced approach to regulation. | 当局は規制に対してバランスの取れた姿勢をとる
+Leaders foster mutual respect in diverse teams. | 指導者は多様なチーム内で相互尊重を育む
+Designers draw inspiration from nature's designs. | デザイナーは自然の造形から着想を得る
+Please confirm receipt of this email. | このメールの受領をご確認願います
+The meeting is scheduled for Thursday. | 会議は木曜日に予定されています
+We are running slightly behind schedule. | 予定よりわずかに遅れています
+The project was completed ahead of schedule. | プロジェクトは予定より前倒しで完了した
+Make sure the report is submitted on time. | 報告書を時間通りに提出してください
+Our flight arrived right on schedule. | 私たちの便は定刻通りに到着した
+Please notify us well in advance. | 十分前もってお知らせください
+Tickets must be booked in advance. | チケットは事前に予約する必要があります
+We regret to inform you of the delay. | 遅延をお知らせすることになり遺憾です
+Thank you for your continued patronage. | 平素よりご愛顧いただきありがとうございます
+Please find attached the latest invoice. | 最新の請求書を添付いたしましたのでご確認ください
+Let me know if you need anything else. | 他に必要なものがあればお知らせください
+Feel free to contact us at any time. | いつでもお気軽にお問い合わせください
+Do not hesitate to ask questions. | 遠慮なく質問してください
+In compliance with company policy, sign here. | 社則に従い、こちらに署名してください
+All employees must adhere to the code. | 全従業員は規定を順守しなければならない
+Applicants should possess relevant experience. | 応募者は関連する経験を持っている必要があります
+She was promoted to senior manager. | 彼女はシニアマネージャーに昇進した
+He decided to step down as CEO. | 彼はCEOを退任することを決めた
+We are currently looking for qualified staff. | 現在、有資格のスタッフを募集しています
+The position requires fluency in English. | その職位は流暢な英語力を必要とします
+Candidates will be evaluated on merit. | 候補者は能力に基づいて評価されます
+Please submit your resume by Friday. | 金曜日までに履歴書を提出してください
+We offer a competitive salary package. | 競争力のある給与パッケージを提供しています
+Full training will be provided upon hiring. | 採用時に充実した研修が提供されます
+The contract expires at the end of March. | 契約は3月末で満了となります
+Both parties agreed to renew the contract. | 双方は契約を更新することに同意した
+Terms and conditions are subject to change. | 利用規約は変更される場合があります
+Prices include tax and shipping fees. | 価格には税金と送料が含まれています
+Customers are entitled to a full refund. | 顧客は全額返金を受ける権利がある
+This warranty covers defects for one year. | この保証は1年間の不具合をカバーします
+Defective items will be replaced free of charge. | 不良品は無料で交換いたします
+Please keep your receipt as proof of purchase. | 購入証明としてレシートを保管してください
+Orders placed before noon ship today. | 正午までのご注文は本日発送されます
+The item is currently out of stock. | その商品は現在在庫切れです
+New inventory will arrive next Tuesday. | 新しい在庫は来週火曜日に到着します
+Discounts apply only to bulk purchases. | 割引は大口購入にのみ適用されます
+We aim to exceed customer expectations. | 顧客の期待を上回ることを目指しています
+Customer satisfaction is our top priority. | 顧客満足が私たちの最優先事項です
+Quarterly sales exceeded initial forecasts. | 四半期売上は当初の予測を上回った
+Revenue increased by ten percent this year. | 今年の収益は10パーセント増加した
+Operating costs need to be reduced. | 運営コストを削減する必要がある
+We must cut down on travel expenses. | 出張費を削減しなければならない
+The merger created an industry leader. | その合併により業界のリーダーが誕生した
+We acquired a promising tech startup. | 有望なテック系新興企業を買収した
+The company plans to expand overseas. | その会社は海外展開を計画している
+Let's brainstorm ideas for the campaign. | キャンペーンのアイデアを出し合いましょう
+The product launch was a huge success. | 新製品の発売は大成功だった
+Marketing efforts boosted brand awareness. | マーケティング施策がブランド認知度を高めた
+Please review the draft before printing. | 印刷前に下書きを確認してください
+I would appreciate your prompt feedback. | 迅速なフィードバックをいただければ幸いです
+Sorry for the inconvenience this may cause. | ご不便をおかけして申し訳ありません
+Thank you for your patience and cooperation. | ご辛抱とご協力に感謝いたします
+The conference room is occupied right now. | 会議室はただいま使用中です
+Let's reschedule the call for tomorrow. | 通話を明日に予定変更しましょう
+Could you fill in for me on Monday? | 月曜日に私の代理を務めてもらえますか
+He is currently out on a business trip. | 彼は現在出張中です
+She is on maternity leave until October. | 彼女は10月まで産休中です
+Please leave a message after the tone. | 発信音のあとにメッセージを残してください
+I will transfer you to the sales desk. | 営業窓口におつなぎします
+Hold the line while I check the file. | ファイルを確認しますのでそのままお待ちください
+We got disconnected due to poor reception. | 電波が悪くて通話が切れてしまいました
+Let's touch base again early next week. | 来週初めにまた連絡を取り合いましょう
+Keep me posted on any new updates. | 新しい情報があれば私にも知らせてください
+Please keep this information strictly confidential. | この情報は厳秘にしておいてください
+We reached a mutually beneficial deal. | 互いに利益のある取引で合意に達した
+Sign on the dotted line to finalize. | 確定するには点線上に署名してください
+Our branch office is undergoing renovation. | 当支店は現在改装工事中です
+Parking is available behind the building. | 駐車場は建物の裏手にあります
+Visitors must wear an ID badge at all times. | 来訪者は常時IDバッジを着用せねばなりません
+Access is restricted to authorized staff only. | 立ち入りは許可されたスタッフのみに制限されています
+Follow the safety guidelines strictly. | 安全指針に厳格に従ってください
+Emergency exits are marked in green. | 非常口は緑色で表示されています
+Inspect the equipment before every shift. | 毎回のシフト前に機材を点検しなさい
+Report any malfunctions to your supervisor. | 故障があれば上司に報告しなさい
+The system crashed due to heavy traffic. | アクセス集中によりシステムがダウンした
+IT support is working to resolve the issue. | ITサポートが問題解決にあたっています
+Service will resume shortly after maintenance. | メンテナンス後、間もなくサービスが再開されます
+Make a backup copy of important files. | 重要ファイルのバックアップを取りなさい
+Update your password every ninety days. | 90日ごとにパスワードを更新しなさい
+Don't share login credentials with anyone. | ログイン情報を誰とも共有しないで
+The deadline has been extended by two days. | 締め切りは2日間延長されました
+Submit your expense claim by month-end. | 月末までに経費精算書を提出しなさい
+Reimbursement takes about two weeks. | 払い戻しには約2週間かかります
+We need to streamline our approval flow. | 承認フローを効率化する必要がある
+Assign clear roles to each team member. | 各チームメンバーに明確な役割を割り当てなさい
+Delegate routine tasks to save time. | 時間を節約するため日常業務を委任しなさい
+Collaborate closely with the design team. | デザインチームと緊密に協力しなさい
+Meet the client's strict quality standards. | 顧客の厳しい品質基準を満たしなさい
+Deliver the finished goods before Friday. | 金曜日までに完成品を納品しなさい
+Maintain professional etiquette at work. | 職場ではプロとしての礼儀を保ちなさい
+Dress appropriately for the client visit. | 顧客訪問にふさわしい服装をしなさい
+Arrive at the venue fifteen minutes early. | 会場には15分前に到着しなさい
+Check the agenda prior to the meeting. | 会議の前に議題を確認しなさい
+Take minutes during the board meeting. | 取締役会の最中に議事録を取りなさい
+Circulate the summary to all attendees. | 全出席者に要約を回覧しなさい
+Follow up with potential clients promptly. | 見込み客に迅速にフォローアップしなさい
+Build long-term trust with our partners. | パートナーと長期的な信頼関係を築きなさい
+Strive for excellence in every detail. | 細部に至るまで卓越性を追求しなさい
+I cannot help laughing at that joke. | その冗談には笑わずにはいられない
+There is no use crying over spilled milk. | 覆水盆に返らず（過ぎたことを悔やんでも無駄だ）
+It goes without saying that health matters. | 健康が大切なのは言うまでもない
+You might as well start right now. | 今すぐ始めた方がよい（始めるのも同然だ）
+We may as well enjoy the rainy day indoors. | 雨の日は室内で楽しんだ方がましだ
+I would rather stay home than go out. | 外出するよりはむしろ家にいたい
+I prefer walking to taking a crowded bus. | 混んだバスに乗るより歩く方が好きだ
+He is too proud to admit his mistake. | 彼はプライドが高すぎて間違いを認められない
+She is kind enough to help strangers. | 彼女は親切にも見知らぬ人を助けてくれる
+So tired was he that he slept instantly. | 彼はとても疲れていたので即座に眠った
+Such was the force that windows shattered. | その力は凄まじく窓ガラスが割れたほどだった
+Hardly had I arrived when it rained. | 私が到着するやいなや雨が降った
+No sooner had she left than he called. | 彼女が出かけた途端に彼から電話があった
+Scarcely had we started when power failed. | 私たちが始めたばかりの時に停電した
+Not until midnight did the noise stop. | 真夜中になってようやくその騒音は止んだ
+Only after failing did I learn the lesson. | 失敗して初めてその教訓を学んだ
+Little did I know what lay ahead. | 先に何が待ち受けているか私は少しも知らなかった
+Never have I seen such a breathtaking view. | これほど息をのむ景色は一度も見たことがない
+Seldom do we get such a rare chance. | これほど珍しい機会はめったにない
+If I were you, I would accept it. | もし私があなたなら、それを受け入れるだろう
+Had I known earlier, I would have helped. | もっと早く知っていたら、助けたのに
+Were it not for water, life would vanish. | もし水がなければ、生命は消滅するだろう
+It is high time we took action. | もう私たちが行動を起こすべき時だ
+I wish I could speak Spanish fluently. | スペイン語を流暢に話せたらいいのに
+He talks as if he knew everything. | 彼はまるで何でも知っているかのように話す
+No matter how hard it is, keep going. | どんなに難しくても、続けなさい
+Whatever happens, stay calm and focused. | 何が起ころうとも、落ち着いて集中を保ちなさい
+Whoever wins will represent our school. | 誰が勝っても私たちの学校を代表することになる
+The more you read, the wiser you become. | 読めば読むほど、賢くなる
+He is not so much a scholar as a poet. | 彼は学者というよりはむしろ詩人だ
+She is no less intelligent than her sister. | 彼女は姉に劣らず知的だ
+He spent no more than ten dollars. | 彼は10ドルしか使わなかった
+She read no fewer than fifty books. | 彼女は50冊もの本を読んだ
+A whale is no more a fish than a horse is. | クジラが魚でないのは馬が魚でないのと同じだ
+It is not that I dislike you. | あなたのことが嫌いだというわけではない
+Not because it's easy, but because it's right. | 簡単だからではなく、正しいからだ
+All you have to do is press start. | あなたがすべきことはスタートを押すことだけだ
+What matters most is your attitude. | 最も重要なのはあなたの姿勢だ
+What is called culture varies by region. | いわゆる文化というものは地域によって異なる
+What with work and study, I am busy. | 仕事やら勉強やらで忙しい
+Be it rain or shine, the market opens. | 雨天決行で市場は開かれる
+Far from helping, he made things worse. | 助けるどころか、彼は事態を悪化させた
+Needless to say, preparation is key. | 言うまでもなく、準備が鍵だ
+Suffice it to say that we succeeded. | 私たちが成功したと言えば十分だろう
+Come what may, I will stand by you. | 何が起ころうとも、私はあなたの味方だ
+Used properly, this tool saves hours. | 適切に使えば、この道具は何時間も節約できる
+Compared with others, this option is safe. | 他と比べてこの選択肢は安全だ
+Weather permitting, we will dine outside. | 天候が許せば外で夕食をとるつもりだ
+All things considered, it was a fair deal. | あらゆることを考慮すると妥当な取引だった
+It is worth visiting at least once. | 少なくとも一度は訪れる価値がある
+At first glance, the problem looked simple. | 一見すると、その問題は簡単に見えた
+Once in a while, take a complete break. | 時々は完全に休みをとりなさい
+Every now and then, we eat out together. | 時々私たちは一緒に外食する
+Sooner or later, hard work pays off. | 遅かれ早かれ努力は報われる
+In the meantime, prepare the slides. | その間にスライドを準備しておきなさい
+From time to time, review your notes. | 時々ノートを見直しなさい
+For the time being, use the spare room. | 当分の間、予備の部屋を使いなさい
+Before long, spring will arrive again. | まもなく春が再びやって来るだろう
+All of a sudden, the lights went out. | 突然、明かりが消えた
+Out of nowhere, a deer jumped onto the road. | どこからともなく鹿が道に飛び出してきた
+By and large, the feedback was positive. | 概して、反応は好意的だった
+On the whole, the event went smoothly. | 全体として、イベントは順調に進んだ
+In general, mornings are my productive hours. | 一般的に、朝は私の生産的な時間だ
+For the most part, students enjoyed it. | 大部分において生徒たちはそれを楽しんだ
+To some extent, I agree with your point. | ある程度まではあなたの意見に賛成だ
+To a great extent, luck plays a role. | かなりの程度、運が役割を果たす
+At least thirty people attended today. | 今日少なくとも30人が出席した
+At most, the repair takes twenty minutes. | 修理にはせいぜい20分しかかからない
+At the latest, arrive by nine thirty. | 遅くとも9時半までには到着しなさい
+At the earliest, results come next Monday. | 早くても結果は来週月曜日に出る
+In no time, the room was spotless. | あっという間に部屋はピカピカになった
+Around the clock, nurses care for patients. | 24時間体制で看護師が患者をケアする
+Day in and day out, he practiced piano. | 毎日毎日、彼はピアノを練習した
+Once and for all, settle this dispute. | きっぱりとこの争いに決着をつけなさい
+Little by little, my vocabulary grew. | 少しずつ私の語彙は増えていった
+Step by step, you will reach the top. | 一歩一歩進めば頂上にたどり着くよ
+Side by side, they worked toward peace. | 肩を並べて彼らは平和に向けて働いた
+Face to face, we can talk more clearly. | 直接顔を合わせれば、より明確に話せる
+Hand in hand, walk down the path. | 手を取り合って小道を歩きなさい
+Back to back, we had two meetings. | 連続して2つの会議があった
+From scratch, she built a thriving bakery. | ゼロから彼女は繁盛するパン屋を築いた
+On purpose, he left the door unlocked. | わざと彼はドアの鍵を開けたままにした
+By accident, I deleted the wrong file. | うっかり間違ったファイルを消してしまった
+By chance, we boarded the same train. | 偶然同じ電車に乗り合わせた
+In vain, they searched for the lost ring. | むなしくも彼らは失くした指輪を探した
+Explain in detail how the engine works. | エンジンがどう動くか詳しく説明しなさい
+In brief, we need more time and staff. | 手短に言えば、もっと時間と人員が必要だ
+In fact, I have never been there. | 実は、そこへ行ったことが一度もない
+As a matter of fact, she speaks Korean. | 実を言うと彼女は韓国語を話す
+Above everything else, cherish your family. | 何よりもまず家族を大切にしなさい
+After a while, the storm calmed down. | しばらくして嵐は静まった
+All at once, everyone started clapping. | 一斉に全員が拍手を始めた
+At all costs, protect the endangered birds. | どんな犠牲を払っても絶滅危惧種の鳥を守りなさい
+At first, it felt awkward to speak English. | 最初は英語を話すのが気恥ずかしかった
+At last, the long wait was over. | ついに長い待ち時間が終わった
+In the end, kindness always wins. | 最後には優しさが必ず勝つ
+Beyond doubt, she is the best candidate. | 疑いなく彼女が最良の候補者だ
+Without fail, attend tomorrow's rehearsal. | 必ず明日のリハーサルに出席しなさい
+Beyond description, the sunset was gorgeous. | 言葉では言い表せないほど夕日は美しかった
+Out of the blue, she called me today. | まったく突然、今日彼女が電話してきた
+Let's call it a day and go home. | 今日はここまでにして家に帰ろう
+Are we on the same page about this? | この件について私たちの認識は一致している？
+Let's play it by ear depending on weather. | 天気次第で臨機応変にやろう
+Don't beat around the bush; tell me directly. | 遠回しに言わずに率直に話して
+Break a leg in tonight's performance! | 今夜の公演、頑張ってね！（成功を祈る）
+That rings a bell, though I forget details. | 詳細は忘れたけど、それには聞き覚えがある
+It's not my cup of tea, honestly. | 正直なところ、それは私の好みではない
+Let's grab a bite before the movie. | 映画の前に軽く何か食べよう
+I'm under the weather today, so I'll rest. | 今日は少し体調が悪いので休むよ
+Hit the books tonight for tomorrow's quiz. | 明日の小テストのために今夜は猛勉強しよう
+Don't get cold feet right before the speech. | スピーチ直前に怖気づかないで
+We will cross that bridge when we come to it. | その時が来たら考えよう（取り越し苦労するな）
+Bite the bullet and face the challenge. | 覚悟を決めてその挑戦に向き合いなさい
+It costs an arm and a leg to repair. | 修理に目が飛び出るほど高い費用がかかる
+It's a piece of cake once you learn the trick. | コツさえつかめば朝飯前だ
+Once in a blue moon, I eat fast food. | ほんのごくまれにファストフードを食べる
+Kill two birds with one stone by biking. | 自転車に乗ることで一石二鳥を狙う
+Don't spill the beans about the surprise party. | サプライズパーティーの秘密をうっかり漏らさないで
+He was just pulling your leg as a harmless joke. | 彼は無害な冗談として君をからかっていただけだよ
+Don't miss the boat on the early bird discount. | 早期割引の好機を逃さないで
+The name is on the tip of my tongue, wait a second. | 名前が喉まで出かかっているんだ、ちょっと待って
+Go the extra mile to delight customers. | 顧客を喜ばせるために期待以上の努力をする
+We see eye to eye on major values. | 私たちは大事な価値観について意見が一致している
+Cut someone some slack when they are new. | 新人のときは少し大目に見てあげなさい
+Things can get out of hand if left unchecked. | 放置すれば手に負えなくなることがある
+Speak of the devil, here comes Ken! | 噂をすれば影、ケンが来たよ！
+Better late than never, welcome aboard. | 遅れてもやらないよりはまし、ようこそ
+Hang in there, the weekend is near. | 踏ん張って、もうすぐ週末だよ
+To make a long story short, we missed it. | かいつまんで言うと、私たちはそれを逃した
+Time flies when you're having fun. | 楽しい時間はあっという間に過ぎる
+It is easier said than done in real life. | 現実には言うは易く行うは難しだ
+Actions speak louder than words. | 行動は言葉よりも雄弁だ
+Practice what you preach every day. | 自分が説くことを毎日実践しなさい
+Don't judge a book by its cover. | 人や物を見かけだけで判断してはいけない
+Every cloud has a silver lining. | どんな困難にも良い面（希望の光）がある
+Putting all your eggs in one basket is risky. | すべてを一つに賭けるのは危険だ
+Strike while the iron is hot. | 鉄は熱いうちに打て（好機を逃すな）
+Two heads are better than one. | 三人寄れば文殊の知恵（二人ならなお良い）
+Where there's a will, there's a way. | 意志あるところに道は開ける
+Look before you leap in big decisions. | 大きな決断では転ばぬ先の杖（よく考えてから行動）
+Rome wasn't built in a day. | ローマは一日にして成らず
+A stitch in time saves nine. | 今のうちの一針が後の九針を省く（早めの対処が肝心）
+Don't count your chickens before they hatch. | 捕らぬ狸の皮算用をするな
+The early bird catches the worm. | 早起きは三文の徳
+Too many cooks spoil the broth. | 船頭多くして船山に上る
+Honesty is the best policy in life. | 正直は人生最良の策である
+Curiosity killed the cat, be careful. | 好奇心は命取りになることもある、気をつけて
+A friend in need is a friend indeed. | 困ったときの友こそ真の友
+Familiarity breeds contempt if careless. | 慣れすぎると敬意を失いやすい
+Still waters run deep, remember that. | 静かな水は深く流れる（口数の少ない人ほど思慮深い）
+Resilience helps us bounce back from setbacks. | 回復力があれば挫折から立ち直れる
+Inevitable changes require flexible thinking. | 避けられない変化には柔軟な思考が必要だ
+Unprecedented growth surprised market analysts. | 前例のない成長が市場アナリストを驚かせた
+Ambiguous instructions often cause confusion. | あいまいな指示はしばしば混乱を招く
+Sustainable habits lead to lasting health. | 持続可能な習慣が永続的な健康につながる
+Mandatory safety checks start next Monday. | 義務的な安全点検が来週月曜日に始まる
+Voluntary participation is strongly encouraged. | 自発的な参加が強く奨励されている
+Comprehensive reviews cover every chapter. | 包括的な復習はすべての章を網羅する
+Crucial decisions shouldn't be rushed. | 極めて重要な決断は急ぐべきではない
+Substantial progress was made this quarter. | 今四半期にかなりの進歩が見られた
+Scarce resources must be shared wisely. | 乏しい資源は賢く分かち合わねばならない
+Abundant rainfall helped the local harvest. | 豊富な雨量が地元の収穫を助けた
+Temporary shelters housed displaced residents. | 仮設避難所が避難した住民を収容した
+Permanent solutions require patient dialogue. | 恒久的な解決策には粘り強い対話が必要だ
+Plausible explanations satisfy most readers. | もっともらしい説明は大半の読者を納得させる
+Authentic experiences enrich overseas travel. | 本物の体験は海外旅行を豊かにする
+Legitimate concerns deserve honest answers. | 正当な懸念には誠実な回答が必要だ
+Obsolete machines were donated to museums. | 時代遅れの機械は博物館に寄贈された
+Innovative designs won several global awards. | 革新的なデザインが複数の世界的な賞を受賞した
+Versatile tools simplify daily repair jobs. | 多用途の道具は日々の修理作業を簡単にする
+Pragmatic leaders focus on achievable goals. | 現実的な指導者は達成可能な目標に注力する
+Stringent rules protect endangered wildlife. | 厳しい規則が絶滅危惧種の野生動物を守る
+Lucrative markets attract fierce competition. | 収益性の高い市場は激しい競争を引き寄せる
+Detrimental habits harm sleep quality. | 有害な習慣は睡眠の質を損なう
+Negligible differences didn't affect the test. | 無視できるほどの差はテストに影響しなかった
+Prevalent myths persist despite clear facts. | 明白な事実にもかかわらず広まった神話が根強く残る
+Eloquent speakers captivate large audiences. | 雄弁な話し手は大人数の聴衆を魅了する
+Meticulous planning prevented costly errors. | 細心の計画が高額なミスを防いだ
+Complacent attitudes invite sudden failure. | 慢心した態度は突然の失敗を招く
+Diligent students review mistakes carefully. | 勤勉な生徒は間違いを丁寧に見直す
+Candid feedback helps teams improve fast. | 率直なフィードバックはチームの素早い改善を助ける
+Discreet staff protect client privacy. | 思慮深く慎重なスタッフは顧客のプライバシーを守る
+Benevolent donors funded the new library. | 慈善心に富む寄付者たちが新しい図書館に資金を出した
+Indifferent voters rarely attend town halls. | 無関心な有権者が町民集会に出席することはめったにない
+Skeptical scientists demand repeatable trials. | 懐疑的な科学者たちは再現可能な実験を求める
+Optimistic views encourage bold innovation. | 楽観的な見方は大胆な革新を後押しする
+Pessimistic forecasts slowed hiring plans. | 悲観的な予測が採用計画を鈍らせた
+Coherent essays flow logically throughout. | 首尾一貫した小論文は全体を通して論理的に流れる
+Concise summaries save busy readers' time. | 簡潔な要約は忙しい読者の時間を節約する
+Redundant phrases weaken good writing. | 冗長な表現は良い文章を弱める
+Intricate patterns decorated the ceramic vase. | 精巧で複雑な模様がその陶器の花瓶を飾っていた
+Mundane tasks still require steady focus. | 平凡で日常的な仕事でも着実な集中が必要だ
+Spontaneous trips often create great memories. | 思いつきの旅はしばしば素晴らしい思い出を作る
+Simultaneous translation takes immense skill. | 同時通訳には計り知れない技術が必要だ
+Consecutive wins boosted team confidence. | 連勝がチームの自信を高めた
+Profound wisdom comes from lived experience. | 深い知恵は実体験から生まれる
+Tangible results proved the method worked. | 具体的な成果がその方法の有効性を証明した
+Subtle hints guided us toward the answer. | さりげないヒントが私たちを答えへと導いた
+Vague promises rarely satisfy angry citizens. | あいまいな約束が怒った市民を納得させることはめったにない
+Vivid imagery brings every poem to life. | 鮮やかな心象がすべての詩に命を吹き込む`;
+
+    const EXTRA_LIST_TEXT = `I take pride in finishing tasks early. | 仕事を早めに終えることに誇りを持っている
+Please take note of the revised hours. | 変更された営業時間にご留意ください
+He took a chance on starting anew. | 彼は一からやり直すことに賭けてみた
+She took exception to that rude remark. | 彼女はその無礼な発言に気を悪くした
+Take heart, brighter days are coming. | 元気を出して、もっと明るい日が来るよ
+Get a grip on your emotions now. | 今すぐ自分の感情をコントロールしなさい
+We got wind of the secret merger. | 私たちはその極秘の合併の噂を聞きつけた
+Get down to the root of the issue. | 問題の根本にまで掘り下げなさい
+He got the hang of riding quickly. | 彼はすぐに乗るコツをつかんだ
+Put your best foot forward today. | 今日、全力を尽くして良い印象を与えなさい
+Let's put an end to endless rumors. | 終わりのない噂に終止符を打ちましょう
+Make room in your busy schedule. | 忙しい予定の中に空き時間を作りなさい
+Never make light of a serious warning. | 深刻な警告を軽視してはいけない
+They made a clean sweep of old records. | 彼らは古い記録をすべて一掃した
+Give credit where credit is due. | 功績のあるところには正当な評価を与えなさい
+Give way to ambulances at intersections. | 交差点では救急車に道を譲りなさい
+The film brings home the importance of safety. | その映画は安全の重要性を痛感させる
+The report brought to light new historical facts. | その報告書は新たな歴史的事実を明るみに出した
+Let's turn over a new leaf this spring. | この春から心機一転して出直そう
+We turned the tables in the final round. | 最終ラウンドで形勢を逆転させた
+Look sharp when crossing busy streets. | 混雑した通りを渡るときは注意しなさい
+Don't look the other way despite clear faults. | 明らかな欠点があるのに見て見ぬふりをしてはいけない
+We must come to grips with changing demands. | 変化する要求に真剣に取り組まねばならない
+She managed to come out on top in tough times. | 彼女は厳しい時代の中で最終的に勝利を収めた
+Let's go all out to win the title. | タイトルを勝ち取るために全力を尽くそう
+Don't go overboard with unnecessary decorations. | 不要な装飾でやりすぎないで
+Keep your word no matter what happens. | 何があっても約束を守りなさい
+Keep the ball rolling until Friday. | 金曜日まで物事の勢いを止めずに進めなさい
+Scientists broke new ground in cancer research. | 科学者たちはがん研究で新たな境地を切り開いた
+This school aims to break the mold of traditional education. | この学校は伝統的な教育の枠を打ち破ることを目指している
+Analysts called into question the official report. | 分析家たちは公式報告書の信憑性に疑問を投げかけた
+Her team carried the day with brilliant logic. | 彼女のチームは見事な論理で勝利を収めた
+Please cut to the chase during meetings. | 会議では手短に本題に入りなさい
+Our efforts fell short of expectations this time. | 今回は努力が期待に届かなかった
+Hold the fort while I step out for a minute. | 私がちょっと外している間、しっかり留守を守って
+His songs run the gamut from joy to grief. | 彼の曲は喜びから悲しみまであらゆる領域にわたる
+Our firm sets the pace for the whole industry. | 当社は業界全体のペースをリードしている
+Old stone bridges stand the test of severe winters. | 古い石橋は厳しい冬の試練に耐えている
+She worked her fingers to the bone. | 彼女は骨身を惜しまず必死に働いた
+Don't pass the buck to junior colleagues. | 後輩の同僚に責任を押し付けてはいけない
+We need to pick up the slack for absent staff. | 欠勤スタッフの分の穴埋めをする必要がある
+He refused to pull strings to get front-row seats. | 彼はコネを使って最前列の席を手に入れることを拒んだ
+Talks laid the groundwork for future cooperation. | 協議は将来の協力のための下地を整えた
+People show their true colors under pressure. | 人はプレッシャーの下で本性を現す
+New clinics fill the gap in local healthcare. | 新しい診療所が地域医療の不足を補う
+Founders wear many hats in a small firm. | 起業家は小企業で一人で何役もこなす
+Planners point the way toward greener cities. | 計画担当者はより環境に優しい都市への道を示す
+Ruling with an iron fist is outdated. | 鉄拳で支配するやり方は時代遅れだ
+Let sleeping dogs lie for now. | 今はやぶ蛇にならないようそっとしておこう
+I managed to catch the drift of the conversation. | 会話の大意をなんとかつかむことができた
+In the face of danger, stay brave. | 危険に直面しても勇敢でいなさい
+In the wake of the quake, aid arrived quickly. | 地震の直後に救援物資が素早く届いた
+In the midst of chaos, she stayed calm. | 混乱のさなかでも彼女は冷静さを保った
+In the course of time, wounds heal. | 時の経過とともに傷は癒える
+In the long term, quality wins trust. | 長期的には品質が信頼を勝ち取る
+On the verge of tears, he managed a smile. | 涙が出そうな寸前で彼はなんとか微笑んだ
+On the brink of collapse, the two banks merged. | 崩壊寸前で2つの銀行は合併した
+On the basis of facts, decide fairly. | 事実に基づいて公正に判断しなさい
+On the grounds that rules changed, he appealed. | 規則が変わったという理由で彼は異議を申し立てた
+On top of that, admission is free today. | それに加えて、今日は入場料が無料だ
+At the outset of the talk, introduce yourself. | 話の冒頭で自己紹介しなさい
+At the height of summer, hydrate well. | 真夏のピークにはしっかり水分補給をしなさい
+At the core of the issue lies mutual trust. | 問題の核心にあるのは相互信頼だ
+At the sight of snow, kids cheered loudly. | 雪を見て子どもたちは大きく歓声を上げた
+At the thought of exams, I feel tense. | 試験のことを考えると緊張する
+By no means is this task impossible. | この課題は決して不可能ではない
+By all means, join us for lunch today. | ぜひとも今日昼食をご一緒しましょう
+She is by far the fastest runner in school. | 彼女は学校でずば抜けて一番速いランナーだ
+For better or worse, times have changed. | 良くも悪くも時代は変わった
+For good, he moved to Kyoto last year. | 永住のつもりで彼は昨年京都に引っ越した
+For once, arrive five minutes early. | たまには5分早く到着しなさい
+For the sake of clarity, simplify the sentence. | 明確さのために、その文を簡略化しなさい
+From the bottom of my heart, thank you. | 心の底から感謝します
+From now on, save ten percent monthly. | これからは毎月10パーセント貯金しなさい
+In all likelihood, prices will stabilize soon. | 十中八九、価格はまもなく安定するだろう
+In any case, bring an umbrella today. | いずれにせよ、今日は傘を持って行きなさい
+In conclusion, data supports our main claim. | 結論として、データは私たちの主な主張を支持している
+In essence, both plans aim for peace. | 本質的に、どちらの計画も平和を目指している
+In particular, chapter three is vital for finals. | とりわけ第3章が期末試験に極めて重要だ
+In practice, theory often needs minor tweaks. | 実際には理論には細かな調整が必要なことが多い
+In theory, this machine works efficiently. | 理論上は、この機械は効率的に動く
+In turn, each member shared honest feedback. | 順番に各メンバーが率直な感想を共有した
+In view of rising costs, adjust the budget. | 上昇する費用を考慮して予算を調整しなさい
+Of course, safety always comes first. | もちろん安全が常に最優先だ
+Off the record, I support the proposal. | オフレコだけど、その提案を支持するよ
+On average, adults sleep seven hours. | 平均して大人は7時間眠る
+On occasion, treat yourself to something nice. | 時には自分に素敵なご褒美をあげなさい
+On second thought, let's wait until Friday. | 考え直してみると、金曜日まで待とう
+On the spot, she answered every question. | その場で彼女はすべての質問に答えた
+That luxury trip is out of the question right now. | そんな贅沢な旅は今のところ問題外だ
+The elevator is out of order, use the stairs. | エレベーターは故障中なので階段を使ってください
+Out of work for months, he stayed hopeful. | 何ヶ月も失業中だったが彼は希望を失わなかった
+To the best of my knowledge, the shop is open. | 私の知る限りでは、その店は開いている
+Speak to the point and keep it short. | 要点を突いて話を短くしなさい
+Under the circumstances, delay was inevitable. | その状況下では遅延は避けられなかった
+Under no circumstances open suspicious links. | いかなる状況でも不審なリンクを開くな
+Up to date, no errors have been found. | 今までのところ誤りは見つかっていない
+With reference to your note, see the reply below. | ご連絡の件に関して、以下の返信をご覧ください
+With regard to parking, permits are required. | 駐車に関しては許可証が必要です
+Without a doubt, daily practice builds fluency. | 間違いなく毎日の練習が流暢さを育む
+Accustom yourself to waking at six sharp. | 6時きっかりに起きることに自分を慣らしなさい
+Guides acquaint students with library databases. | 案内資料が生徒に図書館データベースを熟知させる
+Directors adapt old stories for modern cinema. | 監督は古い物語を現代映画向けに脚色する
+Harsh insults only add fuel to the fire. | 厳しい侮辱は火に油を注ぐだけだ
+He admitted to making a calculation error. | 彼は計算ミスをしたことを認めた
+We aim at reducing plastic waste by half. | 私たちはプラスチック廃棄物を半減させることを目指す
+Expenses amount to more than two million yen. | 経費は合計で200万円以上に達する
+Let's arrive at a fair verdict together. | 共により公正な評決に達しましょう
+She aspires to become a diplomatic envoy. | 彼女は外交使節になることを熱望している
+We attach great value to honest friendship. | 私たちは誠実な友情に大きな価値を置いている
+Passengers must attend closely to safety briefings. | 乗客は安全説明にしっかり注意を払わねばならない
+Engineers attributed the flaw to rushed coding. | 技術者はその欠陥を急ぎすぎたコーディングのせいにした
+Students avail themselves of free online courses. | 学生は無料のオンライン講座を活用している
+Cats love to bask in the warmth of spring sun. | 猫は春の日差しの暖かさに浸るのが大好きだ
+Citizens bore witness to rapid urban change. | 市民は急速な都市の変化を目撃した
+The thief begged for mercy after being caught. | 泥棒は捕まったあとに慈悲を乞うた
+Don't boast about winning the local prize. | 地元の賞を受賞したことを自慢してはいけない
+Some of those claims border on the absurd. | それらの主張の一部はばかげた領域に近い
+Artists often break away from outdated conventions. | 芸術家はしばしば時代遅れの慣習から決別する
+This chart brings into focus the hidden risks. | この図表は隠れたリスクに焦点を当てている
+The audience burst into applause after the solo. | ソロ演奏のあと観客は一斉に拍手を始めた
+Restaurants cater to travelers with special diets. | レストランは特別な食事制限のある旅行者に対応する
+They cling to hope despite slim odds. | 彼らは可能性が低くても希望にしがみついている
+Wild deer coexist peacefully with neighboring towns. | 野生の鹿が近隣の町と平和的に共存している
+Teachers commit themselves to lifelong learning. | 教師は生涯学習に身を捧げている
+Firms comply with international trade laws. | 企業は国際貿易法を順守する
+He conceived of a brilliant new learning app. | 彼は素晴らしい新しい学習アプリを思いついた
+The boy confessed to hiding the broken vase. | 少年は割れた花瓶を隠したことを白状した
+She confided in a trusted close friend. | 彼女は信頼できる親友に打ち明けた
+Please confine remarks to the agenda items. | 発言は議題の項目に限ってください
+Users consent to sharing anonymous survey data. | 利用者は匿名の調査データの共有に同意する
+Players contend with fierce rivals in finals. | 選手は決勝で手強いライバルと争う
+The essay contrasts rural calm with city noise. | そのエッセイは田舎の静けさと都会の騒音とを対比する
+Crowds converge on the plaza before noon. | 群衆が正午前に広場へ集結する
+You can count on consistent daily habits. | 一貫した毎日の習慣は頼りにできる
+Many artists crave recognition from their peers. | 多くの芸術家が仲間からの承認を渇望している
+This temple dates back to the early Edo period. | この寺は江戸時代初期にまでさかのぼる
+The shop deals in rare antique books online. | その店はオンラインで珍しい古書を扱っている
+We must decide on the venue by Wednesday. | 水曜日までに会場を決定しなければならない
+Historians delve into the archives for clues. | 歴史家は手がかりを求めて記録保管庫を深く調べる
+The express train departs from Tokyo at eight. | 特急列車は8時に東京を出発する
+She derives pleasure from simple gardening. | 彼女は素朴な園芸から喜びを得ている
+Fines deter people from littering in parks. | 罰金は公園でのポイ捨てを思いとどまらせる
+Pilots rarely deviate from the approved flight path. | パイロットが承認された飛行経路から逸脱することはめったにない
+Opinions differ from person to person widely. | 意見は人によって大きく異なる
+Don't dwell on past mistakes too long. | 過去の過ちをくよくよ考えすぎてはいけない
+Trains emerge from the tunnel into bright sunlight. | 列車はトンネルから明るい日差しの中へ現れる
+We should empathize with people facing hardship. | 困難に直面している人々に共感すべきだ
+Alumni endowed the school with a new lab. | 卒業生たちが学校に新しい研究室を寄贈した
+Groups enlist volunteers for disaster relief. | 団体は災害救援のためにボランティアを募っている
+Many people envy him for his calm demeanor. | 多くの人が彼の落ち着いた態度をうらやむ
+Readers escape from reality through fiction. | 読者はフィクションを通じて現実から逃避する
+She excels in both science and music. | 彼女は科学と音楽の両方で秀でている
+Researchers exclude minor outliers from the graph. | 研究者はグラフから小さな外れ値を除外する
+Could you expand on your main point briefly? | 主な論点について手短に詳しく述べてもらえますか
+Parents expose children to diverse books early. | 親は幼いうちから子どもを多様な本に触れさせる
+She is adept at resolving tense disputes. | 彼女は緊迫した紛争を解決するのが巧みだ
+Investors are averse to taking unnecessary risks. | 投資家は不要なリスクを冒すことに消極的だ
+This tale is akin to a modern fairy tale. | この物語は現代のおとぎ話に似たところがある
+Experts are alarmed at the rising sea level. | 専門家たちは海面上昇に驚愕している
+Good traders are alive to subtle market signals. | 優秀なトレーダーは微細な市場のシグナルに敏感だ
+Both sides are amenable to reasonable compromises. | 双方は妥当な妥協案を受け入れる用意がある
+We are appreciative of every kind gesture. | 私たちはすべての親切な振る舞いに感謝している
+Staff are attentive to every passenger's needs. | スタッフはすべての乗客のニーズに気を配っている
+Seniors may be averse to sudden policy shifts. | 年配者は急な方針転換を嫌う傾向がある
+He is bent on finishing the draft before midnight. | 彼は真夜中前に下書きを終えることに躍起になっている
+This valley is blessed with fertile soil and rain. | この谷は肥沃な土壌と雨に恵まれている
+People are often blind to their own shortcomings. | 人はしばしば自分自身の欠点に盲目である
+This train is bound for Osaka on track four. | 4番線のこの電車は大阪行きです
+Graduates are burdened with heavy student debt. | 卒業生は重い学生ローンの負担を背負っている
+Be careful about sharing private photos online. | オンラインでプライベートな写真を共有する際は注意しなさい
+Be cautious of deals sounding too good to be true. | うますぎる話には警戒しなさい
+Wooden houses are characteristic of old coastal towns. | 木造家屋は古い沿岸の町に特有の特徴だ
+This app is compatible with all major browsers. | このアプリはすべての主要ブラウザと互換性がある
+The panel is composed of twelve committee members. | その審査会は12人の委員会メンバーから構成されている
+Families are concerned about rising living costs. | 家庭は生活費の上昇を心配している
+Quiet rooms are conducive to deep concentration. | 静かな部屋は深い集中を促すのに適している
+She is confident in her ability to adapt. | 彼女は適応する自分の能力に自信がある
+He is content with a simple quiet life. | 彼は質素で静かな暮らしに満足している
+Readers are critical of biased media coverage. | 読者は偏向したメディア報道に批判的だ
+Kids are curious about how engines work. | 子どもたちはエンジンがどう動くのか知りたがっている
+Don't be deaf to warnings from close friends. | 親友からの忠告に耳を貸さないでいてはいけない
+This meal is deficient in essential iron intake. | この食事は必須鉄分の摂取が不足している
+The island is dependent on seasonal tourism revenue. | その島は季節的な観光収入に依存している
+Your effort is deserving of high praise today. | あなたの努力は今日、高い称賛を受けるに値する
+This invention is destined to change the industry. | この発明は業界を変える運命にある
+She is determined to master spoken English. | 彼女は話し言葉の英語を習得する決意だ
+Listeners were doubtful about the rumor's accuracy. | 聞き手はその噂の正確さに懐疑的だった
+Students are enthusiastic about space exploration. | 生徒たちは宇宙探査に熱狂的だ
+Don't be envious of her fluent pronunciation. | 彼女の流暢な発音をうらやましがらないで
+This voucher is equivalent to ten thousand yen. | この引換券は1万円に相当する
+Children are exempt from paying local entry fees. | 子どもは地域入場料の支払いを免除されている
+Workers are fearful of losing stable employment. | 労働者は安定した雇用を失うことを恐れている
+He is fluent in conversational Spanish. | 彼は日常会話レベルのスペイン語が流暢だ
+She is generous with both time and money. | 彼女は時間とお金の両方で気前が良い
+Deep breathing is good for lowering daily stress. | 深呼吸は日々のストレスを下げるのに良い
+Be hesitant to sign without reading fine print. | 細かい規約を読まずに署名するのはためらいなさい
+Locals are hospitable to visitors from overseas. | 地元の人々は海外からの訪問者に親切にもてなす
+No one is completely immune to seasonal flu viruses. | 季節性インフルエンザウイルスに完全に免疫がある人はいない
+Fans are impatient for the concert to start. | ファンはコンサートが始まるのを待ちきれない
+This plugin is incompatible with older systems. | このプラグインは古いシステムとは互換性がない
+Good maps are indispensable to safe hiking. | 良い地図は安全なハイキングに不可欠だ
+Try not to be over-indulgent toward spoiled pets. | 甘やかされたペットに対して甘やかしすぎないようにしなさい
+Be mindful of others in quiet public spaces. | 静かな公共空間では周囲の人への配慮を忘れずに
+He was oblivious to the passing of time. | 彼は時間の経過に全く気づいていなかった
+She is partial to sweet vanilla desserts. | 彼女は甘いバニラ味のデザートに目がない
+Engineers achieved a milestone in clean tech. | 技術者たちはクリーン技術において画期的な成果を達成した
+Learners acquire fluency through daily shadowing. | 学習者は毎日のシャドーイングで流暢さを身につける
+Adopt a healthier morning routine starting today. | 今日からより健康的な朝の習慣を取り入れなさい
+New studies advance our understanding of genetics. | 新しい研究が遺伝学に対する理解を前進させる
+Allocate enough time for final exam revision. | 期末試験の見直しに十分な時間を割り当てなさい
+Programs amplify the voices of rural youth. | 番組が地方の若者たちの声を大きく届ける
+Analysts examine trends over the past decade. | 分析家は過去10年間の傾向を分析する
+Managers anticipate bottlenecks before they occur. | 管理者はボトルネックが起きる前に予測する
+Articulate your ideas with crystal clarity. | 自分の考えを非常に明確に言葉で表現しなさい
+Educators assess the impact of remote schooling. | 教育者は遠隔授業の影響を評価する
+Top universities attract talent from across the globe. | トップ大学は世界中から優秀な人材を引き寄せる
+Leaders balance short-term gains with ethics. | 指導者は短期的な利益と倫理観のバランスを取る
+Recognition boosts morale across the entire division. | 評価は部門全体の士気を高める
+Clinics broaden access to affordable healthcare. | 診療所は手頃な価格の医療へのアクセスを広げる
+Translators capture the essence of the poem. | 翻訳家はその他の詩の本質を的確にとらえる
+Clarify expectations before starting group work. | グループ作業を始める前に期待値を明確にしなさい
+Communities combat loneliness among elderly citizens. | 地域社会は高齢市民の孤独感と闘う
+Compile a list of reliable reference sources. | 信頼できる参照情報源のリストをまとめなさい
+Officials shouldn't conceal the truth from the public. | 当局は世間から真実を隠すべきではない
+Firms conduct a thorough background check. | 企業は徹底的な身元調査を実施する
+Conserve water during dry summer months. | 乾燥した夏の時期には節水しなさい
+They will consolidate three branches into one hub. | 彼らは3つの支店を1つの拠点に統合する予定だ
+Debaters construct a convincing logical argument. | 討論者は説得力のある論理的な主張を構築する
+Consume fewer processed snacks every day. | 毎日の加工スナックの摂取を減らしなさい
+Philosophers contemplate the meaning of true wealth. | 哲学者は真の豊かさの意味を熟考する
+Convey warmth through a handwritten thank-you note. | 手書きのお礼メモで温かさを伝えなさい
+Teams coordinate schedules across three time zones. | チームは3つのタイムゾーンをまたいで日程を調整する
+Cities create incentives for green commuting. | 都市は環境に配慮した通勤へのインセンティブを作る
+Cultivate patience when learning foreign languages. | 外国語を学ぶ際は忍耐力を養いなさい
+Curb excessive spending on impulse buys. | 衝動買いによる過剰な出費を抑えなさい
+Define clear metrics for project success. | プロジェクト成功のための明確な指標を定義しなさい
+The guest will deliver an inspiring keynote address. | ゲストが感動的な基調講演を行う予定だ
+Nurses demonstrate resilience amid tough odds. | 看護師は厳しい逆境の中で回復力を示す
+Sensors detect early signs of equipment wear. | センサーが機材の摩耗の初期兆候を検知する
+Devise a backup plan for severe storms. | 激しい嵐に備えた代替計画を考案しなさい
+Candidates must disclose potential conflicts of interest. | 候補者は潜在的な利益相反を開示しなければならない
+Volunteers distribute aid fairly to affected towns. | ボランティアが被災した町々に支援物資を公平に配布する
+Two brands dominate the regional smartphone market. | 2つのブランドが地域のスマートフォン市場を席巻している
+Draft a clear privacy policy before launch. | 公開前に明確なプライバシー方針の草案を作りなさい
+Editors elevate the standard of local journalism. | 編集者が地元報道の水準を引き上げる
+Embrace change as a valuable growth chance. | 変化を貴重な成長の機会として前向きに受け入れなさい
+Teachers empower students to think independently. | 教師は生徒が自立して考えられるよう力を与える
+Companies enforce strict rules on data security. | 企業はデータセキュリティに関する厳格な規則を施行する
+Writers engage audiences with vivid storytelling. | 作家は鮮やかな語り口で読者を引き込む
+Enhance memory through spaced repetition practice. | 間隔反復練習によって記憶力を高める
+Trips enrich daily life through cultural exchange. | 旅行は文化交流を通じて日常生活を豊かにする
+Handovers ensure smooth transitions between shifts. | 引き継ぎはシフト間の円滑な移行を確実にする
+Establish clear boundaries at your workplace. | 職場での明確な境界線を確立しなさい
+Evaluate options objectively before making choices. | 選択する前に選択肢を客観的に評価しなさい
+Our branch exceeded all quarterly performance targets. | 当支店は四半期の業績目標をすべて上回った
+Please acknowledge receipt of the signed contract. | 署名済み契約書の受領をお知らせください
+Stores adjust prices to match inflation rates. | 店舗はインフレ率に合わせて価格を調整する
+Proctors administer the test under strict rules. | 試験監督は厳格な規則のもとで試験を実施する
+Citizens advocate for safer pedestrian crossings. | 市民はより安全な横断歩道を提唱している
+Align team goals with shared company values. | チームの目標を共有された企業の価値観と一致させなさい
+New bypasses alleviate traffic congestion downtown. | 新しいバイパスが繁華街の交通渋滞を緩和する
+The board approved the budget for next fiscal year. | 理事会は来年度の予算を承認した
+Secretaries arrange accommodation for visiting guests. | 秘書が来訪するゲストの宿泊先を手配する
+Scripts automate repetitive data entry tasks. | スクリプトが単調なデータ入力作業を自動化する
+Managers authorize payment after verifying invoices. | 管理者は請求書を確認した上で支払いを承認する
+Firms benchmark service quality against top rivals. | 企業はサービスの質を主要ライバルと比較評価する
+Brief the team on new compliance guidelines. | 新しいコンプライアンス指針についてチームに概要説明しなさい
+Envoys brokered a peace deal between rival sides. | 特使が対立する双方間の和平合意を仲介した
+Analysts calculate the return on this investment. | 分析家はこの投資に対する収益率を計算する
+Cancel the subscription prior to auto-renewal. | 自動更新前に定期購読を解約しなさい
+Labs certify all products for export safety. | 検査機関が輸出安全基準について全製品を認証する
+She chairs the weekly operations review meeting. | 彼女が週次の業務レビュー会議の議長を務める
+Clarify the scope of the service agreement. | サービス合意の範囲を明確にしなさい
+Sales reps closed the deal before quarter-end. | 営業担当は四半期末前に取引を成立させた
+Directors commend staff for outstanding teamwork. | 役員は優れたチームワークについてスタッフを称賛する
+Firms commit resources to flagship green projects. | 企業は主力環境プロジェクトに資源を投入する
+Airlines compensate passengers for delayed flights. | 航空会社は遅延した便について乗客に補償する
+Accountants compile quarterly financial statements. | 会計士は四半期財務諸表を作成する
+Please complete the onboarding form online. | オンラインで入社手続きフォームを完了してください
+Confirm seat assignments prior to boarding. | 搭乗前に座席指定を確認しなさい
+Consult legal counsel regarding patent rights. | 特許権について法律顧問に相談しなさい
+Marketing converts leads into loyal clients. | マーケティングが見込み客を忠実な顧客へと転換する
+We customize plans to fit client budgets. | 顧客の予算に合うようプランをカスタマイズします
+Decline the offer politely via email. | メールで丁寧にその申し出を辞退しなさい
+Employers deduct applicable taxes from gross pay. | 雇用主は総支給額から該当する税金を差し引く
+Defer non-urgent repairs until next autumn. | 急を要しない修理は来秋まで延期しなさい
+Suppliers deliver goods ahead of the promised date. | 仕入れ先は約束の日より前倒しで商品を届ける
+Deposit funds directly into your savings account. | 貯蓄口座に直接資金を預け入れなさい
+Designate a spokesperson for media inquiries. | メディアの問い合わせ対応の広報担当者を指定しなさい
+Dispatch technicians to the branch office today. | 本日支店へ技術者を派遣しなさい
+Customers may dispute an incorrect billing statement. | 顧客は誤った請求明細書に対して異議を申し立てることができる
+Firms diversify suppliers to prevent shortages. | 企業は不足を防ぐため仕入れ先を多様化する
+Inspectors document every step of the check. | 点検員はチェックのあらゆる段階を文書で記録する
+Teams downsize overhead without cutting quality. | チームは品質を落とさずに間接費を縮小する
+Draft a concise memorandum for department heads. | 部長向けの簡潔な覚書を作成しなさい
+Articles drive traffic to the online storefront. | 記事がオンライン店舗へのアクセスを増やす
+Couriers earn a reputation for punctual delivery. | 宅配業者は時間厳守の配送で評判を得る
+Tools eliminate bottlenecks in customer support. | ツールがカスタマーサポートの滞留箇所を解消する
+Experts endorse the joint statement on climate. | 専門家たちは気候に関する共同声明を支持・承認する
+Companies engage external auditors every spring. | 企業は毎年春に外部監査人を起用する
+Regulators ensure compliance with labor laws. | 規制当局は労働法規の順守を徹底する
+Estimate repair costs before approving work. | 作業を承認する前に修理費を見積もりなさい
+Logistics firms expand capacity at main warehouses. | 物流企業は主力倉庫の収容能力を拡大する
+Agents expedite customs clearance for fresh food. | 代理店が生鮮食品の通関手続きを迅速化する
+Extend warranty coverage by two full years. | 保証期間を丸2年間延長しなさい
+He acts as if he owned the entire building. | 彼はまるで建物全体が自分のものであるかのように振る舞う
+I would rather you told me the truth now. | 今私に本当のことを話してくれた方がよいのだが
+If only I had studied harder back then. | あの時もっと一生懸命勉強していさえすればなあ
+Suppose you won a million dollars today. | 仮に今日100万ドル当たったとしよう
+Without your support, we couldn't finish on time. | あなたの支えなしでは時間通りに終えられなかっただろう
+Had it not been for rain, we would have hiked. | 雨が降っていなかったらハイキングしたのに
+Should you need help, feel free to call me. | 万が一助けが必要なら、いつでも気軽に電話して
+Were she here, she would know what to do. | もし彼女がここにいたら、どうすべきか分かるだろうに
+I suggest that he apologize right away. | 彼がすぐ謝罪することを提案します
+It is essential that everyone attend tomorrow. | 明日全員が出席することが不可欠です
+It is natural that she feel nervous on stage. | 彼女がステージ上で緊張するのも当然だ
+Strange as it may seem, that method worked. | 奇妙に思えるかもしれないが、その方法はうまくいった
+Try as I might, I couldn't open the jar. | どんなにやってみても、その瓶を開けられなかった
+Rich as he is, he lives very modestly. | 彼は金持ちではあるが、とても質素に暮らしている
+Much as I admire him, I must disagree. | 彼のことは大いに尊敬しているが、賛成はできない
+Young as she is, she leads the entire team. | 彼女は若いけれども、チーム全体を率いている
+No matter where you go, stay curious. | どこへ行こうとも好奇心を失わないで
+Whichever route you choose takes an hour. | どちらの道を選んでも1時間かかる
+Whenever I hear that song, I smile. | その曲を聞くたびに微笑んでしまう
+Whether you like it or not, let's begin. | 好きであろうとなかろうと始めましょう
+Not only did he win, he also set a record. | 彼は勝っただけでなく、記録まで樹立した
+Only by working together can we succeed. | 協力することによってのみ私たちは成功できる
+On no account should you give up now. | 決して今あきらめてはいけない
+In no way does this affect your final grade. | これは決してあなたの最終成績には影響しない
+At no time was public safety at risk. | 公共の安全が危険にさらされたことは一度もない
+Seldom have I met anyone so patient. | これほど忍耐強い人に会ったことはめったにない
+Rarely does snow fall in this warm region. | この温暖な地域に雪が降ることはめったにない
+Not a single word did he utter all evening. | 彼は一晩中一言も発しなかった
+Away flew the startled birds at the sound. | その音に驚いた鳥たちは飛び去った
+Here comes the final bus of the night. | 今夜最後のバスがやって来た
+There goes my chance at an early promotion. | 早期昇進のチャンスがふいになった
+So fast did she speak that I missed half. | 彼女があまりに速く話すので半分聞き逃した
+Such is the quiet power of daily habits. | 日々の習慣の静かな力とはそのようなものだ
+The harder you train, the luckier you get. | 厳しく鍛えるほど、幸運も味方する
+She solves math puzzles twice as fast as I do. | 彼女は私の2倍の速さで数学パズルを解く
+This new box is three times the size of that one. | この新しい箱はあの箱の3倍の大きさだ
+Nothing is more precious than lost time. | 失われた時間ほど貴重なものはない
+He is the last person to tell a malicious lie. | 彼は決して悪意あるうそをつくような人ではない
+You cannot be too careful on icy winter roads. | 凍結した冬の道路ではいくら注意してもしすぎることはない
+It took me three hours to finish the essay. | その小論文を終えるのに3時間かかった
+She spent all afternoon writing essays. | 彼女は午後いっぱい小論文を書くのに費やした
+The street noise kept me awake all night. | 通りの騒音で私は一晩中眠れなかった
+I found it hard to focus in noisy crowds. | 騒がしい人混みの中で集中するのは難しいと感じた
+Make it a rule to walk after dinner. | 夕食後に歩くことを習慣にしなさい
+Don't take it for granted that privileges last. | 特権がずっと続くものだと当然視してはいけない
+Have your car inspected before winter arrives. | 冬が来る前に車を点検してもらいなさい
+I nearly had my wallet stolen on the bus. | バスの中で財布を盗まれそうになった
+Get your resume checked by an experienced mentor. | 経験豊富な指導者に履歴書をチェックしてもらいなさい
+Let me know once you arrive safely home. | 無事に家に着いたら私に知らせてね
+Don't let fear stop you from growing. | 恐怖のせいで自分の成長を止めてはいけない
+Before you know it, winter will be over. | あっという間に冬は終わるだろう
+Every single morning, stretch for five minutes. | 毎朝欠かさず5分間ストレッチをしなさい
+Hardly ever do I drink sugary soda. | 甘い炭酸飲料はほとんど飲まない
+Every other day, water the indoor plants. | 1日おきに観葉植物に水をやりなさい
+All day long, rain tapped softly on the glass. | 一日中、雨が窓ガラスを優しく叩いていた
+Right away, check the emergency exit map. | すぐに非常口マップを確認しなさい
+Shortly after noon, the thick fog cleared up. | 正午過ぎまもなくして濃い霧が晴れた
+Up until recently, I hated waking up early. | つい最近まで早起きが大嫌いだった
+Ever since childhood, she loved astronomy. | 子どもの頃からずっと彼女は天文学が好きだった
+From time immemorial, stars guided sailors. | 太古の昔から星々は船乗りを導いてきた
+Over and over, practice the difficult passage. | 何度も何度も難しい箇所を練習しなさい
+Again and again, he double-checked the front lock. | 何度も何度も彼は玄関の鍵を二重確認した
+Year after year, the festival draws huge crowds. | 毎年毎年その祭りは大勢の人を集める
+Month by month, your listening skills improve. | 月を追うごとにあなたのリスニング力は向上する
+Bit by bit, the jigsaw puzzle came together. | 少しずつジグソーパズルが組み上がっていった
+By and by, you will understand the reason. | やがてその理由が分かるようになるよ
+Just in time, we caught the express train. | ちょうど間に合って特急列車に乗れた
+On time, the opening ceremony began at nine. | 定刻通り9時に開会式が始まった
+Behind schedule, the parcel arrived the next day. | 予定より遅れて小包は翌日に届いた
+Ahead of time, finish your slides tonight. | 予定より早めに今夜スライドを仕上げよう
+In good time, all steady efforts bear fruit. | しかるべき時にすべての着実な努力は実を結ぶ
+At one time, this busy street was very quiet. | かつてこのにぎやかな通りはとても静かだった
+At a time, carry only two heavy boxes. | 一度に重い箱は2つだけ運びなさい
+At the same time, stay humble and bold. | 同時に、謙虚でありつつ大胆でいなさい
+At this point, we have two solid options. | 現時点で私たちには2つの確かな選択肢がある
+At that moment, the phone rang loudly. | その瞬間、電話が大きく鳴った
+For the moment, leave the window closed. | さしあたり窓は閉めたままにしておいて
+For ages, I haven't seen such bright stars. | ずいぶん長い間、こんな明るい星空を見ていなかった
+For a while, sit still and breathe deeply. | しばらくの間じっと座って深く呼吸しなさい
+In a flash, the clever magician vanished. | あっという間に巧妙なマジシャンは姿を消した
+In a hurry, I forgot my folding umbrella. | 急いでいて折りたたみ傘を忘れてしまった
+In due course, you'll receive an email reply. | やがてしかるべき時にメールの返信が届きます
+In the nick of time, the keeper saved the goal. | 危機一髪のところでキーパーはゴールを守った
+On the dot, the noon bell rang across town. | 正午きっかりに鐘が町中に鳴り響いた
+Round the year, this southern island stays warm. | 一年中この南の島は暖かいままだ
+Sooner than expected, the package arrived safely. | 予想より早く荷物が無事に届いた
+Later on, let's grab a coffee nearby. | 後で近くのカフェでコーヒーでも飲もう
+Meanwhile, preheat the oven to 180 degrees. | その間にオーブンを180度に予熱しておきなさい
+Simultaneously, both glass doors opened wide. | 同時に両方のガラス戸が大きく開いた
+Occasionally, step back and see the big picture. | 時には一歩引いて全体像を見なさい
+Frequently, ask yourself what truly matters. | 頻繁に何が本当に大切か自問しなさい
+Seldom if ever does lightning strike the same spot twice. | 雷が二度同じ場所に落ちることはまずない
+More often than not, first intuition is right. | たいていの場合、最初の直感は正しい
+Time and again, history teaches this simple lesson. | 何度も繰り返し歴史はこの単純な教訓を教えている
+Now and again, visit a local art museum. | 時々は地元の美術館を訪れなさい
+Once and again, test your home smoke alarms. | 何度も自宅の煙探知機をテストしなさい
+Up to now, everything has gone smoothly. | 今までのところすべて順調に進んでいる
+So far, so good—let's keep up the pace! | 今のところ順調だ、このペースを保とう！
+From this point onward, focus on active output. | ここからは積極的なアウトプットに集中しよう
+Henceforth, all public meetings will be recorded. | 今後、すべての公開会議は録画されます
+Eventually, daily patience turns into true mastery. | 最終的には日々の忍耐が真の熟達へと変わる
+Ultimately, your choices shape your own life. | 最終的にあなたの選択が自分自身の人生を形作る
+That makes two of us, I completely agree! | 私もまったく同じ気持ちだよ！
+You can say that again! | まさにその通りだね！
+Speak for yourself, I actually love spicy food. | それはあなただけでしょ、私は実は辛い食べ物が大好きだ
+Fair enough, let's compromise right here. | なるほど納得した、ここで妥協しよう
+No wonder he looked so tired today. | どうりで今日彼はあんなに疲れて見えたわけだ
+What a small world to meet you here! | ここで会うなんて世間は狭いね！
+Long time no see, how have you been lately? | 久しぶり、最近元気にしてた？
+Same old, same old—nothing too dramatic. | 相変わらずだよ、特に変わったことはないね
+I'm all ears, tell me what happened today. | しっかり聞くよ、今日何があったか話して
+Count me in for Saturday's morning hike! | 土曜日の朝のハイキング、私もぜひ参加させて！
+Thanks anyway for checking the schedule for me. | 予定を調べてくれてとにかくありがとう
+Never mind, it wasn't your fault at all. | 気にしないで、あなたのせいでは全くないよ
+Don't mention it, I'm happy to help anytime. | どういたしまして、いつでも喜んで手伝うよ
+My pleasure, let's work together again soon. | こちらこそ、また近いうちに一緒に仕事しましょう
+That sounds like a solid plan to me. | 私にはしっかりした良い計画に聞こえるよ
+Let's call it a night and get some rest. | 今夜はここまでにして少し休もう
+Sleep on it before making big life choices. | 人生の大きな決断をする前に一晩寝て考えなさい
+I owe you one for helping me move today. | 今日引っ越しを手伝ってくれて借りができたよ
+Take my word for it, this method really works. | 私の言葉を信じて、この方法は本当に効くから
+Between you and me, I'm a little nervous. | ここだけの話だけど、少し緊張しているんだ
+To be honest, I prefer hot tea today. | 正直に言うと、今日は温かいお茶の方がいいな
+Come to think of it, she left the office early. | そういえば、彼女は早めに退社していたな
+Believe it or not, that story is actually true. | 信じられないかもしれないが、その話は本当なんだ
+Wait a minute, let me double-check those numbers. | ちょっと待って、その数字をもう一度確認させて
+Give me a break, I just started learning! | 勘弁してよ、まだ学び始めたばかりなんだから！
+No way, are you really serious about that?! | まさか、それ本当のことを言っているの？！
+Keep your chin up despite today's close loss. | 今日の惜敗にもめげずに元気を出しなさい
+Pull yourself together and try once more. | 気を取り直してもう一度挑戦しよう
+Look on the bright side, at least you learned. | 前向きに考えよう、少なくとも学びがあったじゃないか
+Every little bit helps in the long run. | ほんの少しずつでも長い目で見れば大きな助けになる
+Better safe than sorry, lock the garden gate. | 後悔するより安全第一、庭の門に鍵をかけよう
+First things first, let's make fresh coffee. | まず大事なことから、淹れたてのコーヒーを作ろう
+Easy does it, carry that glass bowl gently. | 焦らずゆっくり、そのガラスのボウルを優しく運んで
+Sooner or later, you'll laugh about this mistake. | 遅かれ早かれ、この失敗も笑い話になるよ
+It's up to you how we spend this Sunday. | 今度の日曜日をどう過ごすかはあなた次第だ
+It slipped my mind completely, I'm so sorry. | 完全にど忘れしていた、本当にごめんなさい
+I lost track of time while reading that novel. | その小説を読んでいて時間の感覚を失っていた
+Make yourself at home while I prepare dinner. | 私が夕食を準備している間、くつろいでいてね
+Help yourself to some fresh seasonal fruit. | 遠慮なく新鮮な旬の果物を召し上がれ
+Catch you later at the main station gate! | また後で駅の改札口で会おうね！
+Have a safe trip back home tonight. | 今夜気をつけて家に帰ってね
+Take care of yourself during this cold winter. | この寒い冬は体に気をつけてね
+Wish me luck on tomorrow's English speech! | 明日の英語スピーチがうまくいくよう祈ってて！
+You nailed it on your very first try! | 最初の挑戦で見事にやり遂げたね！
+Way to go, I knew you could do it! | やったね、君ならできると思ってたよ！
+Good for you, that's truly wonderful news! | よかったね、それは本当に素晴らしい知らせだ！
+I'm rooting for you from afar every day. | 遠くから毎日あなたのことを応援しているよ
+Let's stay positive and keep moving ahead. | 前向きに保って前へ進み続けよう
+You've got what it takes to succeed here. | あなたにはここで成功するための素質が十分にある
+Don't sell yourself short—be proud and confident. | 自分を過小評価しないで、誇りと自信を持って
+Acknowledge your steady progress every single week. | 毎週自分の着実な進歩を認めてあげなさい
+Advocate openly for fair workplace conditions. | 公正な職場環境を公然と主張しなさい
+Alleviate daily stress with brief afternoon walks. | 午後の短い散歩で日々のストレスを和らげなさい
+Ambiguity in contracts often sparks legal disputes. | 契約書のあいまいさはしばしば法的な紛争を招く
+Anticipate small problems before they escalate. | 小さな問題が深刻化する前に予測しなさい
+Apparent simplicity often hides deep technical skill. | 見た目の単純さの裏には深い技術が隠れていることが多い
+Arbitrary rules undermine trust in school leadership. | 恣意的な規則は学校運営への信頼を損なう
+Articulate clear goals at the project kickoff. | プロジェクト開始時に明確な目標を述べなさい
+Aspire to leave a positive lasting legacy. | 前向きで永続的な遺産を残すことを志しなさい
+Assert your boundaries politely but firmly. | 礼儀正しくしかし毅然と自分の境界線を主張しなさい
+Assess risks objectively using reliable metrics. | 信頼できる指標を用いてリスクを客観的に評価しなさい
+Assimilate new ideas into existing daily workflows. | 新しいアイデアを既存の日々の業務フローに取り入れなさい
+Attain true mastery through deliberate daily practice. | 意図的な毎日の練習を通じて真の熟達に達しなさい
+Augment human judgment with reliable digital tools. | 信頼できるデジタルツールで人間の判断力を補強しなさい
+Baffling results prompted a careful second experiment. | 不可解な結果を受けて慎重な2度目の実験が行われた
+Bolster team confidence with sincere, honest praise. | 誠実で率直な称賛でチームの自信を補強しなさい
+Catalyze positive change in your local community. | 自分の地域社会で前向きな変化を促進しなさい
+Circumvent heavy traffic by taking quiet side streets. | 静かな脇道を通ってひどい渋滞を回避しなさい
+Never coerce anyone into signing rushed agreements. | 誰も急いだ契約に署名するよう強制してはならない
+Cohesive teams bounce back from setbacks much faster. | 結束力のあるチームは挫折からずっと早く立ち直る
+Collaborate generously without guarding personal credit. | 個人の功績を独り占めせず惜しみなく協力しなさい
+Compelling stories stay in human memory longer. | 説得力のある物語は人の記憶により長く残る
+Complement technical skills with warm human empathy. | 技術的スキルを温かい人間的な共感力で補完しなさい
+Comprehensive data prevented a very costly mistake. | 包括的なデータが非常に高額なミスを防いだ
+Concede valid points during respectful civil debates. | 礼儀正しい討論では相手の妥当な論点を認めなさい
+Most members concur with the committee's main findings. | ほとんどのメンバーが委員会の主な調査結果に同意している
+Condense a long report into clear bullet points. | 長い報告書を分かりやすい箇条書きに要約しなさい
+Conjecture without evidence misleads busy readers. | 証拠のない推測は忙しい読者を誤導する
+Conscientious workers double-check every single figure. | 誠実で良心的な社員はすべての数字を二重確認する
+Consolidate scattered notes into one clean notebook. | 散らばったメモを1冊のきれいなノートにまとめなさい
+Conspicuous errors stood out on the first page. | 目立つ誤りが最初のページですぐに浮かび上がった
+Contemplate long-term effects before deciding quickly. | 素早く決断する前に長期的な影響を熟考しなさい
+Contradictory statements weakened the witness's claim. | 矛盾した証言がその目撃者の主張を弱めた
+Corroborate witness claims with clear video footage. | 鮮明な映像記録で目撃者の主張を裏付けなさい
+Credible journalism always relies on verified facts. | 信頼できる報道は常に検証済みの事実に依存する
+Crucial breakthroughs rarely happen completely overnight. | 決定的な躍進が一夜にして完全に起こることはめったにない
+Cultivate genuine curiosity throughout your entire life. | 生涯を通じて純粋な好奇心を育みなさい
+Daunting challenges often yield the greatest growth. | 気後れするような困難こそ最大の成長をもたらすことが多い
+Debunk common myths with simple, clear experiments. | 単純で明確な実験で一般的な神話を論破しなさい
+Decipher complex data charts step by step. | 複雑なデータ図表を段階的に解読しなさい
+Deduce the general rule from three simple examples. | 3つの簡単な例から一般規則を演繹しなさい
+Defer final judgment until hearing both sides. | 双方の話を聞くまで最終判断を保留しなさい
+Delineate team roles clearly to avoid overlap. | 重複を避けるためチームの役割を明確に線引きしなさい
+Humans must not deplete finite natural resources. | 人類は有限な天然資源を枯渇させてはならない
+Disseminate accurate health tips widely online. | 正確な健康情報をオンラインで広く普及させなさい
+Dissipate awkward tension with a warm smile. | 温かい笑顔で気まずい緊張を和らげなさい
+Divergent views often spark creative new answers. | 異なる見解こそ創造的な新しい答えを生むことが多い
+Elucidate tough concepts with everyday analogies. | 日常のたとえで難しい概念をわかりやすく説明しなさい
+Emulate good role models while staying authentic. | 良い手本を見習いつつも自分らしさを保ちなさい
+Endure temporary discomfort for lasting inner strength. | 永続する内面の強さのために一時的な不快に耐えなさい`;
+
+    // ご提供いただいたAmazonアソシエイトリンクからバランス良く厳選した15冊（tag=goodjobsale-22保持）
+    const AMAZON_BOOKS = [
+      {
+        grade: "中1英語",
+        title: "中1英語をひとつひとつわかりやすく。改訂版",
+        note: "超基礎からイラスト付きで無理なく学べる定番入門書",
+        url: "https://www.amazon.co.jp/dp/4053052440?tag=goodjobsale-22"
+      },
+      {
+        grade: "中1英語",
+        title: "中1 標準問題集 英語：2025年の教科書改訂に対応（受験研究社）",
+        note: "定期テスト・高校入試によく出る良問を厳選した実戦問題集",
+        url: "https://www.amazon.co.jp/dp/4424638030?tag=goodjobsale-22"
+      },
+      {
+        grade: "中1英語",
+        title: "中１英単語 パターンドリル７４０ (シグマベスト)",
+        note: "書いて・声に出して基礎単語をしっかり定着させるドリル",
+        url: "https://www.amazon.co.jp/dp/4578221393?tag=goodjobsale-22"
+      },
+      {
+        grade: "中1英語",
+        title: "ニューコース参考書 中1英語 新装版 (学研ニューコース参考書 1)",
+        note: "教科書の内容をていねいに解説したオールカラー参考書",
+        url: "https://www.amazon.co.jp/dp/4053063221?tag=goodjobsale-22"
+      },
+      {
+        grade: "中1英語",
+        title: "1回5分 中1英語 ここだけ!: 大事な基礎を この1冊で",
+        note: "スキマ時間で中1の大事なポイントだけを素早く総確認",
+        url: "https://www.amazon.co.jp/dp/477433555X?tag=goodjobsale-22"
+      },
+      {
+        grade: "中2英語",
+        title: "中2英語をひとつひとつわかりやすく。改訂版",
+        note: "つまずきやすい中2英文法をやさしい解説で一気に克服",
+        url: "https://www.amazon.co.jp/dp/4053052459?tag=goodjobsale-22"
+      },
+      {
+        grade: "中2英語",
+        title: "中2 標準問題集 英語：2025年の教科書改訂に対応（受験研究社）",
+        note: "定期テスト対策から応用力養成まで対応する標準問題集",
+        url: "https://www.amazon.co.jp/dp/4424638049?tag=goodjobsale-22"
+      },
+      {
+        grade: "中2英語",
+        title: "中２英文法 パターンドリル (シグマベスト)",
+        note: "不定詞・動名詞・比較などを反復パターン練習で体得",
+        url: "https://www.amazon.co.jp/dp/4578221369?tag=goodjobsale-22"
+      },
+      {
+        grade: "中2英語",
+        title: "改訂第2版 中2英語が面白いほどわかる本",
+        note: "理屈がスッキリ理解できてテストの得点力につながる人気書",
+        url: "https://www.amazon.co.jp/dp/4046076283?tag=goodjobsale-22"
+      },
+      {
+        grade: "中2英語",
+        title: "できた!中2英語 文法 (中学基礎がため100%)",
+        note: "スモールステップで中学英語の基礎を100%固める演習書",
+        url: "https://www.amazon.co.jp/dp/4774331112?tag=goodjobsale-22"
+      },
+      {
+        grade: "中3英語",
+        title: "中3英語をひとつひとつわかりやすく。改訂版",
+        note: "現在完了や関係代名詞など入試必須単元をわかりやすく整理",
+        url: "https://www.amazon.co.jp/dp/4053052491?tag=goodjobsale-22"
+      },
+      {
+        grade: "中3英語",
+        title: "中3 標準問題集 英語：2025年の教科書改訂に対応（受験研究社）",
+        note: "高校入試本番を見据えた良問で実戦力を磨く問題集",
+        url: "https://www.amazon.co.jp/dp/4424638057?tag=goodjobsale-22"
+      },
+      {
+        grade: "中3・総復習",
+        title: "Mr. Evine の中学英文法を修了するドリル【音声DL付】",
+        note: "大人から受験生まで中学英文法の総仕上げに大人気の名著",
+        url: "https://www.amazon.co.jp/dp/4757412223?tag=goodjobsale-22"
+      },
+      {
+        grade: "中3・総復習",
+        title: "ホントにわかる 中学3年間の総復習 英語",
+        note: "中学3年分の重要事項を効率よく復習できる一冊",
+        url: "https://www.amazon.co.jp/dp/4402426324?tag=goodjobsale-22"
+      },
+      {
+        grade: "中3・会話",
+        title: "【音声DL付】中3英語をおさらいして話せるようになる本",
+        note: "学んだ中学英語をスピーキングにつなげる実践トレーニング本",
+        url: "https://www.amazon.co.jp/dp/4757439067?tag=goodjobsale-22"
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      LIST: "yt_enjp_list_v2",
+      YT_VID: "yt_enjp_vid_v1",
+      YT_VOL: "yt_enjp_ytvol_v1",
+      SETTINGS: "yt_enjp_settings_v1"
+    };
+
+    const ytInput = document.getElementById("ytInput");
+    const loadVideoBtn = document.getElementById("loadVideoBtn");
+    const ytSearchInput = document.getElementById("ytSearchInput");
+    const ytSearchBtn = document.getElementById("ytSearchBtn");
+    const ytVolRange = document.getElementById("ytVolRange");
+    const ytVolValue = document.getElementById("ytVolValue");
+    const ytMuteBtn = document.getElementById("ytMuteBtn");
+    const ytErrorNotice = document.getElementById("ytErrorNotice");
+
+    const toggleBtn = document.getElementById("toggleBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const speechMode = document.getElementById("speechMode");
+    const waitSpeechEnd = document.getElementById("waitSpeechEnd");
+    const statusBadge = document.getElementById("statusBadge");
+
+    const stage = document.getElementById("stage");
+    const stageMeta = document.getElementById("stageMeta");
+    const enDisplay = document.getElementById("enDisplay");
+    const jpDisplay = document.getElementById("jpDisplay");
+    const voiceInfo = document.getElementById("voiceInfo");
+
+    const gapRange = document.getElementById("gapRange");
+    const gapValue = document.getElementById("gapValue");
+    const enVolRange = document.getElementById("enVolRange");
+    const enVolValue = document.getElementById("enVolValue");
+    const jpVolRange = document.getElementById("jpVolRange");
+    const jpVolValue = document.getElementById("jpVolValue");
+    const rateRange = document.getElementById("rateRange");
+    const rateValue = document.getElementById("rateValue");
+
+    const amazonGrid = document.getElementById("amazonGrid");
+    const refreshBooksBtn = document.getElementById("refreshBooksBtn");
+
+    const wordListInput = document.getElementById("wordListInput");
+    const applyListBtn = document.getElementById("applyListBtn");
+    const resetListBtn = document.getElementById("resetListBtn");
+    const shuffleCheck = document.getElementById("shuffleCheck");
+    const listCountBadge = document.getElementById("listCountBadge");
+
+    let items = [];
+    let playOrder = [];
+    let orderPos = 0;
+    let historyStack = [];
+    let timerId = null;
+    let watchdogId = null;
+    let isRunning = false;
+    let sessionToken = 0;
+    let activeUtterance = null;
+
+    let bestEnVoice = null;
+    let bestJaVoice = null;
+
+    let ytPlayer = null;
+    let ytReady = false;
+    let currentVideoId = localStorage.getItem(STORAGE_KEYS.YT_VID) || "jfKfPfyJRdk";
+
+    // ========= 忍者AdMax 読み込み（プレイ画面の下・レスポンシブ出し分け） =========
+    function loadPlayScreenAdMax() {
+      const container = document.getElementById("playAdContainer");
+      if (!container) return;
+
+      const isDesktop = window.innerWidth >= 760;
+      const adId = isDesktop
+        ? "e420bb281768464f1e1290fd8680c7ff"
+        : "744e25ef124175336360da0be0d64545";
+
+      const div = document.createElement("div");
+      div.className = "admax-ads";
+      div.setAttribute("data-admax-id", adId);
+      div.style.display = "inline-block";
+      if (isDesktop) {
+        div.style.width = "728px";
+        div.style.height = "90px";
+        div.style.maxWidth = "100%";
+      }
+      container.appendChild(div);
+
+      window.admaxads = window.admaxads || [];
+      window.admaxads.push({ admax_id: adId, type: "banner" });
+
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.charset = "utf-8";
+      script.src = "https://adm.shinobi.jp/st/t.js";
+      script.async = true;
+      container.appendChild(script);
+    }
+
+    // ========= Amazon おすすめ教材ランダム表示 =========
+    function renderRandomBooks() {
+      if (!amazonGrid) return;
+      const g1 = AMAZON_BOOKS.filter((b) => b.grade === "中1英語");
+      const g2 = AMAZON_BOOKS.filter((b) => b.grade === "中2英語");
+      const g3 = AMAZON_BOOKS.filter((b) => b.grade.startsWith("中3"));
+
+      const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const selected = [pickOne(g1), pickOne(g2), pickOne(g3)];
+
+      amazonGrid.innerHTML = "";
+      selected.forEach((book) => {
+        const card = document.createElement("div");
+        card.className = "aff-card";
+        card.innerHTML = `
+          <div>
+            <span class="aff-cat"></span>
+            <div class="aff-title"></div>
+          </div>
+          <p class="aff-note"></p>
+          <a class="aff-btn" target="_blank" rel="sponsored noopener noreferrer">Amazonで詳細を見る</a>
+        `;
+        card.querySelector(".aff-cat").textContent = book.grade;
+        card.querySelector(".aff-title").textContent = book.title;
+        card.querySelector(".aff-note").textContent = book.note;
+        card.querySelector(".aff-btn").href = book.url;
+        amazonGrid.appendChild(card);
+      });
+    }
+
+    // ========= Settings Persistence =========
+    function loadSettings() {
+      const savedYtVol = localStorage.getItem(STORAGE_KEYS.YT_VOL);
+      if (savedYtVol !== null) {
+        ytVolRange.value = savedYtVol;
+        ytVolValue.textContent = savedYtVol;
+      } else {
+        ytVolRange.value = "25";
+        ytVolValue.textContent = "25";
+      }
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (raw) {
+          const s = JSON.parse(raw);
+          if (s.speechMode) speechMode.value = s.speechMode;
+          if (typeof s.waitSpeechEnd === "boolean") waitSpeechEnd.checked = s.waitSpeechEnd;
+          if (typeof s.shuffle === "boolean") shuffleCheck.checked = s.shuffle;
+          if (s.gap) gapRange.value = s.gap;
+          if (s.enVol !== undefined) enVolRange.value = s.enVol;
+          if (s.jpVol !== undefined) jpVolRange.value = s.jpVol;
+          if (s.rate) rateRange.value = s.rate;
+        }
+      } catch (_) {}
+
+      gapValue.textContent = Number(gapRange.value).toFixed(1);
+      enVolValue.textContent = enVolRange.value;
+      jpVolValue.textContent = jpVolRange.value;
+      rateValue.textContent = Number(rateRange.value).toFixed(2);
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify({
+          speechMode: speechMode.value,
+          waitSpeechEnd: waitSpeechEnd.checked,
+          shuffle: shuffleCheck.checked,
+          gap: gapRange.value,
+          enVol: enVolRange.value,
+          jpVol: jpVolRange.value,
+          rate: rateRange.value
+        }));
+      } catch (_) {}
+    }
+
+    // ========= YouTube IFrame API & Search =========
+    function extractYouTubeId(input) {
+      const trimmed = (input || "").trim();
+      if (!trimmed) return null;
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+
+      try {
+        const url = new URL(trimmed);
+        if (url.hostname.includes("youtu.be")) {
+          const id = url.pathname.replace("/", "").slice(0, 11);
+          return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+        }
+        const v = url.searchParams.get("v");
+        if (v && /^[a-zA-Z0-9_-]{11}$/.test(v.slice(0, 11))) {
+          return v.slice(0, 11);
+        }
+        const match = url.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+        if (match) return match[1];
+      } catch (_) {
+        const fallback = trimmed.match(/([a-zA-Z0-9_-]{11})/);
+        if (fallback) return fallback[1];
+      }
+      return null;
+    }
+
+    function applyYouTubeVolume(vol) {
+      const clamped = Math.max(0, Math.min(100, Number(vol)));
+      ytVolValue.textContent = String(clamped);
+      localStorage.setItem(STORAGE_KEYS.YT_VOL, String(clamped));
+      if (ytPlayer && ytReady && typeof ytPlayer.setVolume === "function") {
+        ytPlayer.setVolume(clamped);
+        if (clamped > 0 && typeof ytPlayer.isMuted === "function" && ytPlayer.isMuted()) {
+          ytPlayer.unMute();
+        }
+      }
+    }
+
+    function loadYouTubeVideo(vid, autoPlayVideo = true) {
+      if (!vid) return;
+      currentVideoId = vid;
+      localStorage.setItem(STORAGE_KEYS.YT_VID, vid);
+      ytErrorNotice.style.display = "none";
+
+      if (ytPlayer && ytReady) {
+        if (autoPlayVideo && typeof ytPlayer.loadVideoById === "function") {
+          ytPlayer.loadVideoById(vid);
+        } else if (typeof ytPlayer.cueVideoById === "function") {
+          ytPlayer.cueVideoById(vid);
+        }
+        setTimeout(() => applyYouTubeVolume(ytVolRange.value), 350);
+      } else {
+        const fallbackIframe = document.getElementById("ytFallbackFrame");
+        if (fallbackIframe) {
+          fallbackIframe.src = `https://www.youtube.com/embed/${vid}?rel=0`;
+        }
+      }
+    }
+
+    function showYtNotice(msg) {
+      ytErrorNotice.textContent = msg;
+      ytErrorNotice.style.display = "block";
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("ytPlayerContainer", {
+        videoId: currentVideoId,
+        playerVars: {
+          rel: 0,
+          playsinline: 1,
+          modestbranding: 1
+        },
+        events: {
+          onReady: (e) => {
+            ytReady = true;
+            e.target.setVolume(Number(ytVolRange.value));
+          },
+          onStateChange: (e) => {
+            if (e.data === YT.PlayerState.PLAYING) {
+              e.target.setVolume(Number(ytVolRange.value));
+            }
+          },
+          onError: (e) => {
+            if (e.data === 153 || e.data === 101 || e.data === 150) {
+              showYtNotice("この動画は埋め込み制限またはローカルファイル(file://)制限により再生できない場合があります。別の動画を選ぶか、別タブでYouTubeを再生してください（英日読み上げフローはこのまま単独で動作します）。");
+            } else {
+              showYtNotice("YouTube動画の読み込み中にエラーが発生しました（英日読み上げフローは単独で動作します）。");
+            }
+          }
+        }
+      });
+    };
+
+    (function injectYouTubeAPI() {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.async = true;
+      tag.onerror = () => {
+        const wrap = document.getElementById("ytPlayerContainer");
+        if (wrap && !ytReady) {
+          wrap.innerHTML = `<iframe id="ytFallbackFrame" src="https://www.youtube.com/embed/${currentVideoId}?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        }
+      };
+      document.head.appendChild(tag);
+
+      setTimeout(() => {
+        if (!ytReady && !window.YT) {
+          const wrap = document.getElementById("ytPlayerContainer");
+          if (wrap && !document.getElementById("ytFallbackFrame")) {
+            wrap.innerHTML = `<iframe id="ytFallbackFrame" src="https://www.youtube.com/embed/${currentVideoId}?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+          }
+        }
+      }, 4000);
+    })();
+
+    function performYouTubeSearch() {
+      const query = ytSearchInput.value.trim();
+      if (!query) {
+        ytSearchInput.focus();
+        return;
+      }
+      window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`, "_blank", "noopener,noreferrer");
+    }
+
+    // ========= Natural Voice Auto-Selection =========
+    function scoreEnglishVoice(v) {
+      const lang = (v.lang || "").toLowerCase();
+      if (!lang.startsWith("en")) return -9999;
+      const name = (v.name || "").toLowerCase();
+      let score = 0;
+
+      if (lang === "en-us") score += 30;
+      else if (lang === "en-gb") score += 20;
+      else if (lang.startsWith("en-")) score += 10;
+
+      if (name.includes("natural")) score += 120;
+      if (name.includes("neural")) score += 100;
+      if (name.includes("online")) score += 65;
+      if (name.includes("premium")) score += 75;
+      if (name.includes("enhanced")) score += 65;
+      if (name.includes("google us english")) score += 90;
+      if (name.includes("google uk english")) score += 75;
+      if (name.includes("aria") || name.includes("jenny") || name.includes("guy") || name.includes("ava")) score += 70;
+      if (name.includes("samantha") || name.includes("allison") || name.includes("daniel") || name.includes("karen")) score += 50;
+      if (name.includes("siri")) score += 60;
+      if (!v.localService) score += 15;
+      if (name.includes("espeak") || name.includes("compact")) score -= 80;
+      if (v.default) score += 5;
+
+      return score;
+    }
+
+    function scoreJapaneseVoice(v) {
+      const lang = (v.lang || "").toLowerCase();
+      if (!lang.startsWith("ja")) return -9999;
+      const name = (v.name || "").toLowerCase();
+      let score = 0;
+
+      if (lang === "ja-jp") score += 30;
+
+      if (name.includes("natural")) score += 120;
+      if (name.includes("neural")) score += 100;
+      if (name.includes("online")) score += 65;
+      if (name.includes("premium")) score += 75;
+      if (name.includes("enhanced")) score += 65;
+      if (name.includes("google 日本語") || name.includes("google japanese")) score += 90;
+      if (name.includes("nanami") || name.includes("keita")) score += 75;
+      if (name.includes("kyoko") || name.includes("o-ren") || name.includes("hattori")) score += 50;
+      if (name.includes("siri")) score += 60;
+      if (!v.localService) score += 15;
+      if (name.includes("espeak") || name.includes("compact")) score -= 80;
+      if (v.default) score += 5;
+
+      return score;
+    }
+
+    function selectNaturalVoices() {
+      if (!("speechSynthesis" in window)) {
+        voiceInfo.textContent = "自動音声: このブラウザは Web Speech API に対応していません";
+        return;
+      }
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return;
+
+      let topEn = null;
+      let topEnScore = -9999;
+      let topJa = null;
+      let topJaScore = -9999;
+
+      for (const v of voices) {
+        const es = scoreEnglishVoice(v);
+        if (es > topEnScore) {
+          topEnScore = es;
+          topEn = v;
+        }
+        const js = scoreJapaneseVoice(v);
+        if (js > topJaScore) {
+          topJaScore = js;
+          topJa = v;
+        }
+      }
+
+      bestEnVoice = topEn;
+      bestJaVoice = topJa;
+
+      const enLabel = bestEnVoice ? bestEnVoice.name : "システム標準(en-US)";
+      const jaLabel = bestJaVoice ? bestJaVoice.name : "システム標準(ja-JP)";
+      voiceInfo.textContent = `自動選択された自然な音声 — 英語: ${enLabel} ／ 日本語: ${jaLabel}`;
+    }
+
+    if ("speechSynthesis" in window) {
+      selectNaturalVoices();
+      window.speechSynthesis.onvoiceschanged = selectNaturalVoices;
+    }
+
+    // ========= List & Deck Management =========
+    function getFullDefaultText() {
+      return DEFAULT_LIST_TEXT + "\n" + EXTRA_LIST_TEXT;
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+
+    function rebuildPlayOrder() {
+      playOrder = items.map((_, idx) => idx);
+      if (shuffleCheck.checked && playOrder.length > 1) {
+        shuffleArray(playOrder);
+      }
+      orderPos = 0;
+    }
+
+    function parseList(saveToStorage = false) {
+      const raw = wordListInput.value || "";
+      const lines = raw
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const parsed = [];
+      for (const line of lines) {
+        const sepIdx = line.indexOf("|");
+        if (sepIdx === -1) {
+          if (line) parsed.push({ en: line, jp: "" });
+        } else {
+          const en = line.slice(0, sepIdx).trim();
+          const jp = line.slice(sepIdx + 1).trim();
+          if (en) parsed.push({ en, jp });
+        }
+      }
+
+      items = parsed.length > 0 ? parsed : [{ en: "Keep moving forward.", jp: "前へ進み続けよう" }];
+      listCountBadge.textContent = `${items.length.toLocaleString()} 件`;
+      historyStack = [];
+      rebuildPlayOrder();
+      stageMeta.textContent = `0 / ${items.length.toLocaleString()}`;
+
+      if (saveToStorage) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.LIST, wordListInput.value);
+        } catch (_) {}
+      }
+    }
+
+    function clearTimers() {
+      if (timerId) {
+        clearTimeout(timerId);
+        timerId = null;
+      }
+      if (watchdogId) {
+        clearTimeout(watchdogId);
+        watchdogId = null;
+      }
+    }
+
+    function speakUtterance(text, lang, voice, volumeRatio, rate, onDone, token) {
+      if (!text || !("speechSynthesis" in window)) {
+        if (onDone) onDone();
+        return;
+      }
+
+      if (watchdogId) {
+        clearTimeout(watchdogId);
+        watchdogId = null;
+      }
+
+      let finished = false;
+      const finishOnce = () => {
+        if (finished) return;
+        finished = true;
+        if (watchdogId) {
+          clearTimeout(watchdogId);
+          watchdogId = null;
+        }
+        if (token !== sessionToken) return;
+        if (onDone) onDone();
+      };
+
+      const utter = new SpeechSynthesisUtterance(text);
+      activeUtterance = utter;
+      utter.lang = lang;
+      if (voice) utter.voice = voice;
+      utter.volume = Math.max(0, Math.min(1, volumeRatio));
+      utter.rate = rate;
+      utter.pitch = 1.0;
+
+      utter.onend = finishOnce;
+      utter.onerror = finishOnce;
+
+      const estimatedMs = Math.max(5000, Math.round((text.length * 260) / Math.max(0.5, rate)));
+      watchdogId = setTimeout(finishOnce, estimatedMs);
+
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        finishOnce();
+      }
+    }
+
+    function scheduleNext(callback, delayMs, token) {
+      if (timerId) clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        if (token !== sessionToken || !isRunning) return;
+        callback();
+      }, delayMs);
+    }
+
+    function presentItemByIndex(itemIndex, token, autoContinue) {
+      if (token !== sessionToken) return;
+      const item = items[itemIndex];
+      if (!item) return;
+
+      enDisplay.textContent = item.en;
+      jpDisplay.textContent = item.jp;
+      const displayPos = orderPos === 0 ? playOrder.length : orderPos;
+      stageMeta.textContent = `${displayPos.toLocaleString()} / ${items.length.toLocaleString()}`;
+
+      stage.classList.remove("pulse");
+      void stage.offsetWidth;
+      stage.classList.add("pulse");
+
+      const gapMs = Number(gapRange.value) * 1000;
+      const enVol = Number(enVolRange.value) / 100;
+      const jpVol = Number(jpVolRange.value) / 100;
+      const rate = Number(rateRange.value);
+      const mode = speechMode.value;
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      const advanceAfterGap = () => {
+        if (!autoContinue || !isRunning || token !== sessionToken) return;
+        scheduleNext(() => runNextItem(token), gapMs, token);
+      };
+
+      if (mode === "none" || !("speechSynthesis" in window)) {
+        if (autoContinue && isRunning) advanceAfterGap();
+        return;
+      }
+
+      if (!waitSpeechEnd.checked && autoContinue && isRunning) {
+        advanceAfterGap();
+      }
+
+      if (mode === "en_only") {
+        speakUtterance(item.en, "en-US", bestEnVoice, enVol, rate, () => {
+          if (waitSpeechEnd.checked && autoContinue && isRunning) advanceAfterGap();
+        }, token);
+      } else if (mode === "en_then_jp") {
+        speakUtterance(item.en, "en-US", bestEnVoice, enVol, rate, () => {
+          if (token !== sessionToken) return;
+          if (!item.jp) {
+            if (waitSpeechEnd.checked && autoContinue && isRunning) advanceAfterGap();
+            return;
+          }
+          timerId = setTimeout(() => {
+            if (token !== sessionToken) return;
+            const jpRate = Math.min(1.5, Math.max(0.7, rate * 1.05));
+            speakUtterance(item.jp, "ja-JP", bestJaVoice, jpVol, jpRate, () => {
+              if (waitSpeechEnd.checked && autoContinue && isRunning) advanceAfterGap();
+            }, token);
+          }, 180);
+        }, token);
+      }
+    }
+
+    function runNextItem(token) {
+      if (token !== sessionToken) return;
+      if (items.length === 0) parseList(false);
+
+      if (orderPos >= playOrder.length) {
+        rebuildPlayOrder();
+      }
+
+      const idx = playOrder[orderPos];
+      orderPos += 1;
+      historyStack.push(idx);
+      if (historyStack.length > 200) historyStack.shift();
+
+      presentItemByIndex(idx, token, isRunning);
+    }
+
+    function startLoop() {
+      if (isRunning) return;
+      if (!bestEnVoice && "speechSynthesis" in window) selectNaturalVoices();
+      isRunning = true;
+      sessionToken += 1;
+      toggleBtn.textContent = "ストップ";
+      toggleBtn.classList.add("running-btn");
+      statusBadge.textContent = "再生中（自動フロー）";
+      statusBadge.classList.add("running");
+      runNextItem(sessionToken);
+    }
+
+    function stopLoop() {
+      isRunning = false;
+      sessionToken += 1;
+      toggleBtn.textContent = "スタート";
+      toggleBtn.classList.remove("running-btn");
+      statusBadge.textContent = "停止中（単独再生OK）";
+      statusBadge.classList.remove("running");
+      clearTimers();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    // ========= Event Listeners =========
+    loadVideoBtn.addEventListener("click", () => {
+      const vid = extractYouTubeId(ytInput.value);
+      if (!vid) {
+        alert("有効なYouTubeのURLまたは11桁の動画IDを入力してください。");
+        return;
+      }
+      loadYouTubeVideo(vid, true);
+    });
+
+    ytInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loadVideoBtn.click();
+    });
+
+    ytSearchBtn.addEventListener("click", performYouTubeSearch);
+    ytSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") performYouTubeSearch();
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const vid = btn.getAttribute("data-vid");
+        ytInput.value = vid;
+        loadYouTubeVideo(vid, true);
+      });
+    });
+
+    ytVolRange.addEventListener("input", () => {
+      applyYouTubeVolume(ytVolRange.value);
+    });
+
+    ytMuteBtn.addEventListener("click", () => {
+      if (!ytPlayer || !ytReady) return;
+      if (ytPlayer.isMuted()) {
+        ytPlayer.unMute();
+        applyYouTubeVolume(ytVolRange.value);
+      } else {
+        ytPlayer.mute();
+      }
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      if (isRunning) stopLoop();
+      else startLoop();
+    });
+
+    nextBtn.addEventListener("click", () => {
+      sessionToken += 1;
+      clearTimers();
+      runNextItem(sessionToken);
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (historyStack.length < 2) return;
+      historyStack.pop();
+      const prevIdx = historyStack[historyStack.length - 1];
+      sessionToken += 1;
+      clearTimers();
+      presentItemByIndex(prevIdx, sessionToken, isRunning);
+    });
+
+    refreshBooksBtn.addEventListener("click", renderRandomBooks);
+
+    speechMode.addEventListener("change", saveSettings);
+    waitSpeechEnd.addEventListener("change", saveSettings);
+
+    shuffleCheck.addEventListener("change", () => {
+      saveSettings();
+      rebuildPlayOrder();
+    });
+
+    gapRange.addEventListener("input", () => {
+      gapValue.textContent = Number(gapRange.value).toFixed(1);
+      saveSettings();
+    });
+
+    enVolRange.addEventListener("input", () => {
+      enVolValue.textContent = enVolRange.value;
+      saveSettings();
+    });
+
+    jpVolRange.addEventListener("input", () => {
+      jpVolValue.textContent = jpVolRange.value;
+      saveSettings();
+    });
+
+    rateRange.addEventListener("input", () => {
+      rateValue.textContent = Number(rateRange.value).toFixed(2);
+      saveSettings();
+    });
+
+    applyListBtn.addEventListener("click", () => {
+      parseList(true);
+      if (isRunning) {
+        sessionToken += 1;
+        clearTimers();
+        runNextItem(sessionToken);
+      } else {
+        enDisplay.textContent = "List updated";
+        jpDisplay.textContent = `${items.length.toLocaleString()} 件の単語・例文を読み込みました`;
+      }
+    });
+
+    resetListBtn.addEventListener("click", () => {
+      if (!confirm("リストを初期の試験頻出リストに戻しますか？（現在の編集内容は上書きされます）")) return;
+      wordListInput.value = getFullDefaultText();
+      localStorage.removeItem(STORAGE_KEYS.LIST);
+      parseList(false);
+      if (isRunning) {
+        sessionToken += 1;
+        clearTimers();
+        runNextItem(sessionToken);
+      } else {
+        enDisplay.textContent = "Default items restored";
+        jpDisplay.textContent = `${items.length.toLocaleString()} 件の試験頻出リストを復元しました`;
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+
+      if (e.code === "Space") {
+        e.preventDefault();
+        toggleBtn.click();
+      } else if (e.code === "ArrowRight") {
+        e.preventDefault();
+        nextBtn.click();
+      } else if (e.code === "ArrowLeft") {
+        e.preventDefault();
+        prevBtn.click();
+      }
+    });
+
+    // ========= Initialization =========
+    loadSettings();
+    ytInput.value = currentVideoId;
+
+    const savedList = localStorage.getItem(STORAGE_KEYS.LIST);
+    wordListInput.value = (savedList && savedList.trim()) ? savedList : getFullDefaultText();
+    parseList(false);
+
+    renderRandomBooks();
+    loadPlayScreenAdMax();
+  </script>
+</body>
+</html>
