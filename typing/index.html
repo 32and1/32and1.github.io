@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中学英語タイピング道場 - 音と意味で覚える</title>
+  <style>
+    :root {
+      --bg-color: #f0f4f8;
+      --card-bg: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --typed-color: #10b981;
+      --current-bg: #dbeafe;
+      --untyped-color: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f0f4f8 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+
+    .screen {
+      display: none;
+    }
+    .screen.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 設定パネル */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .setting-item label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .setting-item select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--text-main);
+      background: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .best-record {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* ゲーム画面 */
+    .hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hud-item span {
+      color: var(--primary);
+      font-size: 1.15rem;
+      margin-left: 4px;
+    }
+
+    .combo-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: transform 0.1s;
+    }
+
+    .combo-pop {
+      transform: scale(1.15);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      text-align: center;
+      padding: 28px 20px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .question-box.shake {
+      animation: shake 0.2s ease;
+      border-color: var(--danger);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-weight: bold;
+    }
+
+    .ja-text {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .en-text {
+      font-family: "Consolas", "Monaco", "Courier New", monospace;
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      word-break: break-word;
+      margin-bottom: 14px;
+    }
+
+    .char-typed {
+      color: var(--typed-color);
+    }
+
+    .char-current {
+      color: var(--primary);
+      background: var(--current-bg);
+      border-bottom: 3px solid var(--primary);
+      border-radius: 4px;
+    }
+
+    .char-untyped {
+      color: var(--untyped-color);
+    }
+
+    .char-space-current {
+      display: inline-block;
+      min-width: 0.5em;
+      background: var(--current-bg);
+      border-bottom: 3px solid var(--primary);
+    }
+
+    .note-text {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin-top: 6px;
+    }
+
+    .game-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hint-msg {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    /* リザルト画面 */
+    .result-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .result-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .result-card .label {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .result-card .value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .rank-value {
+      color: var(--accent) !important;
+      font-size: 2.2rem !important;
+    }
+
+    .mistakes-box {
+      background: #fff5f5;
+      border: 1px solid #fecaca;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 24px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .mistakes-box h3 {
+      font-size: 0.95rem;
+      color: var(--danger);
+      margin-bottom: 10px;
+    }
+
+    .mistake-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 6px 0;
+      border-bottom: 1px dashed #fecaca;
+      gap: 12px;
+    }
+    .mistake-item:last-child { border-bottom: none; }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .error-banner {
+      display: none;
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* カウントダウンオーバーレイ */
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.92);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      font-size: 5rem;
+      font-weight: bold;
+      color: var(--primary);
+      z-index: 20;
+    }
+    .countdown-overlay.active {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div id="countdownOverlay" class="countdown-overlay">3</div>
+
+  <h1>中学英語タイピング道場</h1>
+  <p class="subtitle">ネイティブ音と意味をセットで覚えて、タイピングも爆速に！</p>
+
+  <div id="errorBanner" class="error-banner"></div>
+
+  <!-- スタート画面 -->
+  <div id="startScreen" class="screen active">
+    <div class="settings-grid">
+      <div class="setting-item">
+        <label for="gradeSelect">学年レベル</label>
+        <select id="gradeSelect">
+          <option value="all">全学年ミックス（中1〜中3）</option>
+          <option value="1">中学1年レベル</option>
+          <option value="2">中学2年レベル</option>
+          <option value="3">中学3年レベル</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="categorySelect">出題タイプ</label>
+        <select id="categorySelect">
+          <option value="all">すべて（単語・熟語・例文）</option>
+          <option value="word_idiom">単語・重要熟語のみ</option>
+          <option value="sentence">例文のみ（肯定・否定・疑問）</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="countSelect">問題数</label>
+        <select id="countSelect">
+          <option value="10">10問（サクッと練習）</option>
+          <option value="20">20問（しっかり練習）</option>
+          <option value="all">選んだ範囲のすべて</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="voiceModeSelect">音声読み上げモード</label>
+        <select id="voiceModeSelect">
+          <option value="en_ja">英語 → 日本語</option>
+          <option value="en_only">英語のみ（テンポ重視）</option>
+          <option value="off">音声OFF</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="strictSelect">入力判定の厳しさ</label>
+        <select id="strictSelect">
+          <option value="easy">イージー（大文字・記号を自動スキップ）</option>
+          <option value="strict">厳密（Shiftの大文字・ピリオド/? も入力）</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label for="sfxSelect">タイプ効果音</label>
+        <select id="sfxSelect">
+          <option value="on">ON（ゲーム風効果音）</option>
+          <option value="off">OFF</option>
+        </select>
+      </div>
+    </div>
+
+    <button id="startBtn" class="btn-primary">スタート（Enterでも開始）</button>
+    <div id="bestRecordText" class="best-record"></div>
+  </div>
+
+  <!-- ゲーム画面 -->
+  <div id="gameScreen" class="screen">
+    <div class="hud">
+      <div class="hud-item">問題:<span id="progressText">1 / 10</span></div>
+      <div class="hud-item">WPM:<span id="liveWpm">0</span></div>
+      <div class="hud-item">正確率:<span id="liveAcc">100%</span></div>
+      <div id="comboBadge" class="combo-badge">0 コンボ</div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div id="progressBar" class="progress-bar-fill"></div>
+    </div>
+
+    <div id="questionBox" class="question-box">
+      <div class="tags">
+        <span id="tagGrade" class="tag">中1</span>
+        <span id="tagCategory" class="tag">例文</span>
+      </div>
+      <div id="jaText" class="ja-text">日本語の意味がここに表示されます</div>
+      <div id="enText" class="en-text"></div>
+      <div id="noteText" class="note-text" style="display:none;"></div>
+    </div>
+
+    <div class="game-controls">
+      <span class="hint-msg">※キーボードで直接入力してください（[Space]はスペースキー / [Tab]キーで音声再再生）</span>
+      <div>
+        <button id="replayAudioBtn" class="btn-secondary" style="margin-right:8px;">🔊 発音を聞く (Tab)</button>
+        <button id="quitBtn" class="btn-secondary">中断する (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- リザルト画面 -->
+  <div id="resultScreen" class="screen">
+    <h2 style="text-align:center; margin-bottom:18px;">結果発表！</h2>
+    <div class="result-cards">
+      <div class="result-card">
+        <div class="label">ランク</div>
+        <div id="resRank" class="value rank-value">A</div>
+      </div>
+      <div class="result-card">
+        <div class="label">WPM (速度)</div>
+        <div id="resWpm" class="value">0</div>
+      </div>
+      <div class="result-card">
+        <div class="label">正確率</div>
+        <div id="resAcc" class="value">0%</div>
+      </div>
+      <div class="result-card">
+        <div class="label">最大コンボ</div>
+        <div id="resCombo" class="value">0</div>
+      </div>
+    </div>
+
+    <div id="mistakesContainer" class="mistakes-box" style="display:none;">
+      <h3>ミスがあった単語・文（復習しよう！）</h3>
+      <div id="mistakesList"></div>
+    </div>
+
+    <div class="result-actions">
+      <button id="retryAllBtn" class="btn-primary" style="margin:0; max-width:220px;">もう一度プレイ</button>
+      <button id="retryMistakesBtn" class="btn-secondary" style="display:none; background:#fef08a;">間違えた問題だけ復習</button>
+      <button id="backTitleBtn" class="btn-secondary">設定に戻る</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===========================
+  // 状態管理変数
+  // ===========================
+  let allQuestions = [];
+  let currentDeck = [];
+  let currentIndex = 0;
+  let charIndex = 0;
+
+  let isPlaying = false;
+  let isTransitioning = false;
+  let startTime = 0;
+  let wpmTimerId = null;
+
+  let correctKeyCount = 0;
+  let missKeyCount = 0;
+  let currentCombo = 0;
+  let maxCombo = 0;
+  let mistakeSet = new Map(); // id -> question object
+
+  let speechSessionId = 0;
+  let activeAudioElement = null;
+
+  // ===========================
+  // DOM要素
+  // ===========================
+  const screens = {
+    start: document.getElementById('startScreen'),
+    game: document.getElementById('gameScreen'),
+    result: document.getElementById('resultScreen')
+  };
+
+  const errorBanner = document.getElementById('errorBanner');
+  const countdownOverlay = document.getElementById('countdownOverlay');
+
+  const gradeSelect = document.getElementById('gradeSelect');
+  const categorySelect = document.getElementById('categorySelect');
+  const countSelect = document.getElementById('countSelect');
+  const voiceModeSelect = document.getElementById('voiceModeSelect');
+  const strictSelect = document.getElementById('strictSelect');
+  const sfxSelect = document.getElementById('sfxSelect');
+  const bestRecordText = document.getElementById('bestRecordText');
+
+  const progressText = document.getElementById('progressText');
+  const liveWpm = document.getElementById('liveWpm');
+  const liveAcc = document.getElementById('liveAcc');
+  const comboBadge = document.getElementById('comboBadge');
+  const progressBar = document.getElementById('progressBar');
+  const questionBox = document.getElementById('questionBox');
+  const tagGrade = document.getElementById('tagGrade');
+  const tagCategory = document.getElementById('tagCategory');
+  const jaText = document.getElementById('jaText');
+  const enText = document.getElementById('enText');
+  const noteText = document.getElementById('noteText');
+
+  // ===========================
+  // Web Audio API (効果音生成)
+  // ===========================
+  let audioCtx = null;
+
+  function initAudioContext() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playSfx(type) {
+    if (sfxSelect.value !== 'on' || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'hit') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.04);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    } else if (type === 'miss') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.linearRampToValueAtTime(110, now + 0.12);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      osc.start(now);
+      osc.stop(now + 0.14);
+    } else if (type === 'clear') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now); // C5
+      osc.frequency.setValueAtTime(659.25, now + 0.06); // E5
+      osc.frequency.setValueAtTime(783.99, now + 0.12); // G5
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    }
+  }
+
+  // ===========================
+  // 音声再生（ハイブリッド：MP3優先 → Web Speech API）
+  // ===========================
+  let voices = [];
+  function loadVoices() {
+    if ('speechSynthesis' in window) {
+      voices = window.speechSynthesis.getVoices();
+    }
+  }
+  loadVoices();
+  if ('speechSynthesis' in window && speechSynthesis.onvoiceschanged !== undefined) {
+    speechSynthesis.onvoiceschanged = loadVoices;
+  }
+
+  function pickBestVoice(langPrefix) {
+    if (!voices.length) loadVoices();
+    const candidates = voices.filter(v => v.lang.toLowerCase().startsWith(langPrefix.toLowerCase()));
+    if (!candidates.length) return null;
+
+    // 優先度1: Natural / Neural (Edgeなどの高品質AI音声)
+    let best = candidates.find(v => /natural|neural|online/i.test(v.name));
+    if (best) return best;
+
+    // 優先度2: Google音声 / Apple高品質音声 (Samantha, Kyoko等)
+    best = candidates.find(v => /google|samantha|daniel|karen|kyoko|o-ren|hattori/i.test(v.name));
+    if (best) return best;
+
+    // 優先度3: US English / ja-JP 標準
+    best = candidates.find(v => v.lang.toLowerCase() === (langPrefix === 'en' ? 'en-us' : 'ja-jp'));
+    return best || candidates[0];
+  }
+
+  function stopAllVoice() {
+    speechSessionId++;
+    if (activeAudioElement) {
+      activeAudioElement.pause();
+      activeAudioElement = null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function speakTextWithTTS(text, lang, sessionId, onDone) {
+    if (!('speechSynthesis' in window)) {
+      if (onDone) onDone();
+      return;
+    }
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = lang;
+    utter.rate = lang.startsWith('en') ? 0.95 : 1.05;
+    const voice = pickBestVoice(lang.slice(0, 2));
+    if (voice) utter.voice = voice;
+
+    utter.onend = () => {
+      if (sessionId === speechSessionId && onDone) onDone();
+    };
+    utter.onerror = () => {
+      if (sessionId === speechSessionId && onDone) onDone();
+    };
+    window.speechSynthesis.speak(utter);
+  }
+
+  function playAudioOrTTS(mp3Path, fallbackText, lang, sessionId, onDone) {
+    if (sessionId !== speechSessionId) return;
+
+    if (mp3Path) {
+      const audio = new Audio(mp3Path);
+      activeAudioElement = audio;
+      audio.onended = () => {
+        if (sessionId === speechSessionId && onDone) onDone();
+      };
+      audio.onerror = () => {
+        // MP3が見つからない場合はWeb Speech APIへフォールバック
+        if (sessionId === speechSessionId) {
+          speakTextWithTTS(fallbackText, lang, sessionId, onDone);
+        }
+      };
+      audio.play().catch(() => {
+        if (sessionId === speechSessionId) {
+          speakTextWithTTS(fallbackText, lang, sessionId, onDone);
+        }
+      });
+    } else {
+      speakTextWithTTS(fallbackText, lang, sessionId, onDone);
+    }
+  }
+
+  function playQuestionVoice(q) {
+    const mode = voiceModeSelect.value;
+    if (mode === 'off') return;
+
+    stopAllVoice();
+    const mySession = speechSessionId;
+    const enSpeech = q.speechEn || q.en;
+
+    playAudioOrTTS(q.audioEn, enSpeech, 'en-US', mySession, () => {
+      if (mode === 'en_ja' && mySession === speechSessionId) {
+        setTimeout(() => {
+          if (mySession === speechSessionId) {
+            playAudioOrTTS(q.audioJa, q.ja, 'ja-JP', mySession, null);
+          }
+        }, 250);
+      }
+    });
+  }
+
+  // ===========================
+  // データ読み込みと初期化
+  // ===========================
+  async function loadQuestions() {
+    try {
+      const res = await fetch('data/words.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      allQuestions = await res.json();
+      updateBestRecordDisplay();
+    } catch (err) {
+      errorBanner.style.display = 'block';
+      errorBanner.innerHTML =
+        '<strong>データの読み込みに失敗しました：</strong> <code>data/words.json</code> が見つからないか、セキュリティ制限（file:// 直接起動）によりブロックされています。<br>' +
+        'Webサーバー（ご自身のドメイン）にアップロードするか、ローカル開発サーバー経由で開いてください。';
+      document.getElementById('startBtn').disabled = true;
+    }
+  }
+
+  function updateBestRecordDisplay() {
+    const bestWpm = localStorage.getItem('engTyping_bestWpm');
+    if (bestWpm) {
+      bestRecordText.textContent = `これまでの最高記録： ${bestWpm} WPM`;
+    } else {
+      bestRecordText.textContent = '初回チャレンジ！自己ベストを目指そう！';
+    }
+  }
+
+  // Fisher-Yates シャッフル
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function switchScreen(name) {
+    Object.values(screens).forEach(s => s.classList.remove('active'));
+    screens[name].classList.add('active');
+  }
+
+  // ===========================
+  // ゲーム開始・進行ロジック
+  // ===========================
+  function buildDeck(customList = null) {
+    if (customList) {
+      return shuffleArray(customList);
+    }
+    const gradeVal = gradeSelect.value;
+    const catVal = categorySelect.value;
+    const countVal = countSelect.value;
+
+    let filtered = allQuestions.filter(q => {
+      const gradeMatch = (gradeVal === 'all') || (String(q.grade) === gradeVal);
+      let catMatch = true;
+      if (catVal === 'word_idiom') {
+        catMatch = (q.category === 'word' || q.category === 'idiom');
+      } else if (catVal === 'sentence') {
+        catMatch = (q.category === 'sentence');
+      }
+      return gradeMatch && catMatch;
+    });
+
+    filtered = shuffleArray(filtered);
+    if (countVal !== 'all') {
+      const limit = parseInt(countVal, 10);
+      filtered = filtered.slice(0, Math.min(limit, filtered.length));
+    }
+    return filtered;
+  }
+
+  function startGame(customList = null) {
+    initAudioContext();
+    const deck = buildDeck(customList);
+    if (!deck.length) {
+      alert('該当する問題がありません。設定を変更してください。');
+      return;
+    }
+
+    currentDeck = deck;
+    currentIndex = 0;
+    correctKeyCount = 0;
+    missKeyCount = 0;
+    currentCombo = 0;
+    maxCombo = 0;
+    mistakeSet.clear();
+
+    switchScreen('game');
+    runCountdown(() => {
+      isPlaying = true;
+      isTransitioning = false;
+      startTime = performance.now();
+      startWpmTimer();
+      showCurrentQuestion();
+    });
+  }
+
+  function runCountdown(callback) {
+    let count = 3;
+    countdownOverlay.textContent = count;
+    countdownOverlay.classList.add('active');
+
+    const timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownOverlay.textContent = count;
+      } else {
+        clearInterval(timer);
+        countdownOverlay.classList.remove('active');
+        callback();
+      }
+    }, 650);
+  }
+
+  function startWpmTimer() {
+    if (wpmTimerId) clearInterval(wpmTimerId);
+    wpmTimerId = setInterval(() => {
+      if (!isPlaying) return;
+      liveWpm.textContent = calculateWpm();
+    }, 250);
+  }
+
+  function calculateWpm() {
+    const elapsedMs = performance.now() - startTime;
+    const elapsedMin = Math.max(elapsedMs / 60000, 1.5 / 60); // 開始直後の異常値防止
+    return Math.round((correctKeyCount / 5) / elapsedMin);
+  }
+
+  function calculateAccuracy() {
+    const total = correctKeyCount + missKeyCount;
+    if (total === 0) return 100;
+    return Math.round((correctKeyCount / total) * 100);
+  }
+
+  // イージーモードでスキップすべき記号か判定
+  function isSkippableSymbol(ch) {
+    return ['.', ',', '?', '!', "'", '-'].includes(ch);
+  }
+
+  function advanceIfEasySkippable() {
+    if (strictSelect.value === 'easy') {
+      const target = currentDeck[currentIndex].en;
+      while (charIndex < target.length && isSkippableSymbol(target[charIndex])) {
+        charIndex++;
+      }
+    }
+  }
+
+  function showCurrentQuestion() {
+    const q = currentDeck[currentIndex];
+    charIndex = 0;
+    advanceIfEasySkippable();
+
+    progressText.textContent = `${currentIndex + 1} / ${currentDeck.length}`;
+    progressBar.style.width = `${(currentIndex / currentDeck.length) * 100}%`;
+
+    tagGrade.textContent = `中${q.grade}`;
+    const catMap = { word: '単語', idiom: '熟語', sentence: '例文' };
+    tagCategory.textContent = catMap[q.category] || q.category;
+
+    jaText.textContent = q.ja;
+    if (q.note) {
+      noteText.textContent = q.note;
+      noteText.style.display = 'inline-block';
+    } else {
+      noteText.style.display = 'none';
+    }
+
+    renderTargetText();
+    playQuestionVoice(q);
+  }
+
+  function renderTargetText() {
+    const target = currentDeck[currentIndex].en;
+    let html = '';
+    for (let i = 0; i < target.length; i++) {
+      const ch = escapeHtml(target[i]);
+      if (i < charIndex) {
+        html += `<span class="char-typed">${ch}</span>`;
+      } else if (i === charIndex) {
+        if (target[i] === ' ') {
+          html += `<span class="char-space-current">&nbsp;</span>`;
+        } else {
+          html += `<span class="char-current">${ch}</span>`;
+        }
+      } else {
+        html += `<span class="char-untyped">${ch}</span>`;
+      }
+    }
+    enText.innerHTML = html;
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function updateHud() {
+    liveAcc.textContent = `${calculateAccuracy()}%`;
+    comboBadge.textContent = `${currentCombo} コンボ`;
+  }
+
+  function finishGame() {
+    isPlaying = false;
+    clearInterval(wpmTimerId);
+    stopAllVoice();
+
+    const finalElapsedMin = Math.max((performance.now() - startTime) / 60000, 0.01);
+    const finalWpm = Math.round((correctKeyCount / 5) / finalElapsedMin);
+    const finalAcc = calculateAccuracy();
+
+    let rank = 'C';
+    if (finalWpm >= 55 && finalAcc >= 95) rank = 'S';
+    else if (finalWpm >= 40 && finalAcc >= 90) rank = 'A';
+    else if (finalWpm >= 25 && finalAcc >= 80) rank = 'B';
+
+    document.getElementById('resRank').textContent = rank;
+    document.getElementById('resWpm').textContent = finalWpm;
+    document.getElementById('resAcc').textContent = `${finalAcc}%`;
+    document.getElementById('resCombo').textContent = maxCombo;
+
+    // 自己ベスト保存
+    const prevBest = parseInt(localStorage.getItem('engTyping_bestWpm') || '0', 10);
+    if (finalWpm > prevBest) {
+      localStorage.setItem('engTyping_bestWpm', String(finalWpm));
+    }
+    updateBestRecordDisplay();
+
+    // ミス復習リスト
+    const mistakesContainer = document.getElementById('mistakesContainer');
+    const mistakesList = document.getElementById('mistakesList');
+    const retryMistakesBtn = document.getElementById('retryMistakesBtn');
+
+    mistakesList.innerHTML = '';
+    if (mistakeSet.size > 0) {
+      mistakesContainer.style.display = 'block';
+      retryMistakesBtn.style.display = 'inline-block';
+      mistakeSet.forEach(q => {
+        const div = document.createElement('div');
+        div.className = 'mistake-item';
+        div.innerHTML = `<strong>${escapeHtml(q.en)}</strong><span>${escapeHtml(q.ja)}</span>`;
+        mistakesList.appendChild(div);
+      });
+    } else {
+      mistakesContainer.style.display = 'none';
+      retryMistakesBtn.style.display = 'none';
+    }
+
+    progressBar.style.width = '100%';
+    switchScreen('result');
+  }
+
+  function quitGame() {
+    isPlaying = false;
+    clearInterval(wpmTimerId);
+    stopAllVoice();
+    switchScreen('start');
+  }
+
+  // ===========================
+  // キーボード入力ハンドラ
+  // ===========================
+  window.addEventListener('keydown', (e) => {
+    // スタート画面でEnterを押したら開始
+    if (screens.start.classList.contains('active') && e.key === 'Enter' && !document.getElementById('startBtn').disabled) {
+      e.preventDefault();
+      startGame();
+      return;
+    }
+
+    if (!isPlaying) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      quitGame();
+      return;
+    }
+
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      playQuestionVoice(currentDeck[currentIndex]);
+      return;
+    }
+
+    if (e.key === ' ') {
+      e.preventDefault(); // スペースで画面スクロールするのを防ぐ
+    }
+
+    if (isTransitioning) return;
+
+    // 修飾キーや機能キーは無視
+    if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const currentQ = currentDeck[currentIndex];
+    const target = currentQ.en;
+    const expected = target[charIndex];
+    const isEasy = strictSelect.value === 'easy';
+
+    const isMatch = isEasy
+      ? e.key.toLowerCase() === expected.toLowerCase()
+      : e.key === expected;
+
+    if (isMatch) {
+      correctKeyCount++;
+      currentCombo++;
+      if (currentCombo > maxCombo) maxCombo = currentCombo;
+      charIndex++;
+      advanceIfEasySkippable();
+
+      comboBadge.classList.add('combo-pop');
+      setTimeout(() => comboBadge.classList.remove('combo-pop'), 90);
+
+      if (charIndex >= target.length) {
+        // 1問クリア
+        playSfx('clear');
+        renderTargetText();
+        updateHud();
+        isTransitioning = true;
+
+        setTimeout(() => {
+          currentIndex++;
+          if (currentIndex >= currentDeck.length) {
+            finishGame();
+          } else {
+            isTransitioning = false;
+            showCurrentQuestion();
+          }
+        }, 200);
+      } else {
+        playSfx('hit');
+        renderTargetText();
+        updateHud();
+      }
+    } else {
+      // ミスタイプ
+      missKeyCount++;
+      currentCombo = 0;
+      mistakeSet.set(currentQ.id, currentQ);
+      playSfx('miss');
+      updateHud();
+
+      questionBox.classList.remove('shake');
+      void questionBox.offsetWidth; // リフローさせてアニメーション再発火
+      questionBox.classList.add('shake');
+    }
+  });
+
+  // ===========================
+  // ボタンイベント
+  // ===========================
+  document.getElementById('startBtn').addEventListener('click', () => startGame());
+  document.getElementById('replayAudioBtn').addEventListener('click', () => {
+    if (isPlaying) playQuestionVoice(currentDeck[currentIndex]);
+  });
+  document.getElementById('quitBtn').addEventListener('click', quitGame);
+  document.getElementById('retryAllBtn').addEventListener('click', () => startGame());
+  document.getElementById('retryMistakesBtn').addEventListener('click', () => {
+    startGame(Array.from(mistakeSet.values()));
+  });
+  document.getElementById('backTitleBtn').addEventListener('click', () => switchScreen('start'));
+
+  // 起動時にJSON読み込み
+  loadQuestions();
+</script>
+
+</body>
+</html>
