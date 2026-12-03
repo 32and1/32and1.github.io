@@ -663,22 +663,37 @@
   }
 
   function pickBestVoice(langPrefix) {
-    if (!voices.length) loadVoices();
-    const candidates = voices.filter(v => v.lang.toLowerCase().startsWith(langPrefix.toLowerCase()));
-    if (!candidates.length) return null;
+      if (!voices.length) loadVoices();
+      const candidates = voices.filter(v =>
+        v.lang.toLowerCase().startsWith(langPrefix.toLowerCase())
+      );
+      if (!candidates.length) return null;
 
-    // 優先度1: Natural / Neural (Edgeなどの高品質AI音声)
-    let best = candidates.find(v => /natural|neural|online/i.test(v.name));
-    if (best) return best;
+      // 必ずアメリカ英語(en-US) / 日本語(ja-JP)に絞り込む
+      const targetLang = langPrefix.toLowerCase() === 'en' ? 'en-us' : 'ja-jp';
+      const exactCandidates = candidates.filter(
+        v => v.lang.toLowerCase().replace('_', '-') === targetLang
+      );
+      const pool = exactCandidates.length ? exactCandidates : candidates;
 
-    // 優先度2: Google音声 / Apple高品質音声 (Samantha, Kyoko等)
-    best = candidates.find(v => /google|samantha|daniel|karen|kyoko|o-ren|hattori/i.test(v.name));
-    if (best) return best;
+      // 優先度1: Natural / Neural / Online (Edge等の自然なAI音声)
+      let best = pool.find(v =>
+        /natural|neural|online/i.test(v.name) &&
+        /ava|andrew|aria|jenny|guy|nanami|keita/i.test(v.name)
+      );
+      if (best) return best;
 
-    // 優先度3: US English / ja-JP 標準
-    best = candidates.find(v => v.lang.toLowerCase() === (langPrefix === 'en' ? 'en-us' : 'ja-jp'));
-    return best || candidates[0];
-  }
+      best = pool.find(v => /natural|neural|online/i.test(v.name));
+      if (best) return best;
+
+      // 優先度2: Apple高品質音声やGoogle音声（アメリカ英語・日本語）
+      best = pool.find(v =>
+        /enhanced|premium|samantha|ava|siri|google|kyoko|o-ren/i.test(v.name)
+      );
+      if (best) return best;
+
+      return pool[0];
+    }
 
   function stopAllVoice() {
     speechSessionId++;
