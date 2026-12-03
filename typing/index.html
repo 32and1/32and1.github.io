@@ -774,19 +774,21 @@
   // データ読み込みと初期化
   // ===========================
   async function loadQuestions() {
-    try {
-      const res = await fetch('data/words.json');
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      allQuestions = await res.json();
-      updateBestRecordDisplay();
-    } catch (err) {
-      errorBanner.style.display = 'block';
-      errorBanner.innerHTML =
-        '<strong>データの読み込みに失敗しました：</strong> <code>data/words.json</code> が見つからないか、セキュリティ制限（file:// 直接起動）によりブロックされています。<br>' +
-        'Webサーバー（ご自身のドメイン）にアップロードするか、ローカル開発サーバー経由で開いてください。';
-      document.getElementById('startBtn').disabled = true;
+      try {
+        const res = await fetch('/typing/data/words.json?v=' + Date.now());
+        if (!res.ok) {
+          throw new Error('HTTPエラー ' + res.status + '（ファイルが見つかりません）');
+        }
+        allQuestions = await res.json();
+        updateBestRecordDisplay();
+      } catch (err) {
+        errorBanner.style.display = 'block';
+        errorBanner.innerHTML =
+          '<strong>データの読み込みに失敗しました：</strong><br>' +
+          '<strong>詳細理由：</strong> <code>' + err.message + '</code>';
+        document.getElementById('startBtn').disabled = true;
+      }
     }
-  }
 
   function updateBestRecordDisplay() {
     const bestWpm = localStorage.getItem('engTyping_bestWpm');
