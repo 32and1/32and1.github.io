@@ -188,11 +188,25 @@
       background: #fff9db;
       border: 2px dashed #ffa502;
       border-radius: 14px;
-      padding: 12px;
+      padding: 14px 12px;
       margin: 10px 0 14px;
     }
-    .topic-label { font-size: 0.78rem; color: #e67e22; font-weight: bold; }
-    .topic-text { font-size: 1.25rem; font-weight: bold; color: #2f3542; margin-top: 4px; }
+    .topic-label {
+      display: inline-block;
+      background: #ffeaa7;
+      color: #d35400;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+    .topic-text {
+      font-size: 1.7rem;
+      font-weight: bold;
+      color: #2f3542;
+      letter-spacing: 0.04em;
+    }
 
     /* 音量メーター */
     .meter-wrap {
@@ -359,12 +373,12 @@
   <div id="screen-2" class="screen">
     <div class="card">
       <h2>🎙️ お題を録音しよう！</h2>
-      <p class="desc">出題者がお題の言葉を録音してください。<br>思いつかない時はガチャを使おう！</p>
+      <p class="desc">一言など<strong>短めの言葉</strong>を録音するのがコツ！<br>ガチャには80種類のお題が入ってるよ！</p>
 
       <button id="gachaBtn" class="btn-purple">🎲 お題ガチャを回す！</button>
       <div class="topic-box">
-        <div class="topic-label">今回のお題アイデア（自由に変更OK）</div>
-        <div id="topicIdeaText" class="topic-text">あけましておめでとう</div>
+        <div id="topicCatLabel" class="topic-label">🐙 たべもの</div>
+        <div id="topicIdeaText" class="topic-text">たこやき</div>
       </div>
 
       <button id="recTopicBtn" class="btn-red">🎙️ お題を録音開始</button>
@@ -442,30 +456,119 @@
 </div>
 
 <script>
-  // ====== お題ガチャリスト ======
+  // ====== お題ガチャリスト（一言・超短文 80選！） ======
   const TOPIC_IDEAS = [
-    "あけましておめでとう",
-    "おはようございまーす！",
-    "東京都特許許可局",
-    "お寿司が食べたいな",
-    "たけやぶやけた",
-    "生麦生米生卵",
-    "メリークリスマス！",
-    "お前はもう死んでいる",
-    "ピカチュウ、10万ボルト！",
-    "ラーメン大盛りでお願いします",
-    "アイスクリーム食べたい",
-    "めっちゃ楽しいパーティー！",
-    "ちょっと待ってよ〜！",
-    "ありがとうございました",
-    "隣の客はよく柿食う客だ",
-    "バンジージャンプしたい！",
-    "今日はいい天気ですね",
-    "ハッピーバースデートゥーユー",
-    "スイカに塩をかける派",
-    "お疲れ様でしたー！"
+    // たべもの (24)
+    { cat: "🐙 たべもの", text: "たこやき" },
+    { cat: "🍗 たべもの", text: "からあげ" },
+    { cat: "🍣 たべもの", text: "おすし" },
+    { cat: "🍜 たべもの", text: "ラーメン" },
+    { cat: "🍮 たべもの", text: "プリン" },
+    { cat: "🍛 たべもの", text: "カレー" },
+    { cat: "🍔 たべもの", text: "ハンバーグ" },
+    { cat: "🥟 たべもの", text: "ぎょうざ" },
+    { cat: "🍈 たべもの", text: "メロンパン" },
+    { cat: "🥩 たべもの", text: "やきにく" },
+    { cat: "🍙 たべもの", text: "おにぎり" },
+    { cat: "🍟 たべもの", text: "ポテト" },
+    { cat: "🍎 たべもの", text: "りんご" },
+    { cat: "🍌 たべもの", text: "バナナ" },
+    { cat: "🍓 たべもの", text: "いちご" },
+    { cat: "🍫 たべもの", text: "チョコ" },
+    { cat: "🍊 たべもの", text: "みかん" },
+    { cat: "🍩 たべもの", text: "ドーナツ" },
+    { cat: "🧀 たべもの", text: "チーズ" },
+    { cat: "🍦 たべもの", text: "ソフトクリーム" },
+    { cat: "🍉 たべもの", text: "スイカ" },
+    { cat: "🍡 たべもの", text: "おだんご" },
+    { cat: "🍕 たべもの", text: "ピザ" },
+    { cat: "🥖 たべもの", text: "フランスパン" },
+
+    // あいさつ・一言 (25)
+    { cat: "💬 ひとこと", text: "おはよう" },
+    { cat: "💬 ひとこと", text: "こんにちは" },
+    { cat: "💬 ひとこと", text: "ありがとう" },
+    { cat: "💬 ひとこと", text: "ごめんね" },
+    { cat: "💬 ひとこと", text: "いただきます" },
+    { cat: "💬 ひとこと", text: "ごちそうさま" },
+    { cat: "💬 ひとこと", text: "ただいま" },
+    { cat: "💬 ひとこと", text: "バイバイ" },
+    { cat: "💬 ひとこと", text: "おやすみ" },
+    { cat: "💬 ひとこと", text: "やったー！" },
+    { cat: "💬 ひとこと", text: "まじで！？" },
+    { cat: "💬 ひとこと", text: "うそーん！" },
+    { cat: "💬 ひとこと", text: "なるほど" },
+    { cat: "💬 ひとこと", text: "りょうかい！" },
+    { cat: "💬 ひとこと", text: "最高！" },
+    { cat: "💬 ひとこと", text: "待って！" },
+    { cat: "💬 ひとこと", text: "大好き！" },
+    { cat: "💬 ひとこと", text: "カンパーイ！" },
+    { cat: "💬 ひとこと", text: "おめでとう" },
+    { cat: "💬 ひとこと", text: "すごい！" },
+    { cat: "💬 ひとこと", text: "かわいい！" },
+    { cat: "💬 ひとこと", text: "おいしい！" },
+    { cat: "💬 ひとこと", text: "ねむい…" },
+    { cat: "💬 ひとこと", text: "おなかすいた" },
+    { cat: "💬 ひとこと", text: "びっくり！" },
+
+    // どうぶつ (13)
+    { cat: "🐾 どうぶつ", text: "ねこ" },
+    { cat: "🐾 どうぶつ", text: "いぬ" },
+    { cat: "🐾 どうぶつ", text: "うさぎ" },
+    { cat: "🐾 どうぶつ", text: "パンダ" },
+    { cat: "🐾 どうぶつ", text: "ゴリラ" },
+    { cat: "🐾 どうぶつ", text: "ペンギン" },
+    { cat: "🐾 どうぶつ", text: "ライオン" },
+    { cat: "🐾 どうぶつ", text: "カエル" },
+    { cat: "🐾 どうぶつ", text: "ぞうさん" },
+    { cat: "🐾 どうぶつ", text: "フラミンゴ" },
+    { cat: "🐾 どうぶつ", text: "アルパカ" },
+    { cat: "🐾 どうぶつ", text: "カピバラ" },
+    { cat: "🐾 どうぶつ", text: "きょうりゅう" },
+
+    // いろいろ (18)
+    { cat: "✨ いろいろ", text: "しんかんせん" },
+    { cat: "✨ いろいろ", text: "ひこうき" },
+    { cat: "✨ いろいろ", text: "スマホ" },
+    { cat: "✨ いろいろ", text: "カラオケ" },
+    { cat: "✨ いろいろ", text: "キャンプ" },
+    { cat: "✨ いろいろ", text: "ゲーム" },
+    { cat: "✨ いろいろ", text: "サッカー" },
+    { cat: "✨ いろいろ", text: "やきゅう" },
+    { cat: "✨ いろいろ", text: "はなび" },
+    { cat: "✨ いろいろ", text: "サンタさん" },
+    { cat: "✨ いろいろ", text: "おふろ" },
+    { cat: "✨ いろいろ", text: "じゃんけんぽん" },
+    { cat: "✨ いろいろ", text: "ピカチュウ" },
+    { cat: "✨ いろいろ", text: "ドラえもん" },
+    { cat: "✨ いろいろ", text: "アンパンマン" },
+    { cat: "✨ いろいろ", text: "ロケット" },
+    { cat: "✨ いろいろ", text: "おばけ" },
+    { cat: "✨ いろいろ", text: "やきいも" }
   ];
+
   const AVATARS = ["🐼", "🐶", "🐱", "🦊", "🐸", "🐰", "🦁", "🐨", "🐯", "🐷"];
+
+  // ====== ガチャ用シャッフル山札（一巡するまで重複しない） ======
+  let gachaDeck = [];
+  let currentTopicItem = TOPIC_IDEAS[0];
+
+  function drawNextTopic() {
+    if (gachaDeck.length === 0) {
+      gachaDeck = [...TOPIC_IDEAS];
+      for (let i = gachaDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [gachaDeck[i], gachaDeck[j]] = [gachaDeck[j], gachaDeck[i]];
+      }
+      // 連続防止
+      if (gachaDeck[gachaDeck.length - 1].text === currentTopicItem.text) {
+        const first = gachaDeck.pop();
+        gachaDeck.unshift(first);
+      }
+    }
+    currentTopicItem = gachaDeck.pop();
+    return currentTopicItem;
+  }
 
   // ====== アプリ状態 ======
   let players = [
@@ -474,7 +577,6 @@
   ];
   let nextPlayerId = 3;
   let topicAudio = { normal: null, rev: null };
-  let currentTopicText = TOPIC_IDEAS[0];
   let currentChallengerIdx = 0;
 
   // ====== iOS確実動作 音声エンジン ======
@@ -536,7 +638,6 @@
     }
   }
 
-  // 効果音（ガチャ・ファンファーレ）
   function playGachaSound() {
     try {
       const ctx = getPlayContext();
@@ -598,7 +699,6 @@
 
   async function toggleRecord({ button, meterEl, msgEl, startLabel, retryLabel, onSuccess }) {
     if (isRecording) {
-      // 録音停止
       isRecording = false;
       meterEl.style.width = '0%';
       button.classList.remove('recording');
@@ -647,7 +747,6 @@
       return;
     }
 
-    // 録音開始
     stopCurrentAudio();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       msgEl.textContent = '❌ HTTPSのSafariで開いてください';
@@ -751,13 +850,14 @@
   });
 
   toStep2Btn.addEventListener('click', () => {
-    getPlayContext(); // ユーザー操作タイミングでAudioContext解禁
+    getPlayContext();
     goStep(2);
   });
 
   renderPlayers();
 
   // ====== STEP 2: お題録音 & ガチャ ======
+  const topicCatLabel = document.getElementById('topicCatLabel');
   const topicIdeaText = document.getElementById('topicIdeaText');
   const recTopicBtn = document.getElementById('recTopicBtn');
   const topicMeter = document.getElementById('topicMeter');
@@ -767,11 +867,15 @@
   const playTopicSlowBtn = document.getElementById('playTopicSlowBtn');
   const toStep3Btn = document.getElementById('toStep3Btn');
 
+  function showTopicIdea(item) {
+    topicCatLabel.textContent = item.cat;
+    topicIdeaText.textContent = item.text;
+  }
+  showTopicIdea(drawNextTopic());
+
   document.getElementById('gachaBtn').addEventListener('click', () => {
     playGachaSound();
-    const candidates = TOPIC_IDEAS.filter(t => t !== currentTopicText);
-    currentTopicText = candidates[Math.floor(Math.random() * candidates.length)];
-    topicIdeaText.textContent = currentTopicText;
+    showTopicIdea(drawNextTopic());
   });
 
   recTopicBtn.addEventListener('click', () => {
@@ -799,7 +903,6 @@
   document.getElementById('backTo1Btn').addEventListener('click', () => goStep(1));
 
   toStep3Btn.addEventListener('click', () => {
-    // 挑戦者データ初期化
     players.forEach(p => { p.normalAudio = null; p.revAudio = null; p.score = 50; });
     currentChallengerIdx = 0;
     setupChallengerScreen();
@@ -948,7 +1051,7 @@
     });
   }
 
-  document.getElementById('playAgainSameBtn').addEventListener('click', () => {
+  function resetTopicScreen() {
     topicAudio = { normal: null, rev: null };
     recTopicBtn.textContent = '🎙️ お題を録音開始';
     topicMsg.textContent = '録音ボタンを押してね';
@@ -956,17 +1059,16 @@
     playTopicRevBtn.disabled = true;
     playTopicSlowBtn.disabled = true;
     toStep3Btn.disabled = true;
+    showTopicIdea(drawNextTopic());
+  }
+
+  document.getElementById('playAgainSameBtn').addEventListener('click', () => {
+    resetTopicScreen();
     goStep(2);
   });
 
   document.getElementById('playAgainNewBtn').addEventListener('click', () => {
-    topicAudio = { normal: null, rev: null };
-    recTopicBtn.textContent = '🎙️ お題を録音開始';
-    topicMsg.textContent = '録音ボタンを押してね';
-    playTopicNormBtn.disabled = true;
-    playTopicRevBtn.disabled = true;
-    playTopicSlowBtn.disabled = true;
-    toStep3Btn.disabled = true;
+    resetTopicScreen();
     goStep(1);
   });
 
