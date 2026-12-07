@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🔄 逆再生コンテスト！パーティー版</title>
+  <style>
+    :root {
+      --primary: #ff4757;
+      --secondary: #1e90ff;
+      --accent: #ffa502;
+      --success: #2ed573;
+      --purple: #70a1ff;
+      --bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      margin: 0;
+      padding: 14px;
+      min-height: 100vh;
+      background: var(--bg);
+      color: #2f3542;
+      text-align: center;
+      padding-bottom: 40px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    header {
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    header h1 {
+      font-size: 1.55rem;
+      margin: 4px 0;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    /* ステップバー */
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .step-pill {
+      flex: 1;
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: bold;
+      padding: 6px 2px;
+      border-radius: 20px;
+      transition: all 0.25s;
+    }
+    .step-pill.active {
+      background: #ffd32a;
+      color: #2f3542;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+      transform: scale(1.04);
+    }
+    /* カード */
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 20px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 10px;
+      color: #2f3542;
+    }
+    .desc {
+      font-size: 0.88rem;
+      color: #57606f;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+    /* ボタン */
+    button {
+      width: 100%;
+      padding: 14px 12px;
+      margin: 6px 0;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s, opacity 0.2s;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    }
+    button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+    }
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-red { background: #ff4757; color: #fff; }
+    .btn-red.recording {
+      background: #2f3542;
+      box-shadow: 0 0 0 4px #ff4757;
+      animation: pulse 0.9s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); } 50% { transform: scale(0.98); } 100% { transform: scale(1); }
+    }
+    .btn-blue { background: #1e90ff; color: #fff; }
+    .btn-orange { background: #ffa502; color: #fff; }
+    .btn-green { background: #2ed573; color: #fff; }
+    .btn-purple { background: #5352ed; color: #fff; }
+    .btn-gray { background: #dfe4ea; color: #2f3542; }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd32a, #ffa801);
+      color: #2f3542;
+      font-size: 1.1rem;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-row button { flex: 1; font-size: 0.92rem; padding: 12px 8px; }
+
+    /* エントリー */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 12px;
+      font-size: 1rem;
+      border: 2px solid #dfe4ea;
+      border-radius: 12px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: #5352ed; }
+    .btn-add {
+      width: auto;
+      padding: 0 18px;
+      margin: 0;
+      background: #5352ed;
+      color: #fff;
+    }
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .player-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f1f2f6;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+    .player-del {
+      width: auto;
+      margin: 0;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      background: #ff6b81;
+      color: #fff;
+      border-radius: 8px;
+      box-shadow: none;
+    }
+
+    /* お題ガチャ */
+    .topic-box {
+      background: #fff9db;
+      border: 2px dashed #ffa502;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 10px 0 14px;
+    }
+    .topic-label { font-size: 0.78rem; color: #e67e22; font-weight: bold; }
+    .topic-text { font-size: 1.25rem; font-weight: bold; color: #2f3542; margin-top: 4px; }
+
+    /* 音量メーター */
+    .meter-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e9ecef;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+    }
+    .meter-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #2ed573, #ffa502, #ff4757);
+      transition: width 0.05s linear;
+    }
+    .rec-msg {
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #5352ed;
+      min-height: 1.3em;
+      margin-bottom: 6px;
+    }
+
+    /* 挑戦者バナー */
+    .challenger-badge {
+      display: inline-block;
+      background: #f1f2f6;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .seal-box {
+      background: #f8f9fa;
+      border: 2px solid #dfe4ea;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: #57606f;
+      font-weight: bold;
+    }
+
+    /* 採点カード */
+    .judge-card {
+      border: 2px solid #f1f2f6;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: left;
+      background: #fafafa;
+    }
+    .judge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .score-badge {
+      background: #5352ed;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+    }
+    .score-slider {
+      width: 100%;
+      margin: 10px 0 6px;
+      accent-color: #ff4757;
+      height: 28px;
+    }
+    .quick-scores {
+      display: flex;
+      gap: 6px;
+    }
+    .quick-scores button {
+      margin: 0;
+      padding: 6px 4px;
+      font-size: 0.78rem;
+      background: #fff;
+      border: 1px solid #ced6e0;
+      color: #2f3542;
+      box-shadow: none;
+    }
+
+    /* ランキング */
+    .rank-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: #f1f2f6;
+      font-weight: bold;
+    }
+    .rank-1 {
+      background: linear-gradient(135deg, #fff3bf, #ffd32a);
+      border: 2px solid #ffa801;
+      transform: scale(1.02);
+    }
+    .rank-2 { background: #e9ecef; border: 2px solid #adb5bd; }
+    .rank-3 { background: #ffe8cc; border: 2px solid #ffa94d; }
+    .rank-play-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      background: #2ed573;
+      color: #fff;
+    }
+
+    /* 紙吹雪Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="container">
+  <header>
+    <h1>🔄 逆再生コンテスト！</h1>
+  </header>
+
+  <!-- ステップインジケータ -->
+  <div class="stepper">
+    <div id="pill-1" class="step-pill active">1.エントリー</div>
+    <div id="pill-2" class="step-pill">2.お題録音</div>
+    <div id="pill-3" class="step-pill">3.挑戦！</div>
+    <div id="pill-4" class="step-pill">4.答え合わせ</div>
+    <div id="pill-5" class="step-pill">5.優勝発表</div>
+  </div>
+
+  <!-- SCREEN 1: 参加者エントリー -->
+  <div id="screen-1" class="screen active">
+    <div class="card">
+      <h2>👥 参加者を登録しよう！</h2>
+      <p class="desc">みんなでスマホを回して遊びます。<br>挑戦する人の名前を追加してね！</p>
+
+      <div class="input-row">
+        <input id="playerNameInput" type="text" placeholder="名前を入力（例：たろう）" maxlength="12">
+        <button id="addPlayerBtn" class="btn-add">追加</button>
+      </div>
+
+      <div id="playerList" class="player-list"></div>
+
+      <button id="toStep2Btn" class="btn-gold">🚀 このメンバーでスタート！</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: お題を録音 -->
+  <div id="screen-2" class="screen">
+    <div class="card">
+      <h2>🎙️ お題を録音しよう！</h2>
+      <p class="desc">出題者がお題の言葉を録音してください。<br>思いつかない時はガチャを使おう！</p>
+
+      <button id="gachaBtn" class="btn-purple">🎲 お題ガチャを回す！</button>
+      <div class="topic-box">
+        <div class="topic-label">今回のお題アイデア（自由に変更OK）</div>
+        <div id="topicIdeaText" class="topic-text">あけましておめでとう</div>
+      </div>
+
+      <button id="recTopicBtn" class="btn-red">🎙️ お題を録音開始</button>
+      <div class="meter-wrap"><div id="topicMeter" class="meter-bar"></div></div>
+      <div id="topicMsg" class="rec-msg">録音ボタンを押してね</div>
+
+      <div class="btn-row">
+        <button id="playTopicNormBtn" class="btn-blue" disabled>▶️ そのまま</button>
+        <button id="playTopicRevBtn" class="btn-orange" disabled>◀️ 逆再生</button>
+        <button id="playTopicSlowBtn" class="btn-orange" disabled>🐢 ゆっくり</button>
+      </div>
+
+      <button id="toStep3Btn" class="btn-green" disabled style="margin-top:14px;">🔥 全員の挑戦タイムへ！</button>
+      <button id="backTo1Btn" class="btn-gray">← メンバー変更に戻る</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: 挑戦タイム（順番にモノマネ） -->
+  <div id="screen-3" class="screen">
+    <div class="card">
+      <div id="challengerBadge" class="challenger-badge">🐼 プレイヤー1</div>
+      <h2>の挑戦タイム！</h2>
+      <p class="desc">お題の「逆再生」をよく聴いて、<br>同じ呪文になるようにモノマネ録音しよう！</p>
+
+      <div class="btn-row">
+        <button id="cPlayTopicRevBtn" class="btn-orange">◀️ お題の逆再生を聴く</button>
+        <button id="cPlayTopicSlowBtn" class="btn-orange">🐢 ゆっくり聴く</button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid #eee; margin:14px 0;">
+
+      <button id="recChallengeBtn" class="btn-red">🎙️ モノマネを録音開始</button>
+      <div class="meter-wrap"><div id="challengeMeter" class="meter-bar"></div></div>
+      <div id="challengeMsg" class="rec-msg">何度でも録り直しできるよ！</div>
+
+      <button id="cPlayMyNormBtn" class="btn-blue" disabled>▶️ 自分のモノマネを確認</button>
+
+      <div id="sealBox" class="seal-box" style="display:none;">
+        🔒 モノマネの「逆再生」は結果発表まで封印されました！
+      </div>
+
+      <button id="nextChallengerBtn" class="btn-green" disabled style="margin-top:10px;">➡️ 次の挑戦者へ！</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: 答え合わせ＆採点 -->
+  <div id="screen-4" class="screen">
+    <div class="card">
+      <h2>🎉 答え合わせ＆採点タイム！</h2>
+      <p class="desc">1人ずつ「逆再生」を聴いて大爆笑しよう！<br>元の言葉に近く言えてたら高得点！</p>
+
+      <div class="btn-row" style="margin-bottom:14px;">
+        <button id="jPlayTopicNormBtn" class="btn-blue">▶️ 正解のお題</button>
+        <button id="jPlayTopicRevBtn" class="btn-orange">◀️ お題の逆再生</button>
+      </div>
+
+      <div id="judgeList"></div>
+
+      <button id="toStep5Btn" class="btn-gold">🏆 結果発表・優勝者を決める！</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: 優勝発表 -->
+  <div id="screen-5" class="screen">
+    <div class="card">
+      <h2>🏆 最終結果発表！！</h2>
+      <p class="desc" id="winnerHeadline">優勝おめでとうございます！</p>
+
+      <div id="rankingList"></div>
+
+      <button id="playAgainSameBtn" class="btn-green" style="margin-top:14px;">🔄 同じメンバーで次のお題へ！</button>
+      <button id="playAgainNewBtn" class="btn-gray">👥 メンバーを変えて最初から</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ====== お題ガチャリスト ======
+  const TOPIC_IDEAS = [
+    "あけましておめでとう",
+    "おはようございまーす！",
+    "東京都特許許可局",
+    "お寿司が食べたいな",
+    "たけやぶやけた",
+    "生麦生米生卵",
+    "メリークリスマス！",
+    "お前はもう死んでいる",
+    "ピカチュウ、10万ボルト！",
+    "ラーメン大盛りでお願いします",
+    "アイスクリーム食べたい",
+    "めっちゃ楽しいパーティー！",
+    "ちょっと待ってよ〜！",
+    "ありがとうございました",
+    "隣の客はよく柿食う客だ",
+    "バンジージャンプしたい！",
+    "今日はいい天気ですね",
+    "ハッピーバースデートゥーユー",
+    "スイカに塩をかける派",
+    "お疲れ様でしたー！"
+  ];
+  const AVATARS = ["🐼", "🐶", "🐱", "🦊", "🐸", "🐰", "🦁", "🐨", "🐯", "🐷"];
+
+  // ====== アプリ状態 ======
+  let players = [
+    { id: 1, name: "プレイヤー1", avatar: "🐼", normalAudio: null, revAudio: null, score: 50 },
+    { id: 2, name: "プレイヤー2", avatar: "🐶", normalAudio: null, revAudio: null, score: 50 }
+  ];
+  let nextPlayerId = 3;
+  let topicAudio = { normal: null, rev: null };
+  let currentTopicText = TOPIC_IDEAS[0];
+  let currentChallengerIdx = 0;
+
+  // ====== iOS確実動作 音声エンジン ======
+  let playCtx = null;
+  let recCtx = null;
+  let activeSource = null;
+  let isRecording = false;
+  let currentStream = null;
+  let sourceNode = null;
+  let processorNode = null;
+  let zeroGainNode = null;
+  let recordedChunks = [];
+
+  function setAudioSession(mode) {
+    try {
+      if ('audioSession' in navigator) navigator.audioSession.type = mode;
+    } catch (e) {}
+  }
+
+  function getPlayContext() {
+    setAudioSession('playback');
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!playCtx || playCtx.state === 'closed') {
+      playCtx = new AudioCtx();
+    }
+    if (playCtx.state === 'suspended') {
+      playCtx.resume();
+    }
+    return playCtx;
+  }
+
+  function stopCurrentAudio() {
+    if (activeSource) {
+      try { activeSource.stop(); } catch (e) {}
+      activeSource = null;
+    }
+  }
+
+  function playSamples(dataObj, rate = 1.0) {
+    if (!dataObj) return;
+    try {
+      const ctx = getPlayContext();
+      stopCurrentAudio();
+      const buffer = ctx.createBuffer(1, dataObj.samples.length, dataObj.sampleRate);
+      buffer.getChannelData(0).set(dataObj.samples);
+
+      const source = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      gain.gain.value = 1.6;
+
+      source.buffer = buffer;
+      source.playbackRate.value = rate;
+      source.connect(gain);
+      gain.connect(ctx.destination);
+      source.start(0);
+      activeSource = source;
+    } catch (err) {
+      alert('再生エラー: ' + err.message);
+    }
+  }
+
+  // 効果音（ガチャ・ファンファーレ）
+  function playGachaSound() {
+    try {
+      const ctx = getPlayContext();
+      const freqs = [523.25, 659.25, 783.99];
+      freqs.forEach((f, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = f;
+        const start = ctx.currentTime + idx * 0.06;
+        gain.gain.setValueAtTime(0.2, start);
+        gain.gain.exponentialRampToValueAtTime(0.01, start + 0.15);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.15);
+      });
+    } catch (e) {}
+  }
+
+  function playFanfare() {
+    try {
+      const ctx = getPlayContext();
+      const notes = [
+        { f: 523.25, t: 0, d: 0.15 },
+        { f: 659.25, t: 0.14, d: 0.15 },
+        { f: 783.99, t: 0.28, d: 0.15 },
+        { f: 1046.5, t: 0.44, d: 0.65 }
+      ];
+      notes.forEach(n => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = n.f;
+        const start = ctx.currentTime + n.t;
+        gain.gain.setValueAtTime(0.28, start);
+        gain.gain.exponentialRampToValueAtTime(0.01, start + n.d);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + n.d);
+      });
+    } catch (e) {}
+  }
+
+  function normalizeSamples(samples) {
+    let maxAbs = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const abs = Math.abs(samples[i]);
+      if (abs > maxAbs) maxAbs = abs;
+    }
+    const out = new Float32Array(samples.length);
+    const gain = maxAbs > 0.003 ? Math.min(6.0, 0.85 / maxAbs) : 1.0;
+    for (let i = 0; i < samples.length; i++) {
+      out[i] = Math.max(-1, Math.min(1, samples[i] * gain));
+    }
+    return { out, maxAbs };
+  }
+
+  async function toggleRecord({ button, meterEl, msgEl, startLabel, retryLabel, onSuccess }) {
+    if (isRecording) {
+      // 録音停止
+      isRecording = false;
+      meterEl.style.width = '0%';
+      button.classList.remove('recording');
+
+      const sr = recCtx ? recCtx.sampleRate : 44100;
+      try {
+        if (processorNode) processorNode.disconnect();
+        if (sourceNode) sourceNode.disconnect();
+        if (zeroGainNode) zeroGainNode.disconnect();
+        if (currentStream) currentStream.getTracks().forEach(t => t.stop());
+        if (recCtx) await recCtx.close();
+      } catch (e) {}
+
+      setAudioSession('playback');
+
+      const totalLen = recordedChunks.reduce((acc, c) => acc + c.length, 0);
+      if (totalLen === 0) {
+        msgEl.textContent = '⚠️ 録音できませんでした。もう一度押してね';
+        button.textContent = startLabel;
+        return;
+      }
+
+      const merged = new Float32Array(totalLen);
+      let offset = 0;
+      for (const chunk of recordedChunks) {
+        merged.set(chunk, offset);
+        offset += chunk.length;
+      }
+
+      const { out, maxAbs } = normalizeSamples(merged);
+      const reversed = new Float32Array(out).reverse();
+      const sec = (totalLen / sr).toFixed(1);
+
+      if (maxAbs < 0.001) {
+        msgEl.textContent = `⚠️ 声が小さすぎたかも？（${sec}秒）もう一度試してね`;
+        button.textContent = retryLabel;
+        return;
+      }
+
+      msgEl.textContent = `✅ 録音バッチリ！（${sec}秒）`;
+      button.textContent = retryLabel;
+      onSuccess(
+        { samples: out, sampleRate: sr },
+        { samples: reversed, sampleRate: sr }
+      );
+      return;
+    }
+
+    // 録音開始
+    stopCurrentAudio();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      msgEl.textContent = '❌ HTTPSのSafariで開いてください';
+      return;
+    }
+
+    try {
+      setAudioSession('play-and-record');
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      recCtx = new AudioCtx();
+      if (recCtx.state === 'suspended') recCtx.resume();
+
+      msgEl.textContent = 'マイク準備中...';
+      currentStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (recCtx.state === 'suspended') await recCtx.resume();
+
+      recordedChunks = [];
+      sourceNode = recCtx.createMediaStreamSource(currentStream);
+      processorNode = recCtx.createScriptProcessor(4096, 1, 1);
+      zeroGainNode = recCtx.createGain();
+      zeroGainNode.gain.value = 0;
+
+      processorNode.onaudioprocess = (e) => {
+        if (!isRecording) return;
+        const input = e.inputBuffer.getChannelData(0);
+        recordedChunks.push(new Float32Array(input));
+
+        let max = 0;
+        for (let i = 0; i < input.length; i += 8) {
+          const v = Math.abs(input[i]);
+          if (v > max) max = v;
+        }
+        meterEl.style.width = Math.min(100, Math.round(max * 260)) + '%';
+      };
+
+      sourceNode.connect(processorNode);
+      processorNode.connect(zeroGainNode);
+      zeroGainNode.connect(recCtx.destination);
+
+      isRecording = true;
+      button.classList.add('recording');
+      button.textContent = '⏹️ 話し終わったら押してストップ！';
+      msgEl.textContent = '🔴 録音中！スマホに向かって話してね';
+    } catch (err) {
+      msgEl.textContent = '❌ マイクが許可されませんでした（' + err.name + '）';
+    }
+  }
+
+  // ====== 画面遷移 ======
+  function goStep(stepNum) {
+    if (isRecording) {
+      alert('録音中です！先にストップボタンを押してください');
+      return;
+    }
+    stopCurrentAudio();
+    document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+    document.getElementById('screen-' + stepNum).classList.add('active');
+    document.querySelectorAll('.step-pill').forEach((el, idx) => {
+      el.classList.toggle('active', idx + 1 === stepNum);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+  }
+
+  // ====== STEP 1: エントリー ======
+  const playerListEl = document.getElementById('playerList');
+  const playerNameInput = document.getElementById('playerNameInput');
+  const toStep2Btn = document.getElementById('toStep2Btn');
+
+  function renderPlayers() {
+    playerListEl.innerHTML = '';
+    players.forEach((p, idx) => {
+      const div = document.createElement('div');
+      div.className = 'player-chip';
+      div.innerHTML = `
+        <span>${p.avatar} ${escapeHtml(p.name)}</span>
+        <button class="player-del" data-idx="${idx}">削除</button>
+      `;
+      playerListEl.appendChild(div);
+    });
+    document.querySelectorAll('.player-del').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        players.splice(idx, 1);
+        renderPlayers();
+      });
+    });
+    toStep2Btn.disabled = players.length === 0;
+  }
+
+  document.getElementById('addPlayerBtn').addEventListener('click', () => {
+    const raw = playerNameInput.value.trim();
+    const name = raw || `プレイヤー${nextPlayerId}`;
+    const avatar = AVATARS[(nextPlayerId - 1) % AVATARS.length];
+    players.push({ id: nextPlayerId++, name, avatar, normalAudio: null, revAudio: null, score: 50 });
+    playerNameInput.value = '';
+    renderPlayers();
+  });
+
+  toStep2Btn.addEventListener('click', () => {
+    getPlayContext(); // ユーザー操作タイミングでAudioContext解禁
+    goStep(2);
+  });
+
+  renderPlayers();
+
+  // ====== STEP 2: お題録音 & ガチャ ======
+  const topicIdeaText = document.getElementById('topicIdeaText');
+  const recTopicBtn = document.getElementById('recTopicBtn');
+  const topicMeter = document.getElementById('topicMeter');
+  const topicMsg = document.getElementById('topicMsg');
+  const playTopicNormBtn = document.getElementById('playTopicNormBtn');
+  const playTopicRevBtn = document.getElementById('playTopicRevBtn');
+  const playTopicSlowBtn = document.getElementById('playTopicSlowBtn');
+  const toStep3Btn = document.getElementById('toStep3Btn');
+
+  document.getElementById('gachaBtn').addEventListener('click', () => {
+    playGachaSound();
+    const candidates = TOPIC_IDEAS.filter(t => t !== currentTopicText);
+    currentTopicText = candidates[Math.floor(Math.random() * candidates.length)];
+    topicIdeaText.textContent = currentTopicText;
+  });
+
+  recTopicBtn.addEventListener('click', () => {
+    toggleRecord({
+      button: recTopicBtn,
+      meterEl: topicMeter,
+      msgEl: topicMsg,
+      startLabel: '🎙️ お題を録音開始',
+      retryLabel: '🎙️ お題を録り直す',
+      onSuccess: (norm, rev) => {
+        topicAudio.normal = norm;
+        topicAudio.rev = rev;
+        playTopicNormBtn.disabled = false;
+        playTopicRevBtn.disabled = false;
+        playTopicSlowBtn.disabled = false;
+        toStep3Btn.disabled = false;
+      }
+    });
+  });
+
+  playTopicNormBtn.addEventListener('click', () => playSamples(topicAudio.normal, 1.0));
+  playTopicRevBtn.addEventListener('click', () => playSamples(topicAudio.rev, 1.0));
+  playTopicSlowBtn.addEventListener('click', () => playSamples(topicAudio.rev, 0.75));
+
+  document.getElementById('backTo1Btn').addEventListener('click', () => goStep(1));
+
+  toStep3Btn.addEventListener('click', () => {
+    // 挑戦者データ初期化
+    players.forEach(p => { p.normalAudio = null; p.revAudio = null; p.score = 50; });
+    currentChallengerIdx = 0;
+    setupChallengerScreen();
+    goStep(3);
+  });
+
+  // ====== STEP 3: 挑戦タイム ======
+  const challengerBadge = document.getElementById('challengerBadge');
+  const recChallengeBtn = document.getElementById('recChallengeBtn');
+  const challengeMeter = document.getElementById('challengeMeter');
+  const challengeMsg = document.getElementById('challengeMsg');
+  const cPlayMyNormBtn = document.getElementById('cPlayMyNormBtn');
+  const sealBox = document.getElementById('sealBox');
+  const nextChallengerBtn = document.getElementById('nextChallengerBtn');
+
+  function setupChallengerScreen() {
+    const p = players[currentChallengerIdx];
+    challengerBadge.textContent = `${p.avatar} ${p.name}（${currentChallengerIdx + 1}/${players.length}人目）`;
+    recChallengeBtn.textContent = '🎙️ モノマネを録音開始';
+    challengeMsg.textContent = 'お題の逆再生を聴いて真似してみてね！';
+    cPlayMyNormBtn.disabled = true;
+    sealBox.style.display = 'none';
+    nextChallengerBtn.disabled = true;
+    nextChallengerBtn.textContent = (currentChallengerIdx === players.length - 1)
+      ? '🎉 全員終了！答え合わせへ！'
+      : '➡️ 次の挑戦者へバトンタッチ！';
+  }
+
+  document.getElementById('cPlayTopicRevBtn').addEventListener('click', () => playSamples(topicAudio.rev, 1.0));
+  document.getElementById('cPlayTopicSlowBtn').addEventListener('click', () => playSamples(topicAudio.rev, 0.75));
+
+  recChallengeBtn.addEventListener('click', () => {
+    const p = players[currentChallengerIdx];
+    toggleRecord({
+      button: recChallengeBtn,
+      meterEl: challengeMeter,
+      msgEl: challengeMsg,
+      startLabel: '🎙️ モノマネを録音開始',
+      retryLabel: '🎙️ モノマネを録り直す',
+      onSuccess: (norm, rev) => {
+        p.normalAudio = norm;
+        p.revAudio = rev;
+        cPlayMyNormBtn.disabled = false;
+        sealBox.style.display = 'block';
+        nextChallengerBtn.disabled = false;
+      }
+    });
+  });
+
+  cPlayMyNormBtn.addEventListener('click', () => {
+    playSamples(players[currentChallengerIdx].normalAudio, 1.0);
+  });
+
+  nextChallengerBtn.addEventListener('click', () => {
+    if (currentChallengerIdx < players.length - 1) {
+      currentChallengerIdx++;
+      setupChallengerScreen();
+    } else {
+      setupJudgeScreen();
+      goStep(4);
+    }
+  });
+
+  // ====== STEP 4: 答え合わせ & 採点 ======
+  const judgeListEl = document.getElementById('judgeList');
+  document.getElementById('jPlayTopicNormBtn').addEventListener('click', () => playSamples(topicAudio.normal, 1.0));
+  document.getElementById('jPlayTopicRevBtn').addEventListener('click', () => playSamples(topicAudio.rev, 1.0));
+
+  function setupJudgeScreen() {
+    judgeListEl.innerHTML = '';
+    players.forEach((p, idx) => {
+      const card = document.createElement('div');
+      card.className = 'judge-card';
+      card.innerHTML = `
+        <div class="judge-header">
+          <span>${p.avatar} ${escapeHtml(p.name)}</span>
+          <span class="score-badge" id="scoreBadge-${idx}">${p.score} 点</span>
+        </div>
+        <div class="btn-row">
+          <button class="btn-blue" id="jNorm-${idx}">▶️ モノマネ</button>
+          <button class="btn-green" id="jRev-${idx}">✨ 逆再生！</button>
+          <button class="btn-orange" id="jSlow-${idx}">🐢 ゆっくり</button>
+        </div>
+        <input type="range" min="0" max="100" value="${p.score}" class="score-slider" id="slider-${idx}">
+        <div class="quick-scores">
+          <button data-idx="${idx}" data-val="30">😂 珍回答 30</button>
+          <button data-idx="${idx}" data-val="60">👍 惜しい 60</button>
+          <button data-idx="${idx}" data-val="85">👏 上手い 85</button>
+          <button data-idx="${idx}" data-val="100">👑 神！100</button>
+        </div>
+      `;
+      judgeListEl.appendChild(card);
+
+      document.getElementById(`jNorm-${idx}`).addEventListener('click', () => playSamples(p.normalAudio, 1.0));
+      document.getElementById(`jRev-${idx}`).addEventListener('click', () => playSamples(p.revAudio, 1.0));
+      document.getElementById(`jSlow-${idx}`).addEventListener('click', () => playSamples(p.revAudio, 0.75));
+
+      const slider = document.getElementById(`slider-${idx}`);
+      const badge = document.getElementById(`scoreBadge-${idx}`);
+      slider.addEventListener('input', () => {
+        p.score = Number(slider.value);
+        badge.textContent = `${p.score} 点`;
+      });
+
+      card.querySelectorAll('.quick-scores button').forEach(qBtn => {
+        qBtn.addEventListener('click', () => {
+          const val = Number(qBtn.dataset.val);
+          p.score = val;
+          slider.value = val;
+          badge.textContent = `${val} 点`;
+        });
+      });
+    });
+  }
+
+  document.getElementById('toStep5Btn').addEventListener('click', () => {
+    setupRankingScreen();
+    goStep(5);
+    playFanfare();
+    launchConfetti();
+  });
+
+  // ====== STEP 5: 結果発表 & 紙吹雪 ======
+  const rankingListEl = document.getElementById('rankingList');
+  const winnerHeadline = document.getElementById('winnerHeadline');
+
+  function setupRankingScreen() {
+    const sorted = [...players].sort((a, b) => b.score - a.score);
+    const topScore = sorted[0].score;
+    const winners = sorted.filter(p => p.score === topScore).map(p => `${p.avatar}${p.name}`).join(' ＆ ');
+    winnerHeadline.textContent = `🎉 ${winners} の優勝！（${topScore}点）`;
+
+    rankingListEl.innerHTML = '';
+    sorted.forEach((p, idx) => {
+      const rank = idx + 1;
+      const medal = rank === 1 ? '👑 1位' : rank === 2 ? '🥈 2位' : rank === 3 ? '🥉 3位' : `${rank}位`;
+      const cls = rank <= 3 ? `rank-${rank}` : '';
+      const item = document.createElement('div');
+      item.className = `rank-item ${cls}`;
+      item.innerHTML = `
+        <span>${medal}　${p.avatar} ${escapeHtml(p.name)}（${p.score}点）</span>
+        <button class="rank-play-btn" id="rPlay-${idx}">✨ 逆再生</button>
+      `;
+      rankingListEl.appendChild(item);
+      document.getElementById(`rPlay-${idx}`).addEventListener('click', () => playSamples(p.revAudio, 1.0));
+    });
+  }
+
+  document.getElementById('playAgainSameBtn').addEventListener('click', () => {
+    topicAudio = { normal: null, rev: null };
+    recTopicBtn.textContent = '🎙️ お題を録音開始';
+    topicMsg.textContent = '録音ボタンを押してね';
+    playTopicNormBtn.disabled = true;
+    playTopicRevBtn.disabled = true;
+    playTopicSlowBtn.disabled = true;
+    toStep3Btn.disabled = true;
+    goStep(2);
+  });
+
+  document.getElementById('playAgainNewBtn').addEventListener('click', () => {
+    topicAudio = { normal: null, rev: null };
+    recTopicBtn.textContent = '🎙️ お題を録音開始';
+    topicMsg.textContent = '録音ボタンを押してね';
+    playTopicNormBtn.disabled = true;
+    playTopicRevBtn.disabled = true;
+    playTopicSlowBtn.disabled = true;
+    toStep3Btn.disabled = true;
+    goStep(1);
+  });
+
+  // ====== 紙吹雪アニメーション ======
+  function launchConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#ff4757', '#ffa502', '#2ed573', '#1e90ff', '#ffd32a', '#ff6b81'];
+    const pieces = Array.from({ length: 110 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      w: 8 + Math.random() * 6,
+      h: 6 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      vy: 2.5 + Math.random() * 4,
+      vx: (Math.random() - 0.5) * 2.5,
+      rot: Math.random() * 360,
+      vRot: (Math.random() - 0.5) * 8
+    }));
+
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      frame++;
+      if (frame < 240) {
+        requestAnimationFrame(draw);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    draw();
+  }
+</script>
+</body>
+</html>
