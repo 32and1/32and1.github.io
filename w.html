@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>逆再生チャレンジ（iOS対応版）</title>
+  <title>逆再生チャレンジ（iPhone確実版）</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -14,7 +14,7 @@
       color: #333;
       text-align: center;
     }
-    h1 { font-size: 1.4rem; margin-bottom: 16px; }
+    h1 { font-size: 1.4rem; margin-bottom: 14px; }
     .card {
       background: #fff;
       border-radius: 16px;
@@ -30,7 +30,7 @@
     }
     button {
       width: 100%;
-      padding: 14px;
+      padding: 15px;
       margin: 6px 0;
       font-size: 1rem;
       font-weight: bold;
@@ -38,19 +38,25 @@
       border-radius: 12px;
       cursor: pointer;
     }
-    button:disabled { opacity: 0.35; cursor: not-allowed; }
+    button:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-test { background: #6c5ce7; color: #fff; }
     .btn-rec { background: #ff4757; color: #fff; }
-    .btn-rec.recording { background: #2f3542; }
+    .btn-rec.recording {
+      background: #111;
+      border: 3px solid #ff4757;
+      animation: pulse 1s infinite;
+    }
     .btn-play { background: #1e90ff; color: #fff; }
     .btn-rev { background: #ffa502; color: #fff; }
     .btn-judge { background: #2ed573; color: #fff; }
-
-    /* 音量メーター */
+    @keyframes pulse {
+      0% { transform: scale(1); } 50% { transform: scale(0.98); } 100% { transform: scale(1); }
+    }
     .meter-wrap {
       width: 100%;
-      height: 10px;
+      height: 12px;
       background: #e9ecef;
-      border-radius: 5px;
+      border-radius: 6px;
       overflow: hidden;
       margin: 8px 0;
     }
@@ -60,12 +66,7 @@
       background: #2ed573;
       transition: width 0.05s linear;
     }
-    audio {
-      width: 100%;
-      margin-top: 6px;
-      height: 36px;
-    }
-    .status { font-size: 0.85rem; color: #555; margin: 4px 0; min-height: 1.2em; }
+    .status { font-size: 0.9rem; font-weight: bold; color: #444; margin: 6px 0; min-height: 1.3em; }
     #debugBox {
       text-align: left;
       background: #222;
@@ -84,19 +85,20 @@
 
   <h1>🔄 逆再生コンテスト</h1>
 
+  <!-- 事前テスト -->
   <div class="card">
-    <div class="step-title">マイク音量チェック</div>
+    <div class="step-title">最初に：スピーカーテスト</div>
+    <button id="testSoundBtn" class="btn-test">🔊 ここを押して「ピッ」と鳴るか確認</button>
     <div class="meter-wrap"><div id="meterBar" class="meter-bar"></div></div>
-    <div id="globalStatus" class="status">録音ボタンを押すとマイクが起動します</div>
+    <div id="globalStatus" class="status">まずは上のテストボタンを押してみてください</div>
   </div>
 
   <!-- STEP 1: お題 -->
   <div class="card">
     <div class="step-title">STEP 1：お題を録音する</div>
     <button id="recTopicBtn" class="btn-rec">🎙️ お題を録音開始</button>
-    <button id="playTopicNormalBtn" class="btn-play" disabled>▶️ お題（そのまま）</button>
-    <button id="playTopicRevBtn" class="btn-rev" disabled>◀️ お題の「逆再生」</button>
-    <audio id="audioTopicRev" controls style="display:none;"></audio>
+    <button id="playTopicNormalBtn" class="btn-play" disabled>▶️ お題（そのまま）を聴く</button>
+    <button id="playTopicRevBtn" class="btn-rev" disabled>◀️ お題の「逆再生」を聴く</button>
   </div>
 
   <!-- STEP 2: 挑戦 -->
@@ -108,12 +110,11 @@
   <!-- STEP 3: 結果発表 -->
   <div class="card">
     <div class="step-title">STEP 3：答え合わせ！</div>
-    <button id="playChallengeNormalBtn" class="btn-play" disabled>▶️ モノマネ（そのまま）</button>
+    <button id="playChallengeNormalBtn" class="btn-play" disabled>▶️ モノマネ（そのまま）を聴く</button>
     <button id="playChallengeRevBtn" class="btn-judge" disabled>✨ モノマネを逆再生して判定！</button>
-    <audio id="audioChallengeRev" controls style="display:none;"></audio>
   </div>
 
-  <div id="debugBox">診断ログ準備中...</div>
+  <div id="debugBox">ログ待機中...</div>
 
   <script>
     const debugBox = document.getElementById('debugBox');
@@ -125,35 +126,98 @@
       debugBox.textContent = `[${time}] ${msg}\n` + debugBox.textContent.slice(0, 800);
     }
 
-    // 環境チェック（起動時）
-    window.addEventListener('DOMContentLoaded', () => {
-      const isSecure = window.isSecureContext;
-      const hasMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-      debugBox.textContent =
-        `プロトコル: ${location.protocol}\n` +
-        `HTTPS/安全環境: ${isSecure ? 'OK' : 'NG（ここが原因です！）'}\n` +
-        `マイクAPI対応: ${hasMedia ? 'OK' : 'NG（SafariでHTTPSを開いてください）'}\n` +
-        `--------------------------\n`;
-    });
+    function setAudioSession(mode) {
+      try {
+        if ('audioSession' in navigator) {
+          navigator.audioSession.type = mode;
+        }
+      } catch (e) {}
+    }
 
-    let audioCtx = null;
+    // 録音用と再生用のAudioContextを分離（iPhoneの音割れ・無音対策）
+    let playCtx = null;
+    let recCtx = null;
+    let activeSource = null;
+
     let isRecording = false;
+    let activeTarget = null;
     let currentStream = null;
     let sourceNode = null;
     let processorNode = null;
     let zeroGainNode = null;
     let recordedChunks = [];
-    let activeTarget = null; // 'topic' or 'challenge'
 
-    const audioUrls = {
+    // 録音データ（{ samples: Float32Array, sampleRate: number }）
+    const audioData = {
       topicNormal: null,
       topicRev: null,
       challengeNormal: null,
       challengeRev: null
     };
-    const player = new Audio();
 
-    // 音量正規化（小さくても聞きやすくする）
+    function getPlayContext() {
+      setAudioSession('playback'); // 消音モードでも鳴らす設定
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!playCtx || playCtx.state === 'closed') {
+        playCtx = new AudioCtx();
+      }
+      if (playCtx.state === 'suspended') {
+        playCtx.resume();
+      }
+      return playCtx;
+    }
+
+    // テスト音（440Hz ビープ音）
+    document.getElementById('testSoundBtn').addEventListener('click', () => {
+      try {
+        const ctx = getPlayContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 660;
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.3);
+        globalStatus.textContent = '🔊 「ピッ！」と聞こえましたか？';
+        log('テスト音再生実行 (AudioContext状態: ' + ctx.state + ')');
+      } catch (err) {
+        log('テスト音エラー: ' + err.message);
+      }
+    });
+
+    // 配列を直接スピーカーで再生（WAVファイル化を経由しないので確実）
+    function playSamples(dataObj) {
+      if (!dataObj) return;
+      try {
+        const ctx = getPlayContext();
+        if (activeSource) {
+          try { activeSource.stop(); } catch (e) {}
+        }
+        const buffer = ctx.createBuffer(1, dataObj.samples.length, dataObj.sampleRate);
+        buffer.getChannelData(0).set(dataObj.samples);
+
+        const source = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        gain.gain.value = 1.5; // 音量ブースト
+
+        source.buffer = buffer;
+        source.connect(gain);
+        gain.connect(ctx.destination);
+        source.start(0);
+        activeSource = source;
+
+        const sec = (dataObj.samples.length / dataObj.sampleRate).toFixed(1);
+        globalStatus.textContent = `▶️ 再生中！（${sec}秒）`;
+        log(`再生開始: ${sec}秒 / サンプルレート: ${dataObj.sampleRate}Hz`);
+      } catch (err) {
+        log('再生エラー: ' + err.message);
+      }
+    }
+
+    // 音量正規化
     function normalizeSamples(samples) {
       let maxAbs = 0;
       for (let i = 0; i < samples.length; i++) {
@@ -161,91 +225,40 @@
         if (abs > maxAbs) maxAbs = abs;
       }
       const out = new Float32Array(samples.length);
-      const gain = maxAbs > 0.005 ? Math.min(5.0, 0.85 / maxAbs) : 1.0;
+      const gain = maxAbs > 0.003 ? Math.min(6.0, 0.85 / maxAbs) : 1.0;
       for (let i = 0; i < samples.length; i++) {
-        out[i] = samples[i] * gain;
+        out[i] = Math.max(-1, Math.min(1, samples[i] * gain));
       }
-      return out;
-    }
-
-    // Float32配列をWAVファイル(Blob)に変換
-    function encodeWAV(samples, sampleRate) {
-      const buffer = new ArrayBuffer(44 + samples.length * 2);
-      const view = new DataView(buffer);
-      const writeStr = (offset, str) => {
-        for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-      };
-
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + samples.length * 2, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, 'data');
-      view.setUint32(40, samples.length * 2, true);
-
-      let offset = 44;
-      for (let i = 0; i < samples.length; i++, offset += 2) {
-        const s = Math.max(-1, Math.min(1, samples[i]));
-        view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-      }
-      return new Blob([buffer], { type: 'audio/wav' });
-    }
-
-    function playUrl(url) {
-      if (!url) return;
-      player.pause();
-      player.src = url;
-      player.currentTime = 0;
-      player.play().catch(err => log('再生エラー: ' + err.message));
+      return { out, maxAbs };
     }
 
     async function handleRecordButton(target, button, onComplete) {
-      // すでに録音中なら停止処理へ
       if (isRecording) {
-        stopRecording(button, onComplete);
+        await stopRecording(button, onComplete);
         return;
       }
 
-      // iOS対策：タップ直後に同期的にAudioContextを作成・再開する
+      // 再生中なら止める
+      if (activeSource) {
+        try { activeSource.stop(); } catch (e) {}
+      }
+
       try {
+        // 録音用セッションに切り替え
+        setAudioSession('play-and-record');
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AudioCtx();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-      } catch (e) {
-        log('AudioContext初期化エラー: ' + e.message);
-      }
+        recCtx = new AudioCtx();
+        if (recCtx.state === 'suspended') recCtx.resume();
 
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        globalStatus.textContent = '❌ この環境ではマイクが使えません';
-        log('エラー: mediaDevices未対応（HTTPSまたはSafariで開いてください）');
-        return;
-      }
-
-      try {
-        log('マイク許可を要求中...');
-        globalStatus.textContent = 'マイクの許可を確認してください...';
-
-        // 一番シンプルな指定で取得
+        globalStatus.textContent = 'マイクを準備中...';
         currentStream = await navigator.mediaDevices.getUserMedia({ audio: true });
 
-        // iOS 16.4+ 向けオーディオセッション調整
-        try {
-          if ('audioSession' in navigator) navigator.audioSession.type = 'play-and-record';
-        } catch (e) {}
-
-        if (audioCtx.state === 'suspended') await audioCtx.resume();
+        if (recCtx.state === 'suspended') await recCtx.resume();
 
         recordedChunks = [];
-        sourceNode = audioCtx.createMediaStreamSource(currentStream);
-        processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
-        zeroGainNode = audioCtx.createGain();
+        sourceNode = recCtx.createMediaStreamSource(currentStream);
+        processorNode = recCtx.createScriptProcessor(4096, 1, 1);
+        zeroGainNode = recCtx.createGain();
         zeroGainNode.gain.value = 0;
 
         processorNode.onaudioprocess = (e) => {
@@ -253,7 +266,6 @@
           const input = e.inputBuffer.getChannelData(0);
           recordedChunks.push(new Float32Array(input));
 
-          // 音量メーター更新
           let max = 0;
           for (let i = 0; i < input.length; i += 8) {
             const v = Math.abs(input[i]);
@@ -264,46 +276,43 @@
 
         sourceNode.connect(processorNode);
         processorNode.connect(zeroGainNode);
-        zeroGainNode.connect(audioCtx.destination);
+        zeroGainNode.connect(recCtx.destination);
 
         isRecording = true;
         activeTarget = target;
         button.classList.add('recording');
-        button.textContent = '⏹️ 録音を停止する';
-        globalStatus.textContent = '🔴 録音中！スマホに向かって話してください';
-        log('録音開始 (SampleRate: ' + audioCtx.sampleRate + 'Hz)');
+        button.textContent = '⏹️ 話し終わったらここを押して停止！';
+        globalStatus.textContent = '🔴 録音中！話したら上の黒いボタンを押してください';
+        log('録音開始しました');
 
       } catch (err) {
-        globalStatus.textContent = '❌ マイク起動失敗: ' + err.name;
-        log('マイクエラー: ' + err.name + ' - ' + err.message);
+        globalStatus.textContent = '❌ マイクエラー: ' + err.name;
+        log('マイク取得エラー: ' + err.name + ' - ' + err.message);
       }
     }
 
-    function stopRecording(button, onComplete) {
+    async function stopRecording(button, onComplete) {
       isRecording = false;
       meterBar.style.width = '0%';
       button.classList.remove('recording');
+
+      const sr = recCtx ? recCtx.sampleRate : 44100;
 
       try {
         if (processorNode) processorNode.disconnect();
         if (sourceNode) sourceNode.disconnect();
         if (zeroGainNode) zeroGainNode.disconnect();
         if (currentStream) currentStream.getTracks().forEach(t => t.stop());
+        if (recCtx) await recCtx.close();
       } catch (e) {}
 
-      // iOSで再生音量を戻すおまじない
-      try {
-        if ('audioSession' in navigator) {
-          navigator.audioSession.type = 'playback';
-          navigator.audioSession.type = 'auto';
-        }
-      } catch (e) {}
+      // 録音完了後は再生専用モードに切り替え（iOSの音量低下を防ぐ）
+      setAudioSession('playback');
 
-      // 録音データを結合
       const totalLen = recordedChunks.reduce((acc, c) => acc + c.length, 0);
       if (totalLen === 0) {
-        globalStatus.textContent = '⚠️ 音声データが0秒でした';
-        log('エラー: サンプル数0（入力が取得できませんでした）');
+        globalStatus.textContent = '⚠️ 録音データが空でした。もう一度お試しください';
+        log('エラー: サンプル数 0');
         button.textContent = '🎙️ 録音し直す';
         return;
       }
@@ -315,71 +324,63 @@
         offset += chunk.length;
       }
 
-      const normal = normalizeSamples(merged);
-      const reversed = new Float32Array(normal).reverse();
+      const { out, maxAbs } = normalizeSamples(merged);
+      const reversed = new Float32Array(out).reverse();
 
-      const wavNormal = encodeWAV(normal, audioCtx.sampleRate);
-      const wavRev = encodeWAV(reversed, audioCtx.sampleRate);
+      const sec = (totalLen / sr).toFixed(1);
+      const levelPercent = Math.min(100, Math.round(maxAbs * 100));
 
-      const sec = (totalLen / audioCtx.sampleRate).toFixed(1);
-      globalStatus.textContent = `✅ 録音完了！（${sec}秒）`;
-      log(`録音成功: ${sec}秒 / ${(wavNormal.size / 1024).toFixed(1)}KB`);
+      if (maxAbs < 0.001) {
+        globalStatus.textContent = `⚠️ 無音でした（${sec}秒 / 音量0%）`;
+        log(`警告: ${sec}秒録音されましたが、マイク入力が無音(maxAbs=${maxAbs})でした`);
+      } else {
+        globalStatus.textContent = `✅ 録音完了！（${sec}秒 / 音量${levelPercent}%）下のボタンで聴けます`;
+        log(`録音成功: ${sec}秒 / ピーク音量: ${levelPercent}%`);
+      }
 
-      onComplete(URL.createObjectURL(wavNormal), URL.createObjectURL(wavRev));
+      onComplete(
+        { samples: out, sampleRate: sr },
+        { samples: reversed, sampleRate: sr }
+      );
     }
 
-    // ボタン取得
+    // ボタン設定
     const recTopicBtn = document.getElementById('recTopicBtn');
     const playTopicNormalBtn = document.getElementById('playTopicNormalBtn');
     const playTopicRevBtn = document.getElementById('playTopicRevBtn');
-    const audioTopicRev = document.getElementById('audioTopicRev');
 
     const recChallengeBtn = document.getElementById('recChallengeBtn');
     const playChallengeNormalBtn = document.getElementById('playChallengeNormalBtn');
     const playChallengeRevBtn = document.getElementById('playChallengeRevBtn');
-    const audioChallengeRev = document.getElementById('audioChallengeRev');
 
-    // イベント登録
     recTopicBtn.addEventListener('click', () => {
       if (isRecording && activeTarget !== 'topic') return;
-      handleRecordButton('topic', recTopicBtn, (normUrl, revUrl) => {
-        if (audioUrls.topicNormal) URL.revokeObjectURL(audioUrls.topicNormal);
-        if (audioUrls.topicRev) URL.revokeObjectURL(audioUrls.topicRev);
-        audioUrls.topicNormal = normUrl;
-        audioUrls.topicRev = revUrl;
-
+      handleRecordButton('topic', recTopicBtn, (normObj, revObj) => {
+        audioData.topicNormal = normObj;
+        audioData.topicRev = revObj;
         recTopicBtn.textContent = '🎙️ お題を録音し直す';
         playTopicNormalBtn.disabled = false;
         playTopicRevBtn.disabled = false;
         recChallengeBtn.disabled = false;
-
-        audioTopicRev.src = revUrl;
-        audioTopicRev.style.display = 'block';
       });
     });
 
-    playTopicNormalBtn.addEventListener('click', () => playUrl(audioUrls.topicNormal));
-    playTopicRevBtn.addEventListener('click', () => playUrl(audioUrls.topicRev));
+    playTopicNormalBtn.addEventListener('click', () => playSamples(audioData.topicNormal));
+    playTopicRevBtn.addEventListener('click', () => playSamples(audioData.topicRev));
 
     recChallengeBtn.addEventListener('click', () => {
       if (isRecording && activeTarget !== 'challenge') return;
-      handleRecordButton('challenge', recChallengeBtn, (normUrl, revUrl) => {
-        if (audioUrls.challengeNormal) URL.revokeObjectURL(audioUrls.challengeNormal);
-        if (audioUrls.challengeRev) URL.revokeObjectURL(audioUrls.challengeRev);
-        audioUrls.challengeNormal = normUrl;
-        audioUrls.challengeRev = revUrl;
-
+      handleRecordButton('challenge', recChallengeBtn, (normObj, revObj) => {
+        audioData.challengeNormal = normObj;
+        audioData.challengeRev = revObj;
         recChallengeBtn.textContent = '🎙️ モノマネを録音し直す';
         playChallengeNormalBtn.disabled = false;
         playChallengeRevBtn.disabled = false;
-
-        audioChallengeRev.src = revUrl;
-        audioChallengeRev.style.display = 'block';
       });
     });
 
-    playChallengeNormalBtn.addEventListener('click', () => playUrl(audioUrls.challengeNormal));
-    playChallengeRevBtn.addEventListener('click', () => playUrl(audioUrls.challengeRev));
+    playChallengeNormalBtn.addEventListener('click', () => playSamples(audioData.challengeNormal));
+    playChallengeRevBtn.addEventListener('click', () => playSamples(audioData.challengeRev));
   </script>
 </body>
 </html>
