@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>逆再生チャレンジ！</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f4f6f9;
+      color: #333;
+      text-align: center;
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 20px; }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .step-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      color: #0066cc;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      margin: 6px 0;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-rec { background: #ff4757; color: #fff; }
+    .btn-rec.recording { background: #2f3542; animation: pulse 1s infinite; }
+    .btn-play { background: #1e90ff; color: #fff; }
+    .btn-rev { background: #ffa502; color: #fff; }
+    .btn-judge { background: #2ed573; color: #fff; }
+    .status { font-size: 0.9rem; color: #666; margin-top: 8px; min-height: 1.2em; }
+    @keyframes pulse {
+      0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🔄 逆再生コンテスト</h1>
+
+  <!-- STEP 1: お題 -->
+  <div class="card">
+    <div class="step-title">STEP 1：お題を録音する</div>
+    <button id="recTopicBtn" class="btn-rec">🎙️ お題を録音開始</button>
+    <div id="topicStatus" class="status"></div>
+    <button id="playTopicNormalBtn" class="btn-play" disabled>▶️ お題（そのまま）を聴く</button>
+    <button id="playTopicRevBtn" class="btn-rev" disabled>◀️ お題の「逆再生」を聴く</button>
+  </div>
+
+  <!-- STEP 2: 挑戦 -->
+  <div class="card">
+    <div class="step-title">STEP 2：逆再生を真似して録音</div>
+    <button id="recChallengeBtn" class="btn-rec" disabled>🎙️ モノマネを録音開始</button>
+    <div id="challengeStatus" class="status"></div>
+  </div>
+
+  <!-- STEP 3: 結果発表 -->
+  <div class="card">
+    <div class="step-title">STEP 3：答え合わせ！</div>
+    <button id="playChallengeNormalBtn" class="btn-play" disabled>▶️ 挑戦者のモノマネ（そのまま）</button>
+    <button id="playChallengeRevBtn" class="btn-judge" disabled>✨ 挑戦者を逆再生して判定！</button>
+  </div>
+
+  <script>
+    let audioCtx = null;
+    let mediaRecorder = null;
+    let currentStream = null;
+    let activeSource = null;
+
+    // 音声データ保持用
+    const buffers = {
+      topicNormal: null,
+      topicRev: null,
+      challengeNormal: null,
+      challengeRev: null
+    };
+
+    // AudioContextをユーザー操作時に初期化・再開
+    async function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // 逆再生用AudioBufferを作成（元データを壊さないようコピーして反転）
+    function createReversedBuffer(ctx, originalBuffer) {
+      const revBuffer = ctx.createBuffer(
+        originalBuffer.numberOfChannels,
+        originalBuffer.length,
+        originalBuffer.sampleRate
+      );
+      for (let ch = 0; ch < originalBuffer.numberOfChannels; ch++) {
+        const origData = originalBuffer.getChannelData(ch);
+        const revData = revBuffer.getChannelData(ch);
+        for (let i = 0; i < origData.length; i++) {
+          revData[i] = origData[origData.length - 1 - i];
+        }
+      }
+      return revBuffer;
+    }
+
+    // 再生関数（少し音量を増幅してスマホで聞きやすくする）
+    async function playBuffer(buffer) {
+      if (!buffer) return;
+      const ctx = await getAudioContext();
+      if (activeSource) {
+        try { activeSource.stop(); } catch (e) {}
+      }
+      const source = ctx.createBufferSource();
+      const gainNode = ctx.createGain();
+      gainNode.gain.value = 1.8; // パーティー向けに少し音量アップ
+
+      source.buffer = buffer;
+      source.connect(gainNode);
+      gainNode.connect(ctx.destination);
+      source.start(0);
+      activeSource = source;
+    }
+
+    // 録音処理の共通関数
+    async function toggleRecording(button, statusEl, onRecorded) {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        return;
+      }
+
+      try {
+        await getAudioContext();
+        // iOSでの音量低下を抑えるためエコーキャンセラー等を調整
+        const stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true }
+        });
+        currentStream = stream;
+
+        const chunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) chunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = async () => {
+          // マイクを確実に解放する
+          currentStream.getTracks().forEach(track => track.stop());
+          button.classList.remove('recording');
+          statusEl.textContent = '音声を変換中...';
+
+          try {
+            const blob = new Blob(chunks, { type: mediaRecorder.mimeType });
+            const arrayBuffer = await blob.arrayBuffer();
+            const ctx = await getAudioContext();
+            const decodedBuffer = await ctx.decodeAudioData(arrayBuffer);
+            const reversedBuffer = createReversedBuffer(ctx, decodedBuffer);
+
+            onRecorded(decodedBuffer, reversedBuffer);
+            statusEl.textContent = '録音完了！';
+          } catch (err) {
+            statusEl.textContent = '変換エラー: ' + err.message;
+          }
+        };
+
+        mediaRecorder.start();
+        button.classList.add('recording');
+        button.textContent = '⏹️ 録音を停止する';
+        statusEl.textContent = '録音中... 話してください！';
+
+      } catch (err) {
+        statusEl.textContent = 'マイクが使えません（HTTPS環境か権限を確認してください）';
+        console.error(err);
+      }
+    }
+
+    // ボタン要素
+    const recTopicBtn = document.getElementById('recTopicBtn');
+    const topicStatus = document.getElementById('topicStatus');
+    const playTopicNormalBtn = document.getElementById('playTopicNormalBtn');
+    const playTopicRevBtn = document.getElementById('playTopicRevBtn');
+
+    const recChallengeBtn = document.getElementById('recChallengeBtn');
+    const challengeStatus = document.getElementById('challengeStatus');
+    const playChallengeNormalBtn = document.getElementById('playChallengeNormalBtn');
+    const playChallengeRevBtn = document.getElementById('playChallengeRevBtn');
+
+    // イベント設定：STEP 1
+    recTopicBtn.addEventListener('click', () => {
+      toggleRecording(recTopicBtn, topicStatus, (normal, rev) => {
+        buffers.topicNormal = normal;
+        buffers.topicRev = rev;
+        recTopicBtn.textContent = '🎙️ お題を録音し直す';
+        playTopicNormalBtn.disabled = false;
+        playTopicRevBtn.disabled = false;
+        recChallengeBtn.disabled = false;
+      });
+    });
+
+    playTopicNormalBtn.addEventListener('click', () => playBuffer(buffers.topicNormal));
+    playTopicRevBtn.addEventListener('click', () => playBuffer(buffers.topicRev));
+
+    // イベント設定：STEP 2
+    recChallengeBtn.addEventListener('click', () => {
+      toggleRecording(recChallengeBtn, challengeStatus, (normal, rev) => {
+        buffers.challengeNormal = normal;
+        buffers.challengeRev = rev;
+        recChallengeBtn.textContent = '🎙️ モノマネを録音し直す';
+        playChallengeNormalBtn.disabled = false;
+        playChallengeRevBtn.disabled = false;
+      });
+    });
+
+    // イベント設定：STEP 3
+    playChallengeNormalBtn.addEventListener('click', () => playBuffer(buffers.challengeNormal));
+    playChallengeRevBtn.addEventListener('click', () => playBuffer(buffers.challengeRev));
+  </script>
+</body>
+</html>
