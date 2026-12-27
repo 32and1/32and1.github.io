@@ -1,0 +1,1023 @@
+[
+  {
+    "id": "g2_201",
+    "grade": 2,
+    "category": "word",
+    "en": "nature",
+    "ja": "自然",
+    "note": "【中2】na-ture。natural（自然な）もセットで覚えましょう。",
+    "audioEn": "/typing/audio/g2_201_en.mp3",
+    "audioJa": "/typing/audio/g2_201_ja.mp3"
+  },
+  {
+    "id": "g2_202",
+    "grade": 2,
+    "category": "word",
+    "en": "forest",
+    "ja": "森",
+    "speechJa": "もり",
+    "note": "【中2】for-est。広い森林のイメージです。",
+    "audioEn": "/typing/audio/g2_202_en.mp3",
+    "audioJa": "/typing/audio/g2_202_ja.mp3"
+  },
+  {
+    "id": "g2_203",
+    "grade": 2,
+    "category": "word",
+    "en": "village",
+    "ja": "村",
+    "speechJa": "むら",
+    "note": "【中2】l が2つ（vil-lage）重なります。",
+    "audioEn": "/typing/audio/g2_203_en.mp3",
+    "audioJa": "/typing/audio/g2_203_ja.mp3"
+  },
+  {
+    "id": "g2_204",
+    "grade": 2,
+    "category": "word",
+    "en": "mountain",
+    "ja": "山",
+    "speechJa": "やま",
+    "note": "【中2】moun-tain。climb a mountain ＝ 山に登る",
+    "audioEn": "/typing/audio/g2_204_en.mp3",
+    "audioJa": "/typing/audio/g2_204_ja.mp3"
+  },
+  {
+    "id": "g2_205",
+    "grade": 2,
+    "category": "word",
+    "en": "mirror",
+    "ja": "鏡",
+    "speechJa": "かがみ",
+    "note": "【中2】r が2つ（mir-ror）並ぶ綴りに注意。",
+    "audioEn": "/typing/audio/g2_205_en.mp3",
+    "audioJa": "/typing/audio/g2_205_ja.mp3"
+  },
+  {
+    "id": "g2_206",
+    "grade": 2,
+    "category": "word",
+    "en": "habit",
+    "ja": "習慣",
+    "note": "【中2】hab-it。good habit ＝ 良い習慣",
+    "audioEn": "/typing/audio/g2_206_en.mp3",
+    "audioJa": "/typing/audio/g2_206_ja.mp3"
+  },
+  {
+    "id": "g2_207",
+    "grade": 2,
+    "category": "word",
+    "en": "memory",
+    "ja": "思い出、記憶",
+    "note": "【中2】mem-o-ry。複数形は memories です。",
+    "audioEn": "/typing/audio/g2_207_en.mp3",
+    "audioJa": "/typing/audio/g2_207_ja.mp3"
+  },
+  {
+    "id": "g2_208",
+    "grade": 2,
+    "category": "word",
+    "en": "concert",
+    "ja": "コンサート、演奏会",
+    "note": "【中2】con-cert。go to a concert ＝ コンサートに行く",
+    "audioEn": "/typing/audio/g2_208_en.mp3",
+    "audioJa": "/typing/audio/g2_208_ja.mp3"
+  },
+  {
+    "id": "g2_209",
+    "grade": 2,
+    "category": "word",
+    "en": "textbook",
+    "ja": "教科書",
+    "note": "【中2】text ＋ book で「教科書」です。",
+    "audioEn": "/typing/audio/g2_209_en.mp3",
+    "audioJa": "/typing/audio/g2_209_ja.mp3"
+  },
+  {
+    "id": "g2_210",
+    "grade": 2,
+    "category": "word",
+    "en": "passenger",
+    "ja": "乗客",
+    "note": "【中2】s が2つ（pas-sen-ger）入ります。",
+    "audioEn": "/typing/audio/g2_210_en.mp3",
+    "audioJa": "/typing/audio/g2_210_ja.mp3"
+  },
+  {
+    "id": "g2_211",
+    "grade": 2,
+    "category": "word",
+    "en": "meaning",
+    "ja": "意味",
+    "note": "【中2】mean（意味する）の名詞形です。",
+    "audioEn": "/typing/audio/g2_211_en.mp3",
+    "audioJa": "/typing/audio/g2_211_ja.mp3"
+  },
+  {
+    "id": "g2_212",
+    "grade": 2,
+    "category": "word",
+    "en": "useful",
+    "ja": "役に立つ、便利な",
+    "note": "【中2】use ＋ ful。l は1つだけなので注意！",
+    "audioEn": "/typing/audio/g2_212_en.mp3",
+    "audioJa": "/typing/audio/g2_212_ja.mp3"
+  },
+  {
+    "id": "g2_213",
+    "grade": 2,
+    "category": "word",
+    "en": "dangerous",
+    "ja": "危険な",
+    "note": "【中2】dan-ger-ous。反対語は safe（安全な）です。",
+    "audioEn": "/typing/audio/g2_213_en.mp3",
+    "audioJa": "/typing/audio/g2_213_ja.mp3"
+  },
+  {
+    "id": "g2_214",
+    "grade": 2,
+    "category": "word",
+    "en": "quiet",
+    "ja": "静かな",
+    "note": "【中2】qui-et。Be quiet! ＝ 静かにしなさい！",
+    "audioEn": "/typing/audio/g2_214_en.mp3",
+    "audioJa": "/typing/audio/g2_214_ja.mp3"
+  },
+  {
+    "id": "g2_215",
+    "grade": 2,
+    "category": "word",
+    "en": "polite",
+    "ja": "ていねいな、礼儀正しい",
+    "note": "【中2】po-lite。副詞は politely です。",
+    "audioEn": "/typing/audio/g2_215_en.mp3",
+    "audioJa": "/typing/audio/g2_215_ja.mp3"
+  },
+  {
+    "id": "g2_216",
+    "grade": 2,
+    "category": "word",
+    "en": "invite",
+    "ja": "～を招待する",
+    "note": "【中2】invite 人 to 場所 ＝ 人を場所に招待する",
+    "audioEn": "/typing/audio/g2_216_en.mp3",
+    "audioJa": "/typing/audio/g2_216_ja.mp3"
+  },
+  {
+    "id": "g2_217",
+    "grade": 2,
+    "category": "word",
+    "en": "borrow",
+    "ja": "～を借りる",
+    "note": "【中2】r が2つ（bor-row）。貸すときは lend を使います。",
+    "audioEn": "/typing/audio/g2_217_en.mp3",
+    "audioJa": "/typing/audio/g2_217_ja.mp3"
+  },
+  {
+    "id": "g2_218",
+    "grade": 2,
+    "category": "word",
+    "en": "return",
+    "ja": "戻る、～を返す",
+    "note": "【中2】re-turn。return home ＝ 家に帰る",
+    "audioEn": "/typing/audio/g2_218_en.mp3",
+    "audioJa": "/typing/audio/g2_218_ja.mp3"
+  },
+  {
+    "id": "g2_219",
+    "grade": 2,
+    "category": "idiom",
+    "en": "as soon as",
+    "ja": "～するとすぐに",
+    "note": "【中2熟語】as soon as possible ＝ できるだけ早く",
+    "audioEn": "/typing/audio/g2_219_en.mp3",
+    "audioJa": "/typing/audio/g2_219_ja.mp3"
+  },
+  {
+    "id": "g2_220",
+    "grade": 2,
+    "category": "idiom",
+    "en": "more than",
+    "ja": "～より多く、～以上",
+    "note": "【中2熟語】数字の前につけると「～より多くの」になります。",
+    "audioEn": "/typing/audio/g2_220_en.mp3",
+    "audioJa": "/typing/audio/g2_220_ja.mp3"
+  },
+  {
+    "id": "g2_221",
+    "grade": 2,
+    "category": "idiom",
+    "en": "one of the",
+    "ja": "～のうちの1つ",
+    "speechJa": "～のうちのひとつ",
+    "note": "【中2連語】one of the ＋ 最上級 ＋ 複数名詞 ＝ 最も～なものの1つ",
+    "audioEn": "/typing/audio/g2_221_en.mp3",
+    "audioJa": "/typing/audio/g2_221_ja.mp3"
+  },
+  {
+    "id": "g2_222",
+    "grade": 2,
+    "category": "idiom",
+    "en": "how long",
+    "ja": "どのくらいの期間、どのくらい長く",
+    "note": "【中2連語】長さや時間の長さをたずねます。",
+    "audioEn": "/typing/audio/g2_222_en.mp3",
+    "audioJa": "/typing/audio/g2_222_ja.mp3"
+  },
+  {
+    "id": "g2_223",
+    "grade": 2,
+    "category": "idiom",
+    "en": "how often",
+    "ja": "どのくらいの頻度で、何回",
+    "speechJa": "どのくらいのひんどで、なんかい",
+    "note": "【中2連語】回数をたずねる疑問表現です。",
+    "audioEn": "/typing/audio/g2_223_en.mp3",
+    "audioJa": "/typing/audio/g2_223_ja.mp3"
+  },
+  {
+    "id": "g2_224",
+    "grade": 2,
+    "category": "idiom",
+    "en": "make friends with",
+    "ja": "～と友達になる",
+    "note": "【中2熟語】friends と複数形にするのがポイントです。",
+    "audioEn": "/typing/audio/g2_224_en.mp3",
+    "audioJa": "/typing/audio/g2_224_ja.mp3"
+  },
+  {
+    "id": "g2_225",
+    "grade": 2,
+    "category": "idiom",
+    "en": "get angry",
+    "ja": "怒る",
+    "speechJa": "おこる",
+    "note": "【中2熟語】get ＋ 形容詞 ＝ ～になる",
+    "audioEn": "/typing/audio/g2_225_en.mp3",
+    "audioJa": "/typing/audio/g2_225_ja.mp3"
+  },
+  {
+    "id": "g2_226",
+    "grade": 2,
+    "category": "idiom",
+    "en": "pick up",
+    "ja": "～を拾う、迎えに行く",
+    "note": "【中2熟語】落ちているものを拾ったり、車で迎えに行ったりします。",
+    "audioEn": "/typing/audio/g2_226_en.mp3",
+    "audioJa": "/typing/audio/g2_226_ja.mp3"
+  },
+  {
+    "id": "g2_227",
+    "grade": 2,
+    "category": "idiom",
+    "en": "turn on",
+    "ja": "（電気などを）つける",
+    "note": "【中2熟語】テレビやライトのスイッチを入れるときに使います。",
+    "audioEn": "/typing/audio/g2_227_en.mp3",
+    "audioJa": "/typing/audio/g2_227_ja.mp3"
+  },
+  {
+    "id": "g2_228",
+    "grade": 2,
+    "category": "idiom",
+    "en": "turn off",
+    "ja": "（電気などを）消す",
+    "note": "【中2熟語】turn on の反対語です。",
+    "audioEn": "/typing/audio/g2_228_en.mp3",
+    "audioJa": "/typing/audio/g2_228_ja.mp3"
+  },
+  {
+    "id": "g2_229",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Ken runs faster than his brother.",
+    "ja": "ケンは兄より速く走ります。",
+    "note": "【比較級】短い語には -er をつけて、than を続けます。",
+    "audioEn": "/typing/audio/g2_229_en.mp3",
+    "audioJa": "/typing/audio/g2_229_ja.mp3"
+  },
+  {
+    "id": "g2_230",
+    "grade": 2,
+    "category": "sentence",
+    "en": "This river is longer than that one.",
+    "ja": "この川はあの川より長いです。",
+    "note": "【比較級】前出の river を繰り返さないため one で受けています。",
+    "audioEn": "/typing/audio/g2_230_en.mp3",
+    "audioJa": "/typing/audio/g2_230_ja.mp3"
+  },
+  {
+    "id": "g2_231",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Soccer is more popular than tennis in this town.",
+    "ja": "この町ではサッカーはテニスより人気があります。",
+    "speechJa": "この町ではサッカーはテニスよりにんきがあります。",
+    "note": "【比較級】popular のような長い語は前に more を置きます。",
+    "audioEn": "/typing/audio/g2_231_en.mp3",
+    "audioJa": "/typing/audio/g2_231_ja.mp3"
+  },
+  {
+    "id": "g2_232",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Mt. Fuji is the highest mountain in Japan.",
+    "ja": "富士山は日本で一番高い山です。",
+    "speechJa": "ふじさんはにほんでいちばん高い山です。",
+    "note": "【最上級】the ＋ -est ＋ in（場所や範囲）",
+    "audioEn": "/typing/audio/g2_232_en.mp3",
+    "audioJa": "/typing/audio/g2_232_ja.mp3"
+  },
+  {
+    "id": "g2_233",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Which is older, this temple or that shrine?",
+    "ja": "このお寺とあの神社では、どちらが古いですか。",
+    "note": "【比較の疑問文】2つを比べる疑問文は Which is 比較級, A or B? です。",
+    "audioEn": "/typing/audio/g2_233_en.mp3",
+    "audioJa": "/typing/audio/g2_233_ja.mp3"
+  },
+  {
+    "id": "g2_234",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Who is the tallest student in your class?",
+    "ja": "あなたのクラスで一番背が高い生徒はだれですか。",
+    "note": "【最上級の疑問文】人を聞くときは Who を使います。",
+    "audioEn": "/typing/audio/g2_234_en.mp3",
+    "audioJa": "/typing/audio/g2_234_ja.mp3"
+  },
+  {
+    "id": "g2_235",
+    "grade": 2,
+    "category": "sentence",
+    "en": "My bag is as heavy as yours.",
+    "ja": "私のかばんはあなたのものと同じくらい重いです。",
+    "note": "【同等比較】as ＋ 原級 ＋ as ＝ ～と同じくらい…",
+    "audioEn": "/typing/audio/g2_235_en.mp3",
+    "audioJa": "/typing/audio/g2_235_ja.mp3"
+  },
+  {
+    "id": "g2_236",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Winter in Sapporo is not as warm as winter in Fukuoka.",
+    "ja": "札幌の冬は福岡の冬ほど暖かくありません。",
+    "note": "【同等比較・否定】not as ～ as ＝ ～ほど…ではない",
+    "audioEn": "/typing/audio/g2_236_en.mp3",
+    "audioJa": "/typing/audio/g2_236_ja.mp3"
+  },
+  {
+    "id": "g2_237",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I went to the bookstore to buy a map.",
+    "ja": "私は地図を買うためにその本屋へ行きました。",
+    "note": "【不定詞・副詞的用法】「～するために」と目的を表します。",
+    "audioEn": "/typing/audio/g2_237_en.mp3",
+    "audioJa": "/typing/audio/g2_237_ja.mp3"
+  },
+  {
+    "id": "g2_238",
+    "grade": 2,
+    "category": "sentence",
+    "en": "She got up early to catch the first train.",
+    "ja": "彼女は始発電車に乗るために早く起きました。",
+    "note": "【不定詞・副詞的用法】catch the first train ＝ 始発電車に乗る",
+    "audioEn": "/typing/audio/g2_238_en.mp3",
+    "audioJa": "/typing/audio/g2_238_ja.mp3"
+  },
+  {
+    "id": "g2_239",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I have many things to do today.",
+    "ja": "私は今日すべきことがたくさんあります。",
+    "speechJa": "私はきょうすべきことがたくさんあります。",
+    "note": "【不定詞・形容詞的用法】後ろから名詞（things）を説明します。",
+    "audioEn": "/typing/audio/g2_239_en.mp3",
+    "audioJa": "/typing/audio/g2_239_ja.mp3"
+  },
+  {
+    "id": "g2_240",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Do you want something cold to drink?",
+    "ja": "あなたは何か冷たい飲み物がほしいですか。",
+    "speechJa": "あなたはなにか冷たい飲み物がほしいですか。",
+    "note": "【語順注意】something ＋ 形容詞（cold）＋ to 動詞 の順になります。",
+    "audioEn": "/typing/audio/g2_240_en.mp3",
+    "audioJa": "/typing/audio/g2_240_ja.mp3"
+  },
+  {
+    "id": "g2_241",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I am very glad to hear that news.",
+    "ja": "私はそのニュースを聞いてとてもうれしいです。",
+    "note": "【不定詞・感情の原因】be glad to ～ ＝ ～してうれしい",
+    "audioEn": "/typing/audio/g2_241_en.mp3",
+    "audioJa": "/typing/audio/g2_241_ja.mp3"
+  },
+  {
+    "id": "g2_242",
+    "grade": 2,
+    "category": "sentence",
+    "en": "It is fun to learn about foreign cultures.",
+    "ja": "外国の文化について学ぶことは楽しいです。",
+    "note": "【It is ... to構文】It を仮の主語にして文頭をスッキリさせます。",
+    "audioEn": "/typing/audio/g2_242_en.mp3",
+    "audioJa": "/typing/audio/g2_242_ja.mp3"
+  },
+  {
+    "id": "g2_243",
+    "grade": 2,
+    "category": "sentence",
+    "en": "She finished writing her speech last night.",
+    "ja": "彼女は昨晩スピーチを書き終えました。",
+    "note": "【動名詞】finish の後ろは to write ではなく writing にします。",
+    "audioEn": "/typing/audio/g2_243_en.mp3",
+    "audioJa": "/typing/audio/g2_243_ja.mp3"
+  },
+  {
+    "id": "g2_244",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Stop making so much noise in the library.",
+    "ja": "図書館でそんなに大きな音を立てるのをやめなさい。",
+    "note": "【動名詞＋命令文】stop ～ing ＝ ～するのをやめる",
+    "audioEn": "/typing/audio/g2_244_en.mp3",
+    "audioJa": "/typing/audio/g2_244_ja.mp3"
+  },
+  {
+    "id": "g2_245",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Thank you for inviting me to your party.",
+    "ja": "パーティーに私を招待してくれてありがとう。",
+    "note": "【前置詞＋動名詞】for の後ろなので invite が inviting になります。",
+    "audioEn": "/typing/audio/g2_245_en.mp3",
+    "audioJa": "/typing/audio/g2_245_ja.mp3"
+  },
+  {
+    "id": "g2_246",
+    "grade": 2,
+    "category": "sentence",
+    "en": "How fast that white train runs!",
+    "ja": "あの白い電車はなんて速く走るのでしょう！",
+    "note": "【感嘆文】How ＋ 形容詞/副詞 ＋ 主語 ＋ 動詞!",
+    "audioEn": "/typing/audio/g2_246_en.mp3",
+    "audioJa": "/typing/audio/g2_246_ja.mp3"
+  },
+  {
+    "id": "g2_247",
+    "grade": 2,
+    "category": "sentence",
+    "en": "What a beautiful picture this is!",
+    "ja": "これはなんて美しい絵なのでしょう！",
+    "note": "【感嘆文】名詞（picture）があるときは What a ～ で始めます。",
+    "audioEn": "/typing/audio/g2_247_en.mp3",
+    "audioJa": "/typing/audio/g2_247_ja.mp3"
+  },
+  {
+    "id": "g2_248",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Please turn off the light when you leave.",
+    "ja": "出るときは電気を消してください。",
+    "note": "【熟語＋接続詞】turn off ＝ ～を消す",
+    "audioEn": "/typing/audio/g2_248_en.mp3",
+    "audioJa": "/typing/audio/g2_248_ja.mp3"
+  },
+  {
+    "id": "g2_249",
+    "grade": 2,
+    "category": "sentence",
+    "en": "May I borrow your eraser for a second?",
+    "ja": "ちょっとの間あなたの消しゴムを借りてもいいですか。",
+    "note": "【依頼・許可】for a second ＝ ちょっとの間、少しの間",
+    "audioEn": "/typing/audio/g2_249_en.mp3",
+    "audioJa": "/typing/audio/g2_249_ja.mp3"
+  },
+  {
+    "id": "g2_250",
+    "grade": 2,
+    "category": "sentence",
+    "en": "You do not have to hurry right now.",
+    "ja": "あなたは今すぐ急ぐ必要はありません。",
+    "note": "【否定文】don't have to ＝ ～する必要はない",
+    "audioEn": "/typing/audio/g2_250_en.mp3",
+    "audioJa": "/typing/audio/g2_250_ja.mp3"
+  },
+  {
+    "id": "g3_101",
+    "grade": 3,
+    "category": "word",
+    "en": "population",
+    "ja": "人口",
+    "note": "【中3】pop-u-la-tion。多い・少ないには large / small を使います。",
+    "audioEn": "/typing/audio/g3_101_en.mp3",
+    "audioJa": "/typing/audio/g3_101_ja.mp3"
+  },
+  {
+    "id": "g3_102",
+    "grade": 3,
+    "category": "word",
+    "en": "education",
+    "ja": "教育",
+    "note": "【中3】ed-u-ca-tion。長文テーマとしてよく出題されます。",
+    "audioEn": "/typing/audio/g3_102_en.mp3",
+    "audioJa": "/typing/audio/g3_102_ja.mp3"
+  },
+  {
+    "id": "g3_103",
+    "grade": 3,
+    "category": "word",
+    "en": "invention",
+    "ja": "発明",
+    "note": "【中3】動詞 invent（発明する）に -tion をつけた名詞です。",
+    "audioEn": "/typing/audio/g3_103_en.mp3",
+    "audioJa": "/typing/audio/g3_103_ja.mp3"
+  },
+  {
+    "id": "g3_104",
+    "grade": 3,
+    "category": "word",
+    "en": "discovery",
+    "ja": "発見",
+    "note": "【中3】動詞 discover（発見する）の名詞形です。",
+    "audioEn": "/typing/audio/g3_104_en.mp3",
+    "audioJa": "/typing/audio/g3_104_ja.mp3"
+  },
+  {
+    "id": "g3_105",
+    "grade": 3,
+    "category": "word",
+    "en": "knowledge",
+    "ja": "知識",
+    "note": "【中3】know ＋ ledge。最初の k は発音しません。",
+    "audioEn": "/typing/audio/g3_105_en.mp3",
+    "audioJa": "/typing/audio/g3_105_ja.mp3"
+  },
+  {
+    "id": "g3_106",
+    "grade": 3,
+    "category": "word",
+    "en": "effort",
+    "ja": "努力",
+    "note": "【中3】f が2つ（ef-fort）。make an effort ＝ 努力する",
+    "audioEn": "/typing/audio/g3_106_en.mp3",
+    "audioJa": "/typing/audio/g3_106_ja.mp3"
+  },
+  {
+    "id": "g3_107",
+    "grade": 3,
+    "category": "word",
+    "en": "courage",
+    "ja": "勇気",
+    "note": "【中3】cour-age。have the courage to ～ ＝ ～する勇気がある",
+    "audioEn": "/typing/audio/g3_107_en.mp3",
+    "audioJa": "/typing/audio/g3_107_ja.mp3"
+  },
+  {
+    "id": "g3_108",
+    "grade": 3,
+    "category": "word",
+    "en": "success",
+    "ja": "成功",
+    "note": "【中3】c が2つ、s も2つ（suc-cess）の綴りに注意！",
+    "audioEn": "/typing/audio/g3_108_en.mp3",
+    "audioJa": "/typing/audio/g3_108_ja.mp3"
+  },
+  {
+    "id": "g3_109",
+    "grade": 3,
+    "category": "word",
+    "en": "difference",
+    "ja": "違い、差",
+    "speechJa": "ちがい、さ",
+    "note": "【中3】形容詞 different の名詞形です（f が2つ）。",
+    "audioEn": "/typing/audio/g3_109_en.mp3",
+    "audioJa": "/typing/audio/g3_109_ja.mp3"
+  },
+  {
+    "id": "g3_110",
+    "grade": 3,
+    "category": "word",
+    "en": "opinion",
+    "ja": "意見",
+    "note": "【中3】in my opinion ＝ 私の意見では",
+    "audioEn": "/typing/audio/g3_110_en.mp3",
+    "audioJa": "/typing/audio/g3_110_ja.mp3"
+  },
+  {
+    "id": "g3_111",
+    "grade": 3,
+    "category": "word",
+    "en": "traditional",
+    "ja": "伝統的な",
+    "note": "【中3】tra-di-tion-al。入試でよく出る形容詞です。",
+    "audioEn": "/typing/audio/g3_111_en.mp3",
+    "audioJa": "/typing/audio/g3_111_ja.mp3"
+  },
+  {
+    "id": "g3_112",
+    "grade": 3,
+    "category": "word",
+    "en": "international",
+    "ja": "国際的な",
+    "note": "【中3】inter（間の）＋ national（国の）で覚えましょう。",
+    "audioEn": "/typing/audio/g3_112_en.mp3",
+    "audioJa": "/typing/audio/g3_112_ja.mp3"
+  },
+  {
+    "id": "g3_113",
+    "grade": 3,
+    "category": "word",
+    "en": "convenient",
+    "ja": "便利な",
+    "note": "【中3】con-ve-ni-ent。反対語は inconvenient です。",
+    "audioEn": "/typing/audio/g3_113_en.mp3",
+    "audioJa": "/typing/audio/g3_113_ja.mp3"
+  },
+  {
+    "id": "g3_114",
+    "grade": 3,
+    "category": "word",
+    "en": "serious",
+    "ja": "真剣な、深刻な",
+    "note": "【中3】se-ri-ous。serious problem ＝ 深刻な問題",
+    "audioEn": "/typing/audio/g3_114_en.mp3",
+    "audioJa": "/typing/audio/g3_114_ja.mp3"
+  },
+  {
+    "id": "g3_115",
+    "grade": 3,
+    "category": "word",
+    "en": "continue",
+    "ja": "続ける、続く",
+    "note": "【中3】con-tin-ue。to不定詞も動名詞も後ろに置けます。",
+    "audioEn": "/typing/audio/g3_115_en.mp3",
+    "audioJa": "/typing/audio/g3_115_ja.mp3"
+  },
+  {
+    "id": "g3_116",
+    "grade": 3,
+    "category": "word",
+    "en": "protect",
+    "ja": "～を守る、保護する",
+    "note": "【中3】pro-tect。protect the environment ＝ 環境を守る",
+    "audioEn": "/typing/audio/g3_116_en.mp3",
+    "audioJa": "/typing/audio/g3_116_ja.mp3"
+  },
+  {
+    "id": "g3_117",
+    "grade": 3,
+    "category": "word",
+    "en": "create",
+    "ja": "～を創り出す、作る",
+    "note": "【中3】cre-ate。新しいものを生み出すイメージです。",
+    "audioEn": "/typing/audio/g3_117_en.mp3",
+    "audioJa": "/typing/audio/g3_117_ja.mp3"
+  },
+  {
+    "id": "g3_118",
+    "grade": 3,
+    "category": "idiom",
+    "en": "take part in",
+    "ja": "～に参加する",
+    "note": "【入試頻出】join と同じ意味で使える3語の熟語です。",
+    "audioEn": "/typing/audio/g3_118_en.mp3",
+    "audioJa": "/typing/audio/g3_118_ja.mp3"
+  },
+  {
+    "id": "g3_119",
+    "grade": 3,
+    "category": "idiom",
+    "en": "be made of",
+    "ja": "～で作られている（材料）",
+    "note": "【中3熟語】木から机など、見た目で材料がわかるときは of です。",
+    "audioEn": "/typing/audio/g3_119_en.mp3",
+    "audioJa": "/typing/audio/g3_119_ja.mp3"
+  },
+  {
+    "id": "g3_120",
+    "grade": 3,
+    "category": "idiom",
+    "en": "be made from",
+    "ja": "～から作られている（原料）",
+    "note": "【中3熟語】ぶどうからワインなど、見た目が大きく変わるときは from です。",
+    "audioEn": "/typing/audio/g3_120_en.mp3",
+    "audioJa": "/typing/audio/g3_120_ja.mp3"
+  },
+  {
+    "id": "g3_121",
+    "grade": 3,
+    "category": "idiom",
+    "en": "be covered with",
+    "ja": "～でおおわれている",
+    "note": "【中3熟語】by ではなく前置詞 with を使うのが試験に出ます。",
+    "audioEn": "/typing/audio/g3_121_en.mp3",
+    "audioJa": "/typing/audio/g3_121_ja.mp3"
+  },
+  {
+    "id": "g3_122",
+    "grade": 3,
+    "category": "idiom",
+    "en": "be filled with",
+    "ja": "～でいっぱいである",
+    "note": "【中3熟語】be full of ～ と同じ意味で使えます。",
+    "audioEn": "/typing/audio/g3_122_en.mp3",
+    "audioJa": "/typing/audio/g3_122_ja.mp3"
+  },
+  {
+    "id": "g3_123",
+    "grade": 3,
+    "category": "idiom",
+    "en": "be known to",
+    "ja": "～に知られている",
+    "note": "【中3熟語】be known for（～で有名だ）と区別しましょう。",
+    "audioEn": "/typing/audio/g3_123_en.mp3",
+    "audioJa": "/typing/audio/g3_123_ja.mp3"
+  },
+  {
+    "id": "g3_124",
+    "grade": 3,
+    "category": "idiom",
+    "en": "depend on",
+    "ja": "～に頼る、～しだいである",
+    "note": "【入試頻出】It depends on the weather. ＝ 天気しだいです。",
+    "audioEn": "/typing/audio/g3_124_en.mp3",
+    "audioJa": "/typing/audio/g3_124_ja.mp3"
+  },
+  {
+    "id": "g3_125",
+    "grade": 3,
+    "category": "idiom",
+    "en": "belong to",
+    "ja": "～に所属している、～のものである",
+    "note": "【中3熟語】部活などに所属しているときにも使います。",
+    "audioEn": "/typing/audio/g3_125_en.mp3",
+    "audioJa": "/typing/audio/g3_125_ja.mp3"
+  },
+  {
+    "id": "g3_126",
+    "grade": 3,
+    "category": "idiom",
+    "en": "grow up",
+    "ja": "成長する、大人になる",
+    "note": "【中3熟語】when I grow up ＝ 私が大人になったら",
+    "audioEn": "/typing/audio/g3_126_en.mp3",
+    "audioJa": "/typing/audio/g3_126_ja.mp3"
+  },
+  {
+    "id": "g3_127",
+    "grade": 3,
+    "category": "idiom",
+    "en": "give up",
+    "ja": "～をあきらめる",
+    "note": "【入試超頻出】Don't give up! ＝ あきらめないで！",
+    "audioEn": "/typing/audio/g3_127_en.mp3",
+    "audioJa": "/typing/audio/g3_127_ja.mp3"
+  },
+  {
+    "id": "g3_128",
+    "grade": 3,
+    "category": "sentence",
+    "en": "This old temple was built three hundred years ago.",
+    "ja": "この古いお寺は300年前に建てられました。",
+    "speechJa": "この古いお寺はさんびゃく年前に建てられました。",
+    "note": "【受動態・過去】build の過去分詞は built です。",
+    "audioEn": "/typing/audio/g3_128_en.mp3",
+    "audioJa": "/typing/audio/g3_128_ja.mp3"
+  },
+  {
+    "id": "g3_129",
+    "grade": 3,
+    "category": "sentence",
+    "en": "These pictures were painted by a famous artist.",
+    "ja": "これらの絵は有名な画家によって描かれました。",
+    "speechJa": "これらの絵は有名な画家によってえがかれました。",
+    "note": "【受動態・過去】動作主を表すときは by を使います。",
+    "audioEn": "/typing/audio/g3_129_en.mp3",
+    "audioJa": "/typing/audio/g3_129_ja.mp3"
+  },
+  {
+    "id": "g3_130",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Paper is made from wood.",
+    "ja": "紙は木から作られています。",
+    "note": "【受動態＋熟語】見た目が木とは変わっているので from です。",
+    "audioEn": "/typing/audio/g3_130_en.mp3",
+    "audioJa": "/typing/audio/g3_130_ja.mp3"
+  },
+  {
+    "id": "g3_131",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Is French spoken in Canada?",
+    "ja": "カナダではフランス語が話されていますか。",
+    "note": "【受動態・疑問文】be動詞（Is）を文頭に出します。",
+    "audioEn": "/typing/audio/g3_131_en.mp3",
+    "audioJa": "/typing/audio/g3_131_ja.mp3"
+  },
+  {
+    "id": "g3_132",
+    "grade": 3,
+    "category": "sentence",
+    "en": "This room is not used every day.",
+    "ja": "この部屋は毎日使われているわけではありません。",
+    "note": "【受動態・否定文】be動詞の後ろに not を置きます。",
+    "audioEn": "/typing/audio/g3_132_en.mp3",
+    "audioJa": "/typing/audio/g3_132_ja.mp3"
+  },
+  {
+    "id": "g3_133",
+    "grade": 3,
+    "category": "sentence",
+    "en": "The letter must be sent before Friday.",
+    "ja": "その手紙は金曜日より前に送られなければなりません。",
+    "note": "【助動詞＋受動態】助動詞 ＋ be ＋ 過去分詞（send - sent - sent）",
+    "audioEn": "/typing/audio/g3_133_en.mp3",
+    "audioJa": "/typing/audio/g3_133_ja.mp3"
+  },
+  {
+    "id": "g3_134",
+    "grade": 3,
+    "category": "sentence",
+    "en": "I have already cleaned my desk.",
+    "ja": "私はすでに自分の机をそうじしました。",
+    "note": "【現在完了・完了】already ＝ すでに（肯定文で使います）",
+    "audioEn": "/typing/audio/g3_134_en.mp3",
+    "audioJa": "/typing/audio/g3_134_ja.mp3"
+  },
+  {
+    "id": "g3_135",
+    "grade": 3,
+    "category": "sentence",
+    "en": "She has just arrived at the station.",
+    "ja": "彼女はちょうど駅に着いたところです。",
+    "note": "【現在完了・完了】just ＝ ちょうど今",
+    "audioEn": "/typing/audio/g3_135_en.mp3",
+    "audioJa": "/typing/audio/g3_135_ja.mp3"
+  },
+  {
+    "id": "g3_136",
+    "grade": 3,
+    "category": "sentence",
+    "en": "He has not finished his breakfast yet.",
+    "ja": "彼はまだ朝食を食べ終えていません。",
+    "note": "【現在完了・否定】否定文の文末の yet は「まだ（～ない）」です。",
+    "audioEn": "/typing/audio/g3_136_en.mp3",
+    "audioJa": "/typing/audio/g3_136_ja.mp3"
+  },
+  {
+    "id": "g3_137",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Have you ever climbed Mt. Takao?",
+    "ja": "あなたは今までに高尾山に登ったことがありますか。",
+    "note": "【現在完了・経験】疑問文の ever ＝ 今までに",
+    "audioEn": "/typing/audio/g3_137_en.mp3",
+    "audioJa": "/typing/audio/g3_137_ja.mp3"
+  },
+  {
+    "id": "g3_138",
+    "grade": 3,
+    "category": "sentence",
+    "en": "No, I have never been there.",
+    "ja": "いいえ、私は一度もそこへ行ったことがありません。",
+    "note": "【現在完了・経験】have been to ～（行ったことがある）の否定です。",
+    "audioEn": "/typing/audio/g3_138_en.mp3",
+    "audioJa": "/typing/audio/g3_138_ja.mp3"
+  },
+  {
+    "id": "g3_139",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Yumi has read this novel twice.",
+    "speechEn": "Yumi has red this novel twice.",
+    "ja": "ユミはこの小説を2回読んだことがあります。",
+    "speechJa": "ユミはこの小説をにかい読んだことがあります。",
+    "note": "【発音注意】過去分詞の read も「レッド」と発音します。",
+    "audioEn": "/typing/audio/g3_139_en.mp3",
+    "audioJa": "/typing/audio/g3_139_ja.mp3"
+  },
+  {
+    "id": "g3_140",
+    "grade": 3,
+    "category": "sentence",
+    "en": "We have lived in Nagoya for five years.",
+    "ja": "私たちは5年間ずっと名古屋に住んでいます。",
+    "speechJa": "私たちはごねんかんずっと名古屋に住んでいます。",
+    "note": "【現在完了・継続】期間を表すときは for を使います。",
+    "audioEn": "/typing/audio/g3_140_en.mp3",
+    "audioJa": "/typing/audio/g3_140_ja.mp3"
+  },
+  {
+    "id": "g3_141",
+    "grade": 3,
+    "category": "sentence",
+    "en": "How long have you known Mike?",
+    "ja": "あなたはどのくらいの間マイクを知っていますか。",
+    "speechJa": "あなたはどのくらいのあいだマイクを知っていますか。",
+    "note": "【現在完了・疑問詞】How long ＝ どのくらいの間",
+    "audioEn": "/typing/audio/g3_141_en.mp3",
+    "audioJa": "/typing/audio/g3_141_ja.mp3"
+  },
+  {
+    "id": "g3_142",
+    "grade": 3,
+    "category": "sentence",
+    "en": "It has been cloudy since yesterday morning.",
+    "ja": "昨日の朝からずっと曇りです。",
+    "speechJa": "きのうの朝からずっとくもりです。",
+    "note": "【現在完了・継続】始点を表すときは since（～以来）を使います。",
+    "audioEn": "/typing/audio/g3_142_en.mp3",
+    "audioJa": "/typing/audio/g3_142_ja.mp3"
+  },
+  {
+    "id": "g3_143",
+    "grade": 3,
+    "category": "sentence",
+    "en": "She has been practicing the flute for two hours.",
+    "ja": "彼女は2時間ずっとフルートを練習し続けています。",
+    "speechJa": "彼女はにじかんずっとフルートを練習し続けています。",
+    "note": "【現在完了進行形】have / has been ＋ -ing ＝ ずっと～し続けている",
+    "audioEn": "/typing/audio/g3_143_en.mp3",
+    "audioJa": "/typing/audio/g3_143_ja.mp3"
+  },
+  {
+    "id": "g3_144",
+    "grade": 3,
+    "category": "sentence",
+    "en": "It is easy for me to answer this question.",
+    "ja": "私にとってこの質問に答えることは簡単です。",
+    "note": "【It is ... for 人 to】「人にとって～することは…だ」",
+    "audioEn": "/typing/audio/g3_144_en.mp3",
+    "audioJa": "/typing/audio/g3_144_ja.mp3"
+  },
+  {
+    "id": "g3_145",
+    "grade": 3,
+    "category": "sentence",
+    "en": "It is kind of you to help the old man.",
+    "ja": "そのお年寄りを助けてあげるなんてあなたは親切です。",
+    "note": "【It is ... of 人 to】人の性質（kind, nice 等）を表すときは of です。",
+    "audioEn": "/typing/audio/g3_145_en.mp3",
+    "audioJa": "/typing/audio/g3_145_ja.mp3"
+  },
+  {
+    "id": "g3_146",
+    "grade": 3,
+    "category": "sentence",
+    "en": "My mother told me to wash the dishes.",
+    "ja": "母は私にお皿を洗うように言いました。",
+    "note": "【tell 人 to】「人に～するように言う」重要構文です。",
+    "audioEn": "/typing/audio/g3_146_en.mp3",
+    "audioJa": "/typing/audio/g3_146_ja.mp3"
+  },
+  {
+    "id": "g3_147",
+    "grade": 3,
+    "category": "sentence",
+    "en": "The teacher asked us not to make noise.",
+    "ja": "先生は私たちに音を立てないように頼みました。",
+    "note": "【ask 人 not to】「～しないように」は to の前に not を置きます。",
+    "audioEn": "/typing/audio/g3_147_en.mp3",
+    "audioJa": "/typing/audio/g3_147_ja.mp3"
+  },
+  {
+    "id": "g3_148",
+    "grade": 3,
+    "category": "sentence",
+    "en": "I want you to join our volunteer group.",
+    "ja": "私はあなたに私たちのボランティアグループに入ってほしいです。",
+    "note": "【want 人 to】「人に～してほしい」",
+    "audioEn": "/typing/audio/g3_148_en.mp3",
+    "audioJa": "/typing/audio/g3_148_ja.mp3"
+  },
+  {
+    "id": "g3_149",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Never give up on your big dream.",
+    "ja": "大きな夢を絶対にあきらめないで。",
+    "note": "【強い否定の命令文】Never ＋ 動詞の原形 ＝ 決して～するな",
+    "audioEn": "/typing/audio/g3_149_en.mp3",
+    "audioJa": "/typing/audio/g3_149_ja.mp3"
+  },
+  {
+    "id": "g3_150",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Do you know how to solve this puzzle?",
+    "ja": "あなたはこのパズルの解き方を知っていますか。",
+    "speechJa": "あなたはこのパズルのときかたを知っていますか。",
+    "note": "【疑問詞＋to】how to ～ ＝ ～のしかた、～する方法",
+    "audioEn": "/typing/audio/g3_150_en.mp3",
+    "audioJa": "/typing/audio/g3_150_ja.mp3"
+  }
+]
