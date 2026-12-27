@@ -5,7 +5,9 @@
     "category": "word",
     "en": "practice",
     "ja": "練習する、練習",
-    "note": "【中1】動詞（練習する）としても名詞（練習）としても使います。"
+    "note": "【中1】動詞（練習する）としても名詞（練習）としても使います。",
+    "audioEn": "/typing/audio/g1_001_en.mp3",
+    "audioJa": "/typing/audio/g1_001_ja.mp3"
   },
   {
     "id": "g1_002",
@@ -13,7 +15,9 @@
     "category": "word",
     "en": "library",
     "ja": "図書館",
-    "note": "【中1】r の位置に注意：lib-ra-ry"
+    "note": "【中1】r の位置に注意：lib-ra-ry",
+    "audioEn": "/typing/audio/g1_002_en.mp3",
+    "audioJa": "/typing/audio/g1_002_ja.mp3"
   },
   {
     "id": "g1_003",
@@ -21,7 +25,9 @@
     "category": "word",
     "en": "dictionary",
     "ja": "辞書",
-    "note": "【中1】綴り注意：dic-tion-a-ry"
+    "note": "【中1】綴り注意：dic-tion-a-ry",
+    "audioEn": "/typing/audio/g1_003_en.mp3",
+    "audioJa": "/typing/audio/g1_003_ja.mp3"
   },
   {
     "id": "g1_004",
@@ -29,7 +35,9 @@
     "category": "word",
     "en": "breakfast",
     "ja": "朝食",
-    "note": "【中1】break（断つ）＋ fast（断食）が語源です。"
+    "note": "【中1】break（断つ）＋ fast（断食）が語源です。",
+    "audioEn": "/typing/audio/g1_004_en.mp3",
+    "audioJa": "/typing/audio/g1_004_ja.mp3"
   },
   {
     "id": "g1_005",
@@ -37,7 +45,9 @@
     "category": "word",
     "en": "different",
     "ja": "異なる、違った",
-    "note": "【中1】be different from ～（～と異なる）も頻出熟語です。"
+    "note": "【中1】be different from ～（～と異なる）も頻出熟語です。",
+    "audioEn": "/typing/audio/g1_005_en.mp3",
+    "audioJa": "/typing/audio/g1_005_ja.mp3"
   },
   {
     "id": "g1_006",
@@ -45,7 +55,9 @@
     "category": "idiom",
     "en": "look at",
     "ja": "～を見る",
-    "note": "【中1熟語】意識して視線を向けるときに使います。"
+    "note": "【中1熟語】意識して視線を向けるときに使います。",
+    "audioEn": "/typing/audio/g1_006_en.mp3",
+    "audioJa": "/typing/audio/g1_006_ja.mp3"
   },
   {
     "id": "g1_007",
@@ -53,7 +65,9 @@
     "category": "idiom",
     "en": "listen to",
     "ja": "～を聞く",
-    "note": "【中1熟語】listen の後ろには必ず to をつけます。"
+    "note": "【中1熟語】listen の後ろには必ず to をつけます。",
+    "audioEn": "/typing/audio/g1_007_en.mp3",
+    "audioJa": "/typing/audio/g1_007_ja.mp3"
   },
   {
     "id": "g1_008",
@@ -61,7 +75,9 @@
     "category": "idiom",
     "en": "get up",
     "ja": "起きる",
-    "note": "【中1熟語】ベッドや布団から起き上がること。"
+    "note": "【中1熟語】ベッドや布団から起き上がること。",
+    "audioEn": "/typing/audio/g1_008_en.mp3",
+    "audioJa": "/typing/audio/g1_008_ja.mp3"
   },
   {
     "id": "g1_009",
@@ -69,7 +85,9 @@
     "category": "sentence",
     "en": "I play tennis after school.",
     "ja": "私は放課後にテニスをします。",
-    "note": "【肯定文】after school ＝ 放課後に"
+    "note": "【肯定文】after school ＝ 放課後に",
+    "audioEn": "/typing/audio/g1_009_en.mp3",
+    "audioJa": "/typing/audio/g1_009_ja.mp3"
   },
   {
     "id": "g1_010",
@@ -77,7 +95,9 @@
     "category": "sentence",
     "en": "She does not like spicy food.",
     "ja": "彼女は辛い食べ物が好きではありません。",
-    "note": "【否定文】主語がShe（3人称単数）なので does not を使います。"
+    "note": "【否定文】主語がShe（3人称単数）なので does not を使います。",
+    "audioEn": "/typing/audio/g1_010_en.mp3",
+    "audioJa": "/typing/audio/g1_010_ja.mp3"
   },
   {
     "id": "g1_011",
@@ -85,7 +105,9 @@
     "category": "sentence",
     "en": "Do you have a blue pen?",
     "ja": "あなたは青いペンを持っていますか。",
-    "note": "【疑問文】一般動詞の疑問文は Do で始めます。"
+    "note": "【疑問文】一般動詞の疑問文は Do で始めます。",
+    "audioEn": "/typing/audio/g1_011_en.mp3",
+    "audioJa": "/typing/audio/g1_011_ja.mp3"
   },
   {
     "id": "g1_012",
@@ -93,7 +115,9 @@
     "category": "sentence",
     "en": "He usually gets up at six.",
     "ja": "彼はたいてい6時に起きます。",
-    "note": "【熟語＋肯定文】gets の s を忘れないように！"
+    "note": "【熟語＋肯定文】gets の s を忘れないように！",
+    "audioEn": "/typing/audio/g1_012_en.mp3",
+    "audioJa": "/typing/audio/g1_012_ja.mp3"
   },
   {
     "id": "g2_001",
@@ -101,7 +125,9 @@
     "category": "word",
     "en": "experience",
     "ja": "経験、体験",
-    "note": "【中2】長めの単語ですが、ex-pe-ri-ence と区切ると覚えやすいです。"
+    "note": "【中2】長めの単語ですが、ex-pe-ri-ence と区切ると覚えやすいです。",
+    "audioEn": "/typing/audio/g2_001_en.mp3",
+    "audioJa": "/typing/audio/g2_001_ja.mp3"
   },
   {
     "id": "g2_002",
@@ -109,7 +135,9 @@
     "category": "word",
     "en": "environment",
     "ja": "環境",
-    "note": "【中2】発音しない n（en-vi-ron-ment）の綴りに注意！"
+    "note": "【中2】発音しない n（en-vi-ron-ment）の綴りに注意！",
+    "audioEn": "/typing/audio/g2_002_en.mp3",
+    "audioJa": "/typing/audio/g2_002_ja.mp3"
   },
   {
     "id": "g2_003",
@@ -117,7 +145,9 @@
     "category": "word",
     "en": "schedule",
     "ja": "予定、スケジュール",
-    "note": "【中2】最初の音は「スケ」でも綴りは sch です。"
+    "note": "【中2】最初の音は「スケ」でも綴りは sch です。",
+    "audioEn": "/typing/audio/g2_003_en.mp3",
+    "audioJa": "/typing/audio/g2_003_ja.mp3"
   },
   {
     "id": "g2_004",
@@ -125,7 +155,9 @@
     "category": "word",
     "en": "important",
     "ja": "重要な、大切な",
-    "note": "【中2】テスト頻出の形容詞です。"
+    "note": "【中2】テスト頻出の形容詞です。",
+    "audioEn": "/typing/audio/g2_004_en.mp3",
+    "audioJa": "/typing/audio/g2_004_ja.mp3"
   },
   {
     "id": "g2_005",
@@ -133,7 +165,9 @@
     "category": "idiom",
     "en": "be good at",
     "ja": "～が得意である",
-    "note": "【中2熟語】後ろに「～すること」を置くときは動名詞（-ing）にします。"
+    "note": "【中2熟語】後ろに「～すること」を置くときは動名詞（-ing）にします。",
+    "audioEn": "/typing/audio/g2_005_en.mp3",
+    "audioJa": "/typing/audio/g2_005_ja.mp3"
   },
   {
     "id": "g2_006",
@@ -141,7 +175,9 @@
     "category": "idiom",
     "en": "look forward to",
     "ja": "～を楽しみに待つ",
-    "note": "【重要熟語】to の後ろは名詞か動名詞（-ing）が来ます。"
+    "note": "【重要熟語】to の後ろは名詞か動名詞（-ing）が来ます。",
+    "audioEn": "/typing/audio/g2_006_en.mp3",
+    "audioJa": "/typing/audio/g2_006_ja.mp3"
   },
   {
     "id": "g2_007",
@@ -149,7 +185,9 @@
     "category": "idiom",
     "en": "take care of",
     "ja": "～の世話をする",
-    "note": "【中2熟語】ペットや人の世話をするときに頻出です。"
+    "note": "【中2熟語】ペットや人の世話をするときに頻出です。",
+    "audioEn": "/typing/audio/g2_007_en.mp3",
+    "audioJa": "/typing/audio/g2_007_ja.mp3"
   },
   {
     "id": "g2_008",
@@ -158,7 +196,9 @@
     "en": "I read a science book last night.",
     "speechEn": "I red a science book last night.",
     "ja": "私は昨晩、科学の本を読みました。",
-    "note": "【過去形・発音注意】過去形の read はスペルは同じですが「レッド（/rɛd/）」と発音します。"
+    "note": "【過去形・発音注意】過去形の read はスペルは同じですが「レッド（/rɛd/）」と発音します。",
+    "audioEn": "/typing/audio/g2_008_en.mp3",
+    "audioJa": "/typing/audio/g2_008_ja.mp3"
   },
   {
     "id": "g2_009",
@@ -166,7 +206,9 @@
     "category": "sentence",
     "en": "They did not go to the park yesterday.",
     "ja": "彼らは昨日その公園へ行きませんでした。",
-    "note": "【過去否定文】did not の後ろは動詞の原形（go）に戻ります。"
+    "note": "【過去否定文】did not の後ろは動詞の原形（go）に戻ります。",
+    "audioEn": "/typing/audio/g2_009_en.mp3",
+    "audioJa": "/typing/audio/g2_009_ja.mp3"
   },
   {
     "id": "g2_010",
@@ -174,7 +216,9 @@
     "category": "sentence",
     "en": "Were you busy last Sunday?",
     "ja": "先週の日曜日は忙しかったですか。",
-    "note": "【過去疑問文】you の過去形be動詞は were です。"
+    "note": "【過去疑問文】you の過去形be動詞は were です。",
+    "audioEn": "/typing/audio/g2_010_en.mp3",
+    "audioJa": "/typing/audio/g2_010_ja.mp3"
   },
   {
     "id": "g2_011",
@@ -182,7 +226,9 @@
     "category": "sentence",
     "en": "My sister is good at cooking.",
     "ja": "私の姉は料理が得意です。",
-    "note": "【熟語＋動名詞】at の後ろなので cook が cooking になります。"
+    "note": "【熟語＋動名詞】at の後ろなので cook が cooking になります。",
+    "audioEn": "/typing/audio/g2_011_en.mp3",
+    "audioJa": "/typing/audio/g2_011_ja.mp3"
   },
   {
     "id": "g2_012",
@@ -190,7 +236,9 @@
     "category": "sentence",
     "en": "We are looking forward to the summer vacation.",
     "ja": "私たちは夏休みを楽しみに待っています。",
-    "note": "【重要熟語】進行形にすると「今とても楽しみに待っている」という意味になります。"
+    "note": "【重要熟語】進行形にすると「今とても楽しみに待っている」という意味になります。",
+    "audioEn": "/typing/audio/g2_012_en.mp3",
+    "audioJa": "/typing/audio/g2_012_ja.mp3"
   },
   {
     "id": "g2_013",
@@ -198,7 +246,9 @@
     "category": "sentence",
     "en": "Will you help me with my homework?",
     "ja": "私の宿題を手伝ってくれますか。",
-    "note": "【疑問文＋熟語】help 人 with モノ ＝ 人のモノを手伝う"
+    "note": "【疑問文＋熟語】help 人 with モノ ＝ 人のモノを手伝う",
+    "audioEn": "/typing/audio/g2_013_en.mp3",
+    "audioJa": "/typing/audio/g2_013_ja.mp3"
   },
   {
     "id": "g2_014",
@@ -206,7 +256,9 @@
     "category": "sentence",
     "en": "You must not run in the hallway.",
     "ja": "廊下を走ってはいけません。",
-    "note": "【否定文・助動詞】must not ＝ ～してはいけない（禁止）"
+    "note": "【否定文・助動詞】must not ＝ ～してはいけない（禁止）",
+    "audioEn": "/typing/audio/g2_014_en.mp3",
+    "audioJa": "/typing/audio/g2_014_ja.mp3"
   },
   {
     "id": "g3_001",
@@ -214,7 +266,9 @@
     "category": "word",
     "en": "opportunity",
     "ja": "機会、チャンス",
-    "note": "【中3】pが2つ（op-por-tu-ni-ty）重なります。"
+    "note": "【中3】pが2つ（op-por-tu-ni-ty）重なります。",
+    "audioEn": "/typing/audio/g3_001_en.mp3",
+    "audioJa": "/typing/audio/g3_001_ja.mp3"
   },
   {
     "id": "g3_002",
@@ -222,7 +276,9 @@
     "category": "word",
     "en": "technology",
     "ja": "科学技術、テクノロジー",
-    "note": "【中3】入試の長文読解でもよく登場する単語です。"
+    "note": "【中3】入試の長文読解でもよく登場する単語です。",
+    "audioEn": "/typing/audio/g3_002_en.mp3",
+    "audioJa": "/typing/audio/g3_002_ja.mp3"
   },
   {
     "id": "g3_003",
@@ -230,7 +286,9 @@
     "category": "word",
     "en": "communicate",
     "ja": "意思を伝え合う、連絡を取り合う",
-    "note": "【中3】communicate with ～（～と意思疎通する）"
+    "note": "【中3】communicate with ～（～と意思疎通する）",
+    "audioEn": "/typing/audio/g3_003_en.mp3",
+    "audioJa": "/typing/audio/g3_003_ja.mp3"
   },
   {
     "id": "g3_004",
@@ -238,7 +296,9 @@
     "category": "word",
     "en": "responsible",
     "ja": "責任がある",
-    "note": "【中3】be responsible for ～（～に対して責任がある）"
+    "note": "【中3】be responsible for ～（～に対して責任がある）",
+    "audioEn": "/typing/audio/g3_004_en.mp3",
+    "audioJa": "/typing/audio/g3_004_ja.mp3"
   },
   {
     "id": "g3_005",
@@ -246,7 +306,9 @@
     "category": "idiom",
     "en": "be interested in",
     "ja": "～に興味がある",
-    "note": "【入試超頻出】後ろは名詞か動名詞（-ing）になります。"
+    "note": "【入試超頻出】後ろは名詞か動名詞（-ing）になります。",
+    "audioEn": "/typing/audio/g3_005_en.mp3",
+    "audioJa": "/typing/audio/g3_005_ja.mp3"
   },
   {
     "id": "g3_006",
@@ -254,7 +316,9 @@
     "category": "idiom",
     "en": "be surprised at",
     "ja": "～に驚いている",
-    "note": "【入試頻出】前置詞 at を使うのがポイントです。"
+    "note": "【入試頻出】前置詞 at を使うのがポイントです。",
+    "audioEn": "/typing/audio/g3_006_en.mp3",
+    "audioJa": "/typing/audio/g3_006_ja.mp3"
   },
   {
     "id": "g3_007",
@@ -262,7 +326,9 @@
     "category": "idiom",
     "en": "be proud of",
     "ja": "～を誇りに思う",
-    "note": "【入試頻出】前置詞 of とのセットで覚えましょう。"
+    "note": "【入試頻出】前置詞 of とのセットで覚えましょう。",
+    "audioEn": "/typing/audio/g3_007_en.mp3",
+    "audioJa": "/typing/audio/g3_007_ja.mp3"
   },
   {
     "id": "g3_008",
@@ -270,7 +336,9 @@
     "category": "idiom",
     "en": "used to",
     "ja": "以前は～したものだった",
-    "note": "【中3熟語】過去の習慣を表し、後ろには動詞の原形が来ます。"
+    "note": "【中3熟語】過去の習慣を表し、後ろには動詞の原形が来ます。",
+    "audioEn": "/typing/audio/g3_008_en.mp3",
+    "audioJa": "/typing/audio/g3_008_ja.mp3"
   },
   {
     "id": "g3_009",
@@ -278,7 +346,9 @@
     "category": "sentence",
     "en": "I have never visited Kyoto before.",
     "ja": "私は以前に京都を訪れたことが一度もありません。",
-    "note": "【現在完了・否定】have never ＋ 過去分詞 ＝ 一度も～したことがない"
+    "note": "【現在完了・否定】have never ＋ 過去分詞 ＝ 一度も～したことがない",
+    "audioEn": "/typing/audio/g3_009_en.mp3",
+    "audioJa": "/typing/audio/g3_009_ja.mp3"
   },
   {
     "id": "g3_010",
@@ -286,7 +356,9 @@
     "category": "sentence",
     "en": "Have you finished your science project yet?",
     "ja": "もう理科の自由研究は終わりましたか。",
-    "note": "【現在完了・疑問文】疑問文の文末の yet は「もう」と訳します。"
+    "note": "【現在完了・疑問文】疑問文の文末の yet は「もう」と訳します。",
+    "audioEn": "/typing/audio/g3_010_en.mp3",
+    "audioJa": "/typing/audio/g3_010_ja.mp3"
   },
   {
     "id": "g3_011",
@@ -294,7 +366,9 @@
     "category": "sentence",
     "en": "English is spoken in many countries.",
     "ja": "英語は多くの国で話されています。",
-    "note": "【受動態】be動詞 ＋ 過去分詞（speak - spoke - spoken）"
+    "note": "【受動態】be動詞 ＋ 過去分詞（speak - spoke - spoken）",
+    "audioEn": "/typing/audio/g3_011_en.mp3",
+    "audioJa": "/typing/audio/g3_011_ja.mp3"
   },
   {
     "id": "g3_012",
@@ -302,7 +376,9 @@
     "category": "sentence",
     "en": "The boy who is running over there is Ken.",
     "ja": "あそこで走っている少年はケンです。",
-    "note": "【関係代名詞＋熟語】over there ＝ あそこに、あそこで"
+    "note": "【関係代名詞＋熟語】over there ＝ あそこに、あそこで",
+    "audioEn": "/typing/audio/g3_012_en.mp3",
+    "audioJa": "/typing/audio/g3_012_ja.mp3"
   },
   {
     "id": "g3_013",
@@ -310,7 +386,9 @@
     "category": "sentence",
     "en": "He was surprised at the news.",
     "ja": "彼はそのニュースに驚きました。",
-    "note": "【熟語・過去】surprised の綴りと前置詞 at を確認しましょう。"
+    "note": "【熟語・過去】surprised の綴りと前置詞 at を確認しましょう。",
+    "audioEn": "/typing/audio/g3_013_en.mp3",
+    "audioJa": "/typing/audio/g3_013_ja.mp3"
   },
   {
     "id": "g3_014",
@@ -318,6 +396,8 @@
     "category": "sentence",
     "en": "It is important to protect nature.",
     "ja": "自然を守ることは大切です。",
-    "note": "【It is ... to構文】It を仮の主語にして、to以下で「～すること」を説明します。"
+    "note": "【It is ... to構文】It を仮の主語にして、to以下で「～すること」を説明します。",
+    "audioEn": "/typing/audio/g3_014_en.mp3",
+    "audioJa": "/typing/audio/g3_014_ja.mp3"
   }
 ]
