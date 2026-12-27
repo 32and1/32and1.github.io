@@ -1,0 +1,494 @@
+[
+  {
+    "id": "g1_201",
+    "grade": 1,
+    "category": "word",
+    "en": "season",
+    "ja": "季節",
+    "note": "【中1】four seasons ＝ 四季（春・夏・秋・冬）"
+  },
+  {
+    "id": "g1_202",
+    "grade": 1,
+    "category": "word",
+    "en": "spring",
+    "ja": "春",
+    "speechJa": "はる",
+    "note": "【中1】spring vacation ＝ 春休み"
+  },
+  {
+    "id": "g1_203",
+    "grade": 1,
+    "category": "word",
+    "en": "summer",
+    "ja": "夏",
+    "speechJa": "なつ",
+    "note": "【中1】m が2つ（sum-mer）重なります。"
+  },
+  {
+    "id": "g1_204",
+    "grade": 1,
+    "category": "word",
+    "en": "birthday",
+    "ja": "誕生日",
+    "note": "【中1】birth（誕生）＋ day（日）で覚えましょう。"
+  },
+  {
+    "id": "g1_205",
+    "grade": 1,
+    "category": "word",
+    "en": "weekend",
+    "ja": "週末",
+    "note": "【中1】on the weekend / at the weekend ＝ 週末に"
+  },
+  {
+    "id": "g1_206",
+    "grade": 1,
+    "category": "word",
+    "en": "notebook",
+    "ja": "ノート",
+    "note": "【中1】英語では note ではなく notebook と言います。"
+  },
+  {
+    "id": "g1_207",
+    "grade": 1,
+    "category": "word",
+    "en": "restaurant",
+    "ja": "レストラン",
+    "note": "【中1】res-tau-rant。au の綴りに注意！"
+  },
+  {
+    "id": "g1_208",
+    "grade": 1,
+    "category": "word",
+    "en": "interesting",
+    "ja": "面白い、興味深い",
+    "note": "【中1】母音で始まるので、前につく冠詞は an になります。"
+  },
+  {
+    "id": "g1_209",
+    "grade": 1,
+    "category": "idiom",
+    "en": "after school",
+    "ja": "放課後に",
+    "note": "【中1連語】school の前に a や the はつけません。"
+  },
+  {
+    "id": "g1_210",
+    "grade": 1,
+    "category": "idiom",
+    "en": "on foot",
+    "ja": "徒歩で、歩いて",
+    "note": "【中1連語】walk to ～ と同じ意味で使えます。"
+  },
+  {
+    "id": "g1_211",
+    "grade": 1,
+    "category": "idiom",
+    "en": "by bus",
+    "ja": "バスで",
+    "note": "【中1連語】交通手段を表すときは by ＋ 乗り物（単数・無冠詞）です。"
+  },
+  {
+    "id": "g1_212",
+    "grade": 1,
+    "category": "idiom",
+    "en": "go to bed",
+    "ja": "寝る",
+    "note": "【中1連語】「就寝する」という意味なので bed に the をつけません。"
+  },
+  {
+    "id": "g1_213",
+    "grade": 1,
+    "category": "idiom",
+    "en": "have a good time",
+    "ja": "楽しい時間を過ごす",
+    "note": "【中1連語】enjoy oneself と同じ意味の定番フレーズです。"
+  },
+  {
+    "id": "g1_214",
+    "grade": 1,
+    "category": "sentence",
+    "en": "How old is your little sister?",
+    "ja": "あなたの妹は何歳ですか。",
+    "speechJa": "あなたの妹はなんさいですか。",
+    "note": "【疑問詞】年齢をたずねるときは How old ～? を使います。"
+  },
+  {
+    "id": "g1_215",
+    "grade": 1,
+    "category": "sentence",
+    "en": "I go to school on foot every morning.",
+    "ja": "私は毎朝歩いて学校へ行きます。",
+    "speechJa": "私はまいあさ歩いて学校へ行きます。",
+    "note": "【連語＋肯定文】on foot ＝ 歩いて、徒歩で"
+  },
+  {
+    "id": "g1_216",
+    "grade": 1,
+    "category": "sentence",
+    "en": "Does Ken play basketball on Sundays?",
+    "ja": "ケンは日曜日にバスケットボールをしますか。",
+    "note": "【3単現・疑問文】Sundays と複数形にすると「毎週日曜日に」になります。"
+  },
+  {
+    "id": "g1_217",
+    "grade": 1,
+    "category": "sentence",
+    "en": "She cannot speak Chinese yet.",
+    "ja": "彼女はまだ中国語を話すことができません。",
+    "note": "【助動詞・否定文】否定文の文末の yet ＝ まだ（～ない）"
+  },
+  {
+    "id": "g1_218",
+    "grade": 1,
+    "category": "sentence",
+    "en": "Where are my glasses?",
+    "ja": "私のめがねはどこにありますか。",
+    "note": "【複数扱い名詞】めがね（glasses）は2つで1組なので are を使います。"
+  },
+  {
+    "id": "g1_219",
+    "grade": 1,
+    "category": "sentence",
+    "en": "Look at those white clouds in the sky.",
+    "ja": "空に浮かぶあの白い雲を見てください。",
+    "speechJa": "そらに浮かぶあの白い雲を見てください。",
+    "note": "【命令文＋熟語】look at ～ ＝ ～を見る"
+  },
+  {
+    "id": "g1_220",
+    "grade": 1,
+    "category": "sentence",
+    "en": "My mother cooked delicious curry for us yesterday.",
+    "ja": "昨日、母は私たちにおいしいカレーを作ってくれました。",
+    "speechJa": "きのう、母は私たちにおいしいカレーを作ってくれました。",
+    "note": "【規則過去】cook の過去形は cooked です。"
+  },
+  {
+    "id": "g2_251",
+    "grade": 2,
+    "category": "word",
+    "en": "celebrate",
+    "ja": "～を祝う",
+    "note": "【中2】cel-e-brate。celebrate a birthday ＝ 誕生日を祝う"
+  },
+  {
+    "id": "g2_252",
+    "grade": 2,
+    "category": "word",
+    "en": "prepare",
+    "ja": "～を準備する",
+    "note": "【中2】prepare for ～ ＝ ～の準備をする"
+  },
+  {
+    "id": "g2_253",
+    "grade": 2,
+    "category": "word",
+    "en": "introduce",
+    "ja": "～を紹介する",
+    "note": "【中2】introduce oneself ＝ 自己紹介をする"
+  },
+  {
+    "id": "g2_254",
+    "grade": 2,
+    "category": "word",
+    "en": "choose",
+    "ja": "～を選ぶ",
+    "note": "【中2】不規則動詞：choose - chose - chosen"
+  },
+  {
+    "id": "g2_255",
+    "grade": 2,
+    "category": "word",
+    "en": "collect",
+    "ja": "～を集める",
+    "note": "【中2】l が2つ（col-lect）。名詞形は collection です。"
+  },
+  {
+    "id": "g2_256",
+    "grade": 2,
+    "category": "word",
+    "en": "crowded",
+    "ja": "混雑した",
+    "note": "【中2】be crowded with ～ ＝ ～で混雑している"
+  },
+  {
+    "id": "g2_257",
+    "grade": 2,
+    "category": "word",
+    "en": "comfortable",
+    "ja": "快適な、心地よい",
+    "note": "【中2】com-fort-a-ble。発音と綴りのズレに注意！"
+  },
+  {
+    "id": "g2_258",
+    "grade": 2,
+    "category": "word",
+    "en": "usually",
+    "ja": "たいてい、ふつう",
+    "note": "【中2】u-su-al-ly。l が2つ重なります。"
+  },
+  {
+    "id": "g2_259",
+    "grade": 2,
+    "category": "idiom",
+    "en": "be famous for",
+    "ja": "～で有名である",
+    "note": "【中2熟語】be known for ～ と書き換えられます。"
+  },
+  {
+    "id": "g2_260",
+    "grade": 2,
+    "category": "idiom",
+    "en": "be different from",
+    "ja": "～と異なる",
+    "note": "【中2熟語】前置詞は from を使うのがテストに出ます。"
+  },
+  {
+    "id": "g2_261",
+    "grade": 2,
+    "category": "idiom",
+    "en": "be late for",
+    "ja": "～に遅れる",
+    "note": "【中2熟語】be late for school ＝ 学校に遅刻する"
+  },
+  {
+    "id": "g2_262",
+    "grade": 2,
+    "category": "idiom",
+    "en": "shake hands with",
+    "ja": "～と握手する",
+    "note": "【中2連語】hands を複数形にして使います。"
+  },
+  {
+    "id": "g2_263",
+    "grade": 2,
+    "category": "idiom",
+    "en": "take a walk",
+    "ja": "散歩する",
+    "note": "【中2連語】go for a walk と同じ意味です。"
+  },
+  {
+    "id": "g2_264",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Why were you late for the meeting this morning?",
+    "ja": "今朝、なぜあなたは会議に遅れたのですか。",
+    "speechJa": "けさ、なぜあなたは会議に遅れたのですか。",
+    "note": "【疑問詞＋熟語】be late for ～ ＝ ～に遅れる"
+  },
+  {
+    "id": "g2_265",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I am going to prepare for the math test tonight.",
+    "ja": "私は今夜、数学のテストの準備をするつもりです。",
+    "speechJa": "私はこんや、数学のテストの準備をするつもりです。",
+    "note": "【未来形＋熟語】prepare for ～ ＝ ～の準備をする"
+  },
+  {
+    "id": "g2_266",
+    "grade": 2,
+    "category": "sentence",
+    "en": "This train is always crowded in the morning.",
+    "ja": "この電車は朝いつも混雑しています。",
+    "note": "【頻度副詞の語順】always は be動詞（is）の後ろに置きます。"
+  },
+  {
+    "id": "g2_267",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Have a nice trip to Kyoto!",
+    "ja": "京都への良い旅を！",
+    "note": "【会話表現】旅行に出かける人への定番のあいさつです。"
+  },
+  {
+    "id": "g2_268",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Please introduce yourself in English.",
+    "ja": "英語で自己紹介をしてください。",
+    "note": "【再帰代名詞】yourself ＝ あなた自身"
+  },
+  {
+    "id": "g2_269",
+    "grade": 2,
+    "category": "sentence",
+    "en": "My brother did not read that comic book.",
+    "ja": "私の兄はそのまんがの本を読みませんでした。",
+    "note": "【過去否定文】did not の後ろは原形なので「リード（/riːd/）」と発音します。"
+  },
+  {
+    "id": "g2_270",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Which subject is more interesting, math or science?",
+    "ja": "数学と理科では、どちらの教科がより面白いですか。",
+    "note": "【比較の疑問文】2つから選ぶときは Which を使います。"
+  },
+  {
+    "id": "g3_251",
+    "grade": 3,
+    "category": "word",
+    "en": "influence",
+    "ja": "影響、～に影響を与える",
+    "note": "【中3】in-flu-ence。have an influence on ～ ＝ ～に影響を与える"
+  },
+  {
+    "id": "g3_252",
+    "grade": 3,
+    "category": "word",
+    "en": "confidence",
+    "ja": "自信",
+    "note": "【中3】con-fi-dence。have confidence in ～ ＝ ～に自信がある"
+  },
+  {
+    "id": "g3_253",
+    "grade": 3,
+    "category": "word",
+    "en": "ability",
+    "ja": "能力",
+    "note": "【中3】a-bil-i-ty。able（できる）の名詞形です。"
+  },
+  {
+    "id": "g3_254",
+    "grade": 3,
+    "category": "word",
+    "en": "expression",
+    "ja": "表現、表情",
+    "note": "【中3】ex-pres-sion。動詞 express（表現する）から来ています。"
+  },
+  {
+    "id": "g3_255",
+    "grade": 3,
+    "category": "word",
+    "en": "generation",
+    "ja": "世代",
+    "note": "【中3】gen-er-a-tion。younger generation ＝ 若い世代"
+  },
+  {
+    "id": "g3_256",
+    "grade": 3,
+    "category": "word",
+    "en": "local",
+    "ja": "地元の、地域の",
+    "note": "【中3】lo-cal。local food ＝ 地元の食べ物"
+  },
+  {
+    "id": "g3_257",
+    "grade": 3,
+    "category": "word",
+    "en": "precious",
+    "ja": "貴重な、大切な",
+    "note": "【中3】pre-cious。precious time ＝ 大切な時間"
+  },
+  {
+    "id": "g3_258",
+    "grade": 3,
+    "category": "word",
+    "en": "appreciate",
+    "ja": "～に感謝する、真価を認める",
+    "note": "【中3】p が2つ（ap-pre-ci-ate）重なります。"
+  },
+  {
+    "id": "g3_259",
+    "grade": 3,
+    "category": "idiom",
+    "en": "in fact",
+    "ja": "実は、実際は",
+    "note": "【入試超頻出】文頭で前の内容を補強するときによく使います。"
+  },
+  {
+    "id": "g3_260",
+    "grade": 3,
+    "category": "idiom",
+    "en": "as a result",
+    "ja": "結果として",
+    "note": "【入試頻出】原因に続いて結果を表す重要なつなぎ表現です。"
+  },
+  {
+    "id": "g3_261",
+    "grade": 3,
+    "category": "idiom",
+    "en": "even if",
+    "ja": "たとえ～でも",
+    "note": "【入試頻出】仮定の条件を表す接続詞です。"
+  },
+  {
+    "id": "g3_262",
+    "grade": 3,
+    "category": "idiom",
+    "en": "so far",
+    "ja": "これまでのところ",
+    "note": "【中3熟語】現在完了の文とセットでよく使われます。"
+  },
+  {
+    "id": "g3_263",
+    "grade": 3,
+    "category": "idiom",
+    "en": "little by little",
+    "ja": "少しずつ",
+    "note": "【中3連語】gradually（徐々に）と言い換えられます。"
+  },
+  {
+    "id": "g3_264",
+    "grade": 3,
+    "category": "sentence",
+    "en": "How many times have you visited this museum?",
+    "ja": "あなたはこれまでに何回この博物館を訪れたことがありますか。",
+    "speechJa": "あなたはこれまでになんかいこの博物館を訪れたことがありますか。",
+    "note": "【現在完了・回数】How many times ＝ 何回（経験の回数をたずねる）"
+  },
+  {
+    "id": "g3_265",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Even if it rains tomorrow, the soccer game will be held.",
+    "ja": "たとえ明日雨が降っても、そのサッカーの試合は行われます。",
+    "speechJa": "たとえあした雨が降っても、そのサッカーの試合はおこなわれます。",
+    "note": "【even if＋受動態】will be held ＝ 開催される（hold の過去分詞は held）"
+  },
+  {
+    "id": "g3_266",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Little by little, my English speaking skill has improved.",
+    "ja": "少しずつ、私の英語を話す力は向上してきました。",
+    "note": "【連語＋現在完了】improve ＝ 向上する、良くなる"
+  },
+  {
+    "id": "g3_267",
+    "grade": 3,
+    "category": "sentence",
+    "en": "In fact, I have never read any books by that author.",
+    "speechEn": "In fact, I have never red any books by that author.",
+    "ja": "実は、私はその作家の本を一度も読んだことがありません。",
+    "note": "【発音注意】現在完了の過去分詞 read も「レッド」と発音します。"
+  },
+  {
+    "id": "g3_268",
+    "grade": 3,
+    "category": "sentence",
+    "en": "We really appreciate your warm support.",
+    "ja": "私たちはあなたの温かい支援に本当に感謝しています。",
+    "note": "【重要語彙】appreciate ＋ 名詞 ＝ ～に感謝する"
+  },
+  {
+    "id": "g3_269",
+    "grade": 3,
+    "category": "sentence",
+    "en": "Can you tell me how to get to the nearest station?",
+    "ja": "一番近い駅への行き方を教えていただけますか。",
+    "speechJa": "いちばん近い駅へのいきかたを教えていただけますか。",
+    "note": "【道案内＋疑問詞to】how to get to ～ ＝ ～への行き方"
+  },
+  {
+    "id": "g3_270",
+    "grade": 3,
+    "category": "sentence",
+    "en": "I believe that your hard work will bring great results.",
+    "ja": "あなたの努力が素晴らしい結果をもたらすと私は信じています。",
+    "note": "【総仕上げ】hard work ＝ 努力、一生懸命な取り組み"
+  }
+]
