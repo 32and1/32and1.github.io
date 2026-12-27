@@ -1,0 +1,1020 @@
+[
+  {
+    "id": "g2_101",
+    "grade": 2,
+    "category": "word",
+    "en": "future",
+    "ja": "将来、未来",
+    "note": "【中2】in the future ＝ 将来に",
+    "audioEn": "/typing/audio/g2_101_en.mp3",
+    "audioJa": "/typing/audio/g2_101_ja.mp3"
+  },
+  {
+    "id": "g2_102",
+    "grade": 2,
+    "category": "word",
+    "en": "dream",
+    "ja": "夢、夢を見る",
+    "note": "【中2】dream of ～ ＝ ～を夢見る",
+    "audioEn": "/typing/audio/g2_102_en.mp3",
+    "audioJa": "/typing/audio/g2_102_ja.mp3"
+  },
+  {
+    "id": "g2_103",
+    "grade": 2,
+    "category": "word",
+    "en": "country",
+    "ja": "国、田舎",
+    "note": "【中2】coun-try。複数形は countries になります。",
+    "audioEn": "/typing/audio/g2_103_en.mp3",
+    "audioJa": "/typing/audio/g2_103_ja.mp3"
+  },
+  {
+    "id": "g2_104",
+    "grade": 2,
+    "category": "word",
+    "en": "foreign",
+    "ja": "外国の",
+    "note": "【中2】for-eign。最後の g は発音しないので綴りに注意！",
+    "audioEn": "/typing/audio/g2_104_en.mp3",
+    "audioJa": "/typing/audio/g2_104_ja.mp3"
+  },
+  {
+    "id": "g2_105",
+    "grade": 2,
+    "category": "word",
+    "en": "culture",
+    "ja": "文化",
+    "note": "【中2】cul-ture。traditional culture ＝ 伝統文化",
+    "audioEn": "/typing/audio/g2_105_en.mp3",
+    "audioJa": "/typing/audio/g2_105_ja.mp3"
+  },
+  {
+    "id": "g2_106",
+    "grade": 2,
+    "category": "word",
+    "en": "festival",
+    "ja": "祭り、フェスティバル",
+    "note": "【中2】fes-ti-val。school festival ＝ 文化祭・学園祭",
+    "audioEn": "/typing/audio/g2_106_en.mp3",
+    "audioJa": "/typing/audio/g2_106_ja.mp3"
+  },
+  {
+    "id": "g2_107",
+    "grade": 2,
+    "category": "word",
+    "en": "vacation",
+    "ja": "休暇、休み",
+    "note": "【中2】va-ca-tion。summer vacation ＝ 夏休み",
+    "audioEn": "/typing/audio/g2_107_en.mp3",
+    "audioJa": "/typing/audio/g2_107_ja.mp3"
+  },
+  {
+    "id": "g2_108",
+    "grade": 2,
+    "category": "word",
+    "en": "newspaper",
+    "ja": "新聞",
+    "note": "【中2】news ＋ paper で「新聞」になります。",
+    "audioEn": "/typing/audio/g2_108_en.mp3",
+    "audioJa": "/typing/audio/g2_108_ja.mp3"
+  },
+  {
+    "id": "g2_109",
+    "grade": 2,
+    "category": "word",
+    "en": "magazine",
+    "ja": "雑誌",
+    "note": "【中2】mag-a-zine。最後の ine の綴りに注意。",
+    "audioEn": "/typing/audio/g2_109_en.mp3",
+    "audioJa": "/typing/audio/g2_109_ja.mp3"
+  },
+  {
+    "id": "g2_110",
+    "grade": 2,
+    "category": "word",
+    "en": "message",
+    "ja": "メッセージ、伝言",
+    "note": "【中2】s が2つ（mes-sage）続きます。",
+    "audioEn": "/typing/audio/g2_110_en.mp3",
+    "audioJa": "/typing/audio/g2_110_ja.mp3"
+  },
+  {
+    "id": "g2_111",
+    "grade": 2,
+    "category": "word",
+    "en": "advice",
+    "ja": "助言、アドバイス",
+    "note": "【中2】数えられない名詞なので a をつけずに使います。",
+    "audioEn": "/typing/audio/g2_111_en.mp3",
+    "audioJa": "/typing/audio/g2_111_ja.mp3"
+  },
+  {
+    "id": "g2_112",
+    "grade": 2,
+    "category": "word",
+    "en": "problem",
+    "ja": "問題",
+    "note": "【中2】solve a problem ＝ 問題を解決する",
+    "audioEn": "/typing/audio/g2_112_en.mp3",
+    "audioJa": "/typing/audio/g2_112_ja.mp3"
+  },
+  {
+    "id": "g2_113",
+    "grade": 2,
+    "category": "word",
+    "en": "reason",
+    "ja": "理由",
+    "note": "【中2】rea-son。the reason why ～ もよく出てきます。",
+    "audioEn": "/typing/audio/g2_113_en.mp3",
+    "audioJa": "/typing/audio/g2_113_ja.mp3"
+  },
+  {
+    "id": "g2_114",
+    "grade": 2,
+    "category": "word",
+    "en": "example",
+    "ja": "例",
+    "speechJa": "れい",
+    "note": "【中2】ex-am-ple。for example ＝ たとえば",
+    "audioEn": "/typing/audio/g2_114_en.mp3",
+    "audioJa": "/typing/audio/g2_114_ja.mp3"
+  },
+  {
+    "id": "g2_115",
+    "grade": 2,
+    "category": "word",
+    "en": "weather",
+    "ja": "天気",
+    "note": "【中2】wea-ther。whether（～かどうか）と綴りを区別しましょう。",
+    "audioEn": "/typing/audio/g2_115_en.mp3",
+    "audioJa": "/typing/audio/g2_115_ja.mp3"
+  },
+  {
+    "id": "g2_116",
+    "grade": 2,
+    "category": "word",
+    "en": "airport",
+    "ja": "空港",
+    "note": "【中2】air（空）＋ port（港）で「空港」です。",
+    "audioEn": "/typing/audio/g2_116_en.mp3",
+    "audioJa": "/typing/audio/g2_116_ja.mp3"
+  },
+  {
+    "id": "g2_117",
+    "grade": 2,
+    "category": "word",
+    "en": "museum",
+    "ja": "博物館、美術館",
+    "note": "【中2】mu-se-um。science museum ＝ 科学博物館",
+    "audioEn": "/typing/audio/g2_117_en.mp3",
+    "audioJa": "/typing/audio/g2_117_ja.mp3"
+  },
+  {
+    "id": "g2_118",
+    "grade": 2,
+    "category": "word",
+    "en": "bridge",
+    "ja": "橋",
+    "speechJa": "はし",
+    "note": "【中2】d が入る（brid-ge）のに注意しましょう。",
+    "audioEn": "/typing/audio/g2_118_en.mp3",
+    "audioJa": "/typing/audio/g2_118_ja.mp3"
+  },
+  {
+    "id": "g2_119",
+    "grade": 2,
+    "category": "word",
+    "en": "island",
+    "ja": "島",
+    "speechJa": "しま",
+    "note": "【中2】is-land。途中の s は発音しません（アイランド）。",
+    "audioEn": "/typing/audio/g2_119_en.mp3",
+    "audioJa": "/typing/audio/g2_119_ja.mp3"
+  },
+  {
+    "id": "g2_120",
+    "grade": 2,
+    "category": "word",
+    "en": "health",
+    "ja": "健康",
+    "note": "【中2】heal-th。y をつけると healthy（健康的な）になります。",
+    "audioEn": "/typing/audio/g2_120_en.mp3",
+    "audioJa": "/typing/audio/g2_120_ja.mp3"
+  },
+  {
+    "id": "g2_121",
+    "grade": 2,
+    "category": "word",
+    "en": "medicine",
+    "ja": "薬",
+    "speechJa": "くすり",
+    "note": "【中2】med-i-cine。薬を飲むときは take medicine と言います。",
+    "audioEn": "/typing/audio/g2_121_en.mp3",
+    "audioJa": "/typing/audio/g2_121_ja.mp3"
+  },
+  {
+    "id": "g2_122",
+    "grade": 2,
+    "category": "word",
+    "en": "special",
+    "ja": "特別な",
+    "note": "【中2】spe-cial。テストで綴りを問われやすい単語です。",
+    "audioEn": "/typing/audio/g2_122_en.mp3",
+    "audioJa": "/typing/audio/g2_122_ja.mp3"
+  },
+  {
+    "id": "g2_123",
+    "grade": 2,
+    "category": "word",
+    "en": "necessary",
+    "ja": "必要な",
+    "note": "【中2】c が1つ、s が2つ（nec-es-sary）で覚えましょう。",
+    "audioEn": "/typing/audio/g2_123_en.mp3",
+    "audioJa": "/typing/audio/g2_123_ja.mp3"
+  },
+  {
+    "id": "g2_124",
+    "grade": 2,
+    "category": "word",
+    "en": "possible",
+    "ja": "可能な",
+    "note": "【中2】pos-si-ble。as soon as possible ＝ できるだけ早く",
+    "audioEn": "/typing/audio/g2_124_en.mp3",
+    "audioJa": "/typing/audio/g2_124_ja.mp3"
+  },
+  {
+    "id": "g2_125",
+    "grade": 2,
+    "category": "word",
+    "en": "famous",
+    "ja": "有名な",
+    "note": "【中2】be famous for ～ ＝ ～で有名である",
+    "audioEn": "/typing/audio/g2_125_en.mp3",
+    "audioJa": "/typing/audio/g2_125_ja.mp3"
+  },
+  {
+    "id": "g2_126",
+    "grade": 2,
+    "category": "word",
+    "en": "excited",
+    "ja": "わくわくした、興奮した",
+    "note": "【中2】人が主語のときは excited、モノが主語なら exciting です。",
+    "audioEn": "/typing/audio/g2_126_en.mp3",
+    "audioJa": "/typing/audio/g2_126_ja.mp3"
+  },
+  {
+    "id": "g2_127",
+    "grade": 2,
+    "category": "word",
+    "en": "nervous",
+    "ja": "緊張した、不安な",
+    "note": "【中2】ner-vous。be nervous about ～ ＝ ～について緊張している",
+    "audioEn": "/typing/audio/g2_127_en.mp3",
+    "audioJa": "/typing/audio/g2_127_ja.mp3"
+  },
+  {
+    "id": "g2_128",
+    "grade": 2,
+    "category": "word",
+    "en": "carefully",
+    "ja": "注意深く、ていねいに",
+    "note": "【中2】careful に ly をつけて副詞になります（l が2つ）。",
+    "audioEn": "/typing/audio/g2_128_en.mp3",
+    "audioJa": "/typing/audio/g2_128_ja.mp3"
+  },
+  {
+    "id": "g2_129",
+    "grade": 2,
+    "category": "word",
+    "en": "suddenly",
+    "ja": "突然、急に",
+    "note": "【中2】sud-den-ly。物語の文頭でよく使われます。",
+    "audioEn": "/typing/audio/g2_129_en.mp3",
+    "audioJa": "/typing/audio/g2_129_ja.mp3"
+  },
+  {
+    "id": "g2_130",
+    "grade": 2,
+    "category": "word",
+    "en": "arrive",
+    "ja": "到着する",
+    "note": "【中2】arrive at（狭い場所）/ arrive in（国や広い町）",
+    "audioEn": "/typing/audio/g2_130_en.mp3",
+    "audioJa": "/typing/audio/g2_130_ja.mp3"
+  },
+  {
+    "id": "g2_131",
+    "grade": 2,
+    "category": "word",
+    "en": "decide",
+    "ja": "決める、決心する",
+    "note": "【中2】decide to ～ ＝ ～することを決める",
+    "audioEn": "/typing/audio/g2_131_en.mp3",
+    "audioJa": "/typing/audio/g2_131_ja.mp3"
+  },
+  {
+    "id": "g2_132",
+    "grade": 2,
+    "category": "word",
+    "en": "promise",
+    "ja": "約束する、約束",
+    "note": "【中2】make a promise ＝ 約束をする",
+    "audioEn": "/typing/audio/g2_132_en.mp3",
+    "audioJa": "/typing/audio/g2_132_ja.mp3"
+  },
+  {
+    "id": "g2_133",
+    "grade": 2,
+    "category": "word",
+    "en": "explain",
+    "ja": "～を説明する",
+    "note": "【中2】ex-plain。名詞形は explanation です。",
+    "audioEn": "/typing/audio/g2_133_en.mp3",
+    "audioJa": "/typing/audio/g2_133_ja.mp3"
+  },
+  {
+    "id": "g2_134",
+    "grade": 2,
+    "category": "word",
+    "en": "believe",
+    "ja": "～を信じる",
+    "note": "【中2】be-lieve。i と e の順番に注意！",
+    "audioEn": "/typing/audio/g2_134_en.mp3",
+    "audioJa": "/typing/audio/g2_134_ja.mp3"
+  },
+  {
+    "id": "g2_135",
+    "grade": 2,
+    "category": "word",
+    "en": "remember",
+    "ja": "～を覚えている、思い出す",
+    "note": "【中2】re-mem-ber。反対語は forget（忘れる）です。",
+    "audioEn": "/typing/audio/g2_135_en.mp3",
+    "audioJa": "/typing/audio/g2_135_ja.mp3"
+  },
+  {
+    "id": "g2_136",
+    "grade": 2,
+    "category": "idiom",
+    "en": "be going to",
+    "ja": "～するつもりである",
+    "note": "【中2熟語】前々から決めていた未来の予定を表します。",
+    "audioEn": "/typing/audio/g2_136_en.mp3",
+    "audioJa": "/typing/audio/g2_136_ja.mp3"
+  },
+  {
+    "id": "g2_137",
+    "grade": 2,
+    "category": "idiom",
+    "en": "have to",
+    "ja": "～しなければならない",
+    "note": "【中2熟語】否定形 don't have to は「～する必要はない」になります。",
+    "audioEn": "/typing/audio/g2_137_en.mp3",
+    "audioJa": "/typing/audio/g2_137_ja.mp3"
+  },
+  {
+    "id": "g2_138",
+    "grade": 2,
+    "category": "idiom",
+    "en": "be able to",
+    "ja": "～することができる",
+    "note": "【中2熟語】can とほぼ同じ意味で、will の後ろなどに置けます。",
+    "audioEn": "/typing/audio/g2_138_en.mp3",
+    "audioJa": "/typing/audio/g2_138_ja.mp3"
+  },
+  {
+    "id": "g2_139",
+    "grade": 2,
+    "category": "idiom",
+    "en": "want to",
+    "ja": "～したい",
+    "note": "【中2熟語】後ろには動詞の原形を続けます（不定詞）。",
+    "audioEn": "/typing/audio/g2_139_en.mp3",
+    "audioJa": "/typing/audio/g2_139_ja.mp3"
+  },
+  {
+    "id": "g2_140",
+    "grade": 2,
+    "category": "idiom",
+    "en": "try to",
+    "ja": "～しようとする",
+    "note": "【中2熟語】努力して何かをしようとするイメージです。",
+    "audioEn": "/typing/audio/g2_140_en.mp3",
+    "audioJa": "/typing/audio/g2_140_ja.mp3"
+  },
+  {
+    "id": "g2_141",
+    "grade": 2,
+    "category": "idiom",
+    "en": "begin to",
+    "ja": "～し始める",
+    "note": "【中2熟語】start to ～ と言い換えることもできます。",
+    "audioEn": "/typing/audio/g2_141_en.mp3",
+    "audioJa": "/typing/audio/g2_141_ja.mp3"
+  },
+  {
+    "id": "g2_142",
+    "grade": 2,
+    "category": "idiom",
+    "en": "look like",
+    "ja": "～のように見える",
+    "note": "【中2熟語】後ろには名詞を置きます（形容詞のときは look のみ）。",
+    "audioEn": "/typing/audio/g2_142_en.mp3",
+    "audioJa": "/typing/audio/g2_142_ja.mp3"
+  },
+  {
+    "id": "g2_143",
+    "grade": 2,
+    "category": "idiom",
+    "en": "think of",
+    "ja": "～について考える、思い出す",
+    "note": "【中2熟語】What do you think of ～? ＝ ～をどう思いますか？",
+    "audioEn": "/typing/audio/g2_143_en.mp3",
+    "audioJa": "/typing/audio/g2_143_ja.mp3"
+  },
+  {
+    "id": "g2_144",
+    "grade": 2,
+    "category": "idiom",
+    "en": "hear from",
+    "ja": "～から便りをもらう",
+    "note": "【中2熟語】手紙やメールなどで連絡をもらうときに使います。",
+    "audioEn": "/typing/audio/g2_144_en.mp3",
+    "audioJa": "/typing/audio/g2_144_ja.mp3"
+  },
+  {
+    "id": "g2_145",
+    "grade": 2,
+    "category": "idiom",
+    "en": "take a picture",
+    "ja": "写真を撮る",
+    "note": "【中2連語】take a photo とも言います。",
+    "audioEn": "/typing/audio/g2_145_en.mp3",
+    "audioJa": "/typing/audio/g2_145_ja.mp3"
+  },
+  {
+    "id": "g2_146",
+    "grade": 2,
+    "category": "idiom",
+    "en": "go shopping",
+    "ja": "買い物に行く",
+    "note": "【中2連語】go ＋ -ing で「～しに行く」を表します。",
+    "audioEn": "/typing/audio/g2_146_en.mp3",
+    "audioJa": "/typing/audio/g2_146_ja.mp3"
+  },
+  {
+    "id": "g2_147",
+    "grade": 2,
+    "category": "idiom",
+    "en": "catch a cold",
+    "ja": "風邪をひく",
+    "note": "【中2連語】過去形は caught a cold になります。",
+    "audioEn": "/typing/audio/g2_147_en.mp3",
+    "audioJa": "/typing/audio/g2_147_ja.mp3"
+  },
+  {
+    "id": "g2_148",
+    "grade": 2,
+    "category": "idiom",
+    "en": "each other",
+    "ja": "お互いに",
+    "note": "【中2連語】help each other ＝ お互いに助け合う",
+    "audioEn": "/typing/audio/g2_148_en.mp3",
+    "audioJa": "/typing/audio/g2_148_ja.mp3"
+  },
+  {
+    "id": "g2_149",
+    "grade": 2,
+    "category": "idiom",
+    "en": "a few",
+    "ja": "少数の、少しの",
+    "note": "【中2連語】数えられる複数名詞の前につけます。",
+    "audioEn": "/typing/audio/g2_149_en.mp3",
+    "audioJa": "/typing/audio/g2_149_ja.mp3"
+  },
+  {
+    "id": "g2_150",
+    "grade": 2,
+    "category": "idiom",
+    "en": "a little",
+    "ja": "少しの",
+    "note": "【中2連語】水や時間など、数えられない名詞の前につけます。",
+    "audioEn": "/typing/audio/g2_150_en.mp3",
+    "audioJa": "/typing/audio/g2_150_ja.mp3"
+  },
+  {
+    "id": "g2_151",
+    "grade": 2,
+    "category": "idiom",
+    "en": "all day",
+    "ja": "一日中",
+    "speechJa": "いちにちじゅう",
+    "note": "【中2連語】all day long と言うこともあります。",
+    "audioEn": "/typing/audio/g2_151_en.mp3",
+    "audioJa": "/typing/audio/g2_151_ja.mp3"
+  },
+  {
+    "id": "g2_152",
+    "grade": 2,
+    "category": "idiom",
+    "en": "for example",
+    "ja": "例えば",
+    "speechJa": "たとえば",
+    "note": "【中2連語】入試の長文でも頻出のつなぎ言葉です。",
+    "audioEn": "/typing/audio/g2_152_en.mp3",
+    "audioJa": "/typing/audio/g2_152_ja.mp3"
+  },
+  {
+    "id": "g2_153",
+    "grade": 2,
+    "category": "idiom",
+    "en": "in the future",
+    "ja": "将来に",
+    "note": "【中2連語】将来の夢を語るときによく使います。",
+    "audioEn": "/typing/audio/g2_153_en.mp3",
+    "audioJa": "/typing/audio/g2_153_ja.mp3"
+  },
+  {
+    "id": "g2_154",
+    "grade": 2,
+    "category": "idiom",
+    "en": "at first",
+    "ja": "最初は",
+    "note": "【中2連語】最初はそうだったけれど（後で変わった）というニュアンスです。",
+    "audioEn": "/typing/audio/g2_154_en.mp3",
+    "audioJa": "/typing/audio/g2_154_ja.mp3"
+  },
+  {
+    "id": "g2_155",
+    "grade": 2,
+    "category": "idiom",
+    "en": "on the way",
+    "ja": "途中で",
+    "note": "【中2連語】on my way home ＝ 家へ帰る途中で",
+    "audioEn": "/typing/audio/g2_155_en.mp3",
+    "audioJa": "/typing/audio/g2_155_ja.mp3"
+  },
+  {
+    "id": "g2_156",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I went to the museum yesterday.",
+    "ja": "私は昨日その博物館へ行きました。",
+    "speechJa": "私はきのうその博物館へ行きました。",
+    "note": "【不規則過去】go の過去形は went です。",
+    "audioEn": "/typing/audio/g2_156_en.mp3",
+    "audioJa": "/typing/audio/g2_156_ja.mp3"
+  },
+  {
+    "id": "g2_157",
+    "grade": 2,
+    "category": "sentence",
+    "en": "She bought a nice gift for her mother.",
+    "ja": "彼女は母親に素敵な贈り物を買いました。",
+    "note": "【不規則過去】buy の過去形は bought です。",
+    "audioEn": "/typing/audio/g2_157_en.mp3",
+    "audioJa": "/typing/audio/g2_157_ja.mp3"
+  },
+  {
+    "id": "g2_158",
+    "grade": 2,
+    "category": "sentence",
+    "en": "We saw many beautiful stars last night.",
+    "ja": "私たちは昨晩たくさんの美しい星を見ました。",
+    "note": "【不規則過去】see の過去形は saw です。",
+    "audioEn": "/typing/audio/g2_158_en.mp3",
+    "audioJa": "/typing/audio/g2_158_ja.mp3"
+  },
+  {
+    "id": "g2_159",
+    "grade": 2,
+    "category": "sentence",
+    "en": "He wrote a long letter to his friend.",
+    "ja": "彼は友達に長い手紙を書きました。",
+    "note": "【不規則過去】write の過去形は wrote です。",
+    "audioEn": "/typing/audio/g2_159_en.mp3",
+    "audioJa": "/typing/audio/g2_159_ja.mp3"
+  },
+  {
+    "id": "g2_160",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Tom ate two sandwiches for breakfast.",
+    "ja": "トムは朝食にサンドイッチを2つ食べました。",
+    "speechJa": "トムは朝食にサンドイッチをふたつ食べました。",
+    "note": "【不規則過去】eat の過去形は ate です。",
+    "audioEn": "/typing/audio/g2_160_en.mp3",
+    "audioJa": "/typing/audio/g2_160_ja.mp3"
+  },
+  {
+    "id": "g2_161",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Aya read that newspaper this morning.",
+    "speechEn": "Aya red that newspaper this morning.",
+    "ja": "アヤは今朝その新聞を読みました。",
+    "speechJa": "アヤはけさその新聞を読みました。",
+    "note": "【発音注意】過去形の read は綴りは同じで「レッド」と発音します。",
+    "audioEn": "/typing/audio/g2_161_en.mp3",
+    "audioJa": "/typing/audio/g2_161_ja.mp3"
+  },
+  {
+    "id": "g2_162",
+    "grade": 2,
+    "category": "sentence",
+    "en": "They did not come home early.",
+    "ja": "彼らは早く家に帰りませんでした。",
+    "note": "【過去否定文】did not の後ろなので came ではなく原形の come に戻ります。",
+    "audioEn": "/typing/audio/g2_162_en.mp3",
+    "audioJa": "/typing/audio/g2_162_ja.mp3"
+  },
+  {
+    "id": "g2_163",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Did you take a picture of the bridge?",
+    "ja": "あなたはその橋の写真を撮りましたか。",
+    "note": "【過去疑問文＋連語】take a picture of ～ ＝ ～の写真を撮る",
+    "audioEn": "/typing/audio/g2_163_en.mp3",
+    "audioJa": "/typing/audio/g2_163_ja.mp3"
+  },
+  {
+    "id": "g2_164",
+    "grade": 2,
+    "category": "sentence",
+    "en": "What did Ken make for dinner?",
+    "ja": "ケンは夕食に何を作りましたか。",
+    "speechJa": "ケンは夕食になにを作りましたか。",
+    "note": "【疑問詞＋過去】What did ＋ 主語 ＋ 動詞の原形",
+    "audioEn": "/typing/audio/g2_164_en.mp3",
+    "audioJa": "/typing/audio/g2_164_ja.mp3"
+  },
+  {
+    "id": "g2_165",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Who gave you this green notebook?",
+    "ja": "だれがあなたにこの緑のノートをくれましたか。",
+    "note": "【Who主語】Who 自体が主語のときは did を入れず過去形（gave）にします。",
+    "audioEn": "/typing/audio/g2_165_en.mp3",
+    "audioJa": "/typing/audio/g2_165_ja.mp3"
+  },
+  {
+    "id": "g2_166",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I was studying English at eight last night.",
+    "ja": "私は昨晩8時に英語を勉強していました。",
+    "speechJa": "私は昨晩、はちじに英語を勉強していました。",
+    "note": "【過去進行形】was / were ＋ 動詞のing形 ＝ ～していた",
+    "audioEn": "/typing/audio/g2_166_en.mp3",
+    "audioJa": "/typing/audio/g2_166_ja.mp3"
+  },
+  {
+    "id": "g2_167",
+    "grade": 2,
+    "category": "sentence",
+    "en": "He was not sleeping when I called him.",
+    "ja": "私が電話をかけたとき、彼は寝ていませんでした。",
+    "note": "【過去進行形・否定文】be動詞（was）の後ろに not を置きます。",
+    "audioEn": "/typing/audio/g2_167_en.mp3",
+    "audioJa": "/typing/audio/g2_167_ja.mp3"
+  },
+  {
+    "id": "g2_168",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Were you walking your dog in the park?",
+    "ja": "あなたは公園で犬の散歩をしていましたか。",
+    "note": "【過去進行形・疑問文】walk one's dog ＝ 犬の散歩をする",
+    "audioEn": "/typing/audio/g2_168_en.mp3",
+    "audioJa": "/typing/audio/g2_168_ja.mp3"
+  },
+  {
+    "id": "g2_169",
+    "grade": 2,
+    "category": "sentence",
+    "en": "What were they talking about then?",
+    "ja": "そのとき彼らは何について話していましたか。",
+    "speechJa": "そのとき彼らはなにについて話していましたか。",
+    "note": "【過去進行形】talk about ～ ＝ ～について話す",
+    "audioEn": "/typing/audio/g2_169_en.mp3",
+    "audioJa": "/typing/audio/g2_169_ja.mp3"
+  },
+  {
+    "id": "g2_170",
+    "grade": 2,
+    "category": "sentence",
+    "en": "It will be sunny tomorrow.",
+    "ja": "明日は晴れるでしょう。",
+    "speechJa": "あしたは晴れるでしょう。",
+    "note": "【未来形】will の後ろは必ず動詞の原形（be）にします。",
+    "audioEn": "/typing/audio/g2_170_en.mp3",
+    "audioJa": "/typing/audio/g2_170_ja.mp3"
+  },
+  {
+    "id": "g2_171",
+    "grade": 2,
+    "category": "sentence",
+    "en": "We will not forget this wonderful day.",
+    "ja": "私たちはこの素晴らしい日を忘れないでしょう。",
+    "note": "【未来否定文】will not の短縮形は won't です。",
+    "audioEn": "/typing/audio/g2_171_en.mp3",
+    "audioJa": "/typing/audio/g2_171_ja.mp3"
+  },
+  {
+    "id": "g2_172",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Will she join our tennis club next month?",
+    "ja": "彼女は来月私たちのテニス部に入るでしょうか。",
+    "note": "【未来疑問文】Will を文頭に出して疑問文を作ります。",
+    "audioEn": "/typing/audio/g2_172_en.mp3",
+    "audioJa": "/typing/audio/g2_172_ja.mp3"
+  },
+  {
+    "id": "g2_173",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Are you going to visit Okinawa this summer?",
+    "ja": "あなたは今年の夏、沖縄を訪れるつもりですか。",
+    "note": "【未来疑問文】be going to の疑問文は be動詞を前に出します。",
+    "audioEn": "/typing/audio/g2_173_en.mp3",
+    "audioJa": "/typing/audio/g2_173_ja.mp3"
+  },
+  {
+    "id": "g2_174",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I am going to practice the violin harder.",
+    "ja": "私はもっと一生懸命バイオリンを練習するつもりです。",
+    "note": "【未来肯定文】harder ＝ より一生懸命に",
+    "audioEn": "/typing/audio/g2_174_en.mp3",
+    "audioJa": "/typing/audio/g2_174_ja.mp3"
+  },
+  {
+    "id": "g2_175",
+    "grade": 2,
+    "category": "sentence",
+    "en": "He is not going to buy a new computer.",
+    "ja": "彼は新しいパソコンを買うつもりではありません。",
+    "note": "【未来否定文】be動詞の後ろに not を入れます。",
+    "audioEn": "/typing/audio/g2_175_en.mp3",
+    "audioJa": "/typing/audio/g2_175_ja.mp3"
+  },
+  {
+    "id": "g2_176",
+    "grade": 2,
+    "category": "sentence",
+    "en": "What are you going to do this weekend?",
+    "ja": "あなたは今週末に何をするつもりですか。",
+    "speechJa": "あなたは今週末になにをするつもりですか。",
+    "note": "【未来・疑問詞】週末の予定を聞く定番の文です。",
+    "audioEn": "/typing/audio/g2_176_en.mp3",
+    "audioJa": "/typing/audio/g2_176_ja.mp3"
+  },
+  {
+    "id": "g2_177",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Shall we go shopping after school?",
+    "ja": "放課後に買い物に行きませんか。",
+    "note": "【誘いの表現】Shall we ～? ＝ ～しませんか（Let's で答えます）",
+    "audioEn": "/typing/audio/g2_177_en.mp3",
+    "audioJa": "/typing/audio/g2_177_ja.mp3"
+  },
+  {
+    "id": "g2_178",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Will you pass me the salt, please?",
+    "ja": "塩を取っていただけませんか。",
+    "note": "【依頼の表現】Will you ～? ＝ ～してくれますか",
+    "audioEn": "/typing/audio/g2_178_en.mp3",
+    "audioJa": "/typing/audio/g2_178_ja.mp3"
+  },
+  {
+    "id": "g2_179",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Could you tell me the way to the station?",
+    "ja": "駅への道を教えていただけますか。",
+    "note": "【ていねいな依頼】Could you ～? は Will you よりていねいです。",
+    "audioEn": "/typing/audio/g2_179_en.mp3",
+    "audioJa": "/typing/audio/g2_179_ja.mp3"
+  },
+  {
+    "id": "g2_180",
+    "grade": 2,
+    "category": "sentence",
+    "en": "May I use your dictionary for a minute?",
+    "ja": "少しの間あなたの辞書を使ってもいいですか。",
+    "note": "【許可を求める文】May I ～? ＝ ～してもよいですか",
+    "audioEn": "/typing/audio/g2_180_en.mp3",
+    "audioJa": "/typing/audio/g2_180_ja.mp3"
+  },
+  {
+    "id": "g2_181",
+    "grade": 2,
+    "category": "sentence",
+    "en": "You must finish your homework before dinner.",
+    "ja": "あなたは夕食前に宿題を終えなければなりません。",
+    "note": "【助動詞】must ＝ ～しなければならない（強い義務）",
+    "audioEn": "/typing/audio/g2_181_en.mp3",
+    "audioJa": "/typing/audio/g2_181_ja.mp3"
+  },
+  {
+    "id": "g2_182",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Students must not bring smartphones to school.",
+    "ja": "生徒は学校にスマートフォンを持ってきてはいけません。",
+    "note": "【助動詞・否定】must not ＝ ～してはいけない（禁止）",
+    "audioEn": "/typing/audio/g2_182_en.mp3",
+    "audioJa": "/typing/audio/g2_182_ja.mp3"
+  },
+  {
+    "id": "g2_183",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I have to get up early tomorrow morning.",
+    "ja": "私は明日の朝、早く起きなければなりません。",
+    "speechJa": "私はあしたの朝、早く起きなければなりません。",
+    "note": "【熟語】have to ＋ 動詞の原形 ＝ ～しなければならない",
+    "audioEn": "/typing/audio/g2_183_en.mp3",
+    "audioJa": "/typing/audio/g2_183_ja.mp3"
+  },
+  {
+    "id": "g2_184",
+    "grade": 2,
+    "category": "sentence",
+    "en": "She does not have to work on Sundays.",
+    "ja": "彼女は日曜日に働く必要がありません。",
+    "note": "【否定文】don't / doesn't have to ＝ ～しなくてもよい",
+    "audioEn": "/typing/audio/g2_184_en.mp3",
+    "audioJa": "/typing/audio/g2_184_ja.mp3"
+  },
+  {
+    "id": "g2_185",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Do I have to take this medicine every day?",
+    "ja": "私は毎日この薬を飲まなければなりませんか。",
+    "note": "【疑問文】have to の疑問文は Do / Does で始めます。",
+    "audioEn": "/typing/audio/g2_185_en.mp3",
+    "audioJa": "/typing/audio/g2_185_ja.mp3"
+  },
+  {
+    "id": "g2_186",
+    "grade": 2,
+    "category": "sentence",
+    "en": "You should listen to your doctor's advice.",
+    "ja": "あなたはお医者さんの助言を聞くべきです。",
+    "note": "【助動詞】should ＝ ～すべきである",
+    "audioEn": "/typing/audio/g2_186_en.mp3",
+    "audioJa": "/typing/audio/g2_186_ja.mp3"
+  },
+  {
+    "id": "g2_187",
+    "grade": 2,
+    "category": "sentence",
+    "en": "My sister gave me a warm scarf.",
+    "ja": "私の姉は私に暖かいマフラーをくれました。",
+    "note": "【第4文型】give ＋ 人 ＋ モノ ＝ 人にモノをあげる",
+    "audioEn": "/typing/audio/g2_187_en.mp3",
+    "audioJa": "/typing/audio/g2_187_ja.mp3"
+  },
+  {
+    "id": "g2_188",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Please show me your family album.",
+    "ja": "私にあなたの家族のアルバムを見せてください。",
+    "note": "【第4文型＋命令文】show ＋ 人 ＋ モノ ＝ 人にモノを見せる",
+    "audioEn": "/typing/audio/g2_188_en.mp3",
+    "audioJa": "/typing/audio/g2_188_ja.mp3"
+  },
+  {
+    "id": "g2_189",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Our team calls him our captain.",
+    "ja": "私たちのチームは彼のことをキャプテンと呼びます。",
+    "note": "【第5文型】call A B ＝ AをBと呼ぶ",
+    "audioEn": "/typing/audio/g2_189_en.mp3",
+    "audioJa": "/typing/audio/g2_189_ja.mp3"
+  },
+  {
+    "id": "g2_190",
+    "grade": 2,
+    "category": "sentence",
+    "en": "This song always makes me happy.",
+    "ja": "この歌はいつも私を幸せな気分にします。",
+    "note": "【第5文型】make A ＋ 形容詞 ＝ Aを～な状態にする",
+    "audioEn": "/typing/audio/g2_190_en.mp3",
+    "audioJa": "/typing/audio/g2_190_ja.mp3"
+  },
+  {
+    "id": "g2_191",
+    "grade": 2,
+    "category": "sentence",
+    "en": "When I arrived at the airport, it was raining.",
+    "ja": "私が空港に着いたとき、雨が降っていました。",
+    "note": "【接続詞 when】～するとき、～したとき",
+    "audioEn": "/typing/audio/g2_191_en.mp3",
+    "audioJa": "/typing/audio/g2_191_ja.mp3"
+  },
+  {
+    "id": "g2_192",
+    "grade": 2,
+    "category": "sentence",
+    "en": "If it is fine tomorrow, let's play baseball.",
+    "ja": "もし明日晴れたら、野球をしましょう。",
+    "speechJa": "もしあした晴れたら、野球をしましょう。",
+    "note": "【接続詞 if】「もし～なら」の文では未来のことでも現在形（is）を使います。",
+    "audioEn": "/typing/audio/g2_192_en.mp3",
+    "audioJa": "/typing/audio/g2_192_ja.mp3"
+  },
+  {
+    "id": "g2_193",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I stayed at home because I caught a cold.",
+    "ja": "風邪をひいたので、私は家にいました。",
+    "note": "【接続詞 because】理由を表す「～なので、～だから」",
+    "audioEn": "/typing/audio/g2_193_en.mp3",
+    "audioJa": "/typing/audio/g2_193_ja.mp3"
+  },
+  {
+    "id": "g2_194",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I think that he is a very kind person.",
+    "ja": "私は彼がとても親切な人だと思います。",
+    "note": "【接続詞 that】think / know / hope の後ろで文をつなぎます。",
+    "audioEn": "/typing/audio/g2_194_en.mp3",
+    "audioJa": "/typing/audio/g2_194_ja.mp3"
+  },
+  {
+    "id": "g2_195",
+    "grade": 2,
+    "category": "sentence",
+    "en": "She knows that this town is famous for apples.",
+    "ja": "彼女はこの町がりんごで有名であることを知っています。",
+    "note": "【熟語＋that節】be famous for ～ ＝ ～で有名である",
+    "audioEn": "/typing/audio/g2_195_en.mp3",
+    "audioJa": "/typing/audio/g2_195_ja.mp3"
+  },
+  {
+    "id": "g2_196",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Emi wants to become a nurse in the future.",
+    "ja": "エミは将来、看護師になりたいと思っています。",
+    "note": "【不定詞・名詞的用法】want to ～ ＝ ～したい",
+    "audioEn": "/typing/audio/g2_196_en.mp3",
+    "audioJa": "/typing/audio/g2_196_ja.mp3"
+  },
+  {
+    "id": "g2_197",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Bob tried to solve the difficult math problem.",
+    "ja": "ボブはその難しい数学の問題を解こうとしました。",
+    "note": "【熟語】try to ＋ 動詞の原形 ＝ ～しようとする",
+    "audioEn": "/typing/audio/g2_197_en.mp3",
+    "audioJa": "/typing/audio/g2_197_ja.mp3"
+  },
+  {
+    "id": "g2_198",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Learning foreign languages is very interesting.",
+    "ja": "外国語を学ぶことはとても面白いです。",
+    "note": "【動名詞主語】動詞のing形が主語になるとき、be動詞は単数扱い（is）です。",
+    "audioEn": "/typing/audio/g2_198_en.mp3",
+    "audioJa": "/typing/audio/g2_198_ja.mp3"
+  },
+  {
+    "id": "g2_199",
+    "grade": 2,
+    "category": "sentence",
+    "en": "I have a few questions about Japanese culture.",
+    "ja": "私は日本文化についていくつか質問があります。",
+    "speechJa": "私はにほん文化についていくつか質問があります。",
+    "note": "【連語】a few ＝ いくつかの（数えられる複数名詞につきます）",
+    "audioEn": "/typing/audio/g2_199_en.mp3",
+    "audioJa": "/typing/audio/g2_199_ja.mp3"
+  },
+  {
+    "id": "g2_200",
+    "grade": 2,
+    "category": "sentence",
+    "en": "Could you wait here for a little while?",
+    "ja": "ここで少しの間待っていただけますか。",
+    "note": "【連語＋依頼】for a little while ＝ 少しの間",
+    "audioEn": "/typing/audio/g2_200_en.mp3",
+    "audioJa": "/typing/audio/g2_200_ja.mp3"
+  }
+]
