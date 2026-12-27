@@ -773,19 +773,41 @@
   // ===========================
   // データ読み込みと初期化
   // ===========================
-  async function loadQuestions() {
+  const DATA_FILES = [
+      '/typing/data/words.json',
+      '/typing/data/words_part2.json',
+      '/typing/data/words_part3.json',
+      '/typing/data/words_part4.json',
+      '/typing/data/words_part5.json',
+      '/typing/data/words_part6.json'
+    ];
+
+    async function loadQuestions() {
       try {
-        const res = await fetch('/typing/data/words.json?v=' + Date.now());
-        if (!res.ok) {
-          throw new Error('HTTPエラー ' + res.status + '（ファイルが見つかりません）');
+        const loadedList = [];
+        for (const fileUrl of DATA_FILES) {
+          try {
+            const res = await fetch(fileUrl + '?v=' + Date.now());
+            if (!res.ok) continue;
+            const text = await res.text();
+            const parsed = JSON.parse(text);
+            if (Array.isArray(parsed)) {
+              loadedList.push(...parsed);
+            }
+          } catch (e) {
+            // まだアップロードされていないパートはスキップ
+          }
         }
-        allQuestions = await res.json();
+        if (!loadedList.length) {
+          throw new Error('問題データが1件も読み込めませんでした。');
+        }
+        allQuestions = loadedList;
         updateBestRecordDisplay();
       } catch (err) {
         errorBanner.style.display = 'block';
         errorBanner.innerHTML =
           '<strong>データの読み込みに失敗しました：</strong><br>' +
-          '<strong>詳細理由：</strong> <code>' + err.message + '</code>';
+          '<strong>詳細理由：</strong> <code>' + escapeHtml(err.message) + '</code>';
         document.getElementById('startBtn').disabled = true;
       }
     }
